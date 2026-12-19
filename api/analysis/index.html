@@ -910,6 +910,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#verdance.t300.snap_to_edges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        snap_to_edges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#verdance.t300.get_closest_park_manhattan" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1610,6 +1621,17 @@
     <span class="md-ellipsis">
       
         get_road_graph_distances
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.t300.snap_to_edges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        snap_to_edges
       
     </span>
   </a>
@@ -3810,10 +3832,7 @@ sites re-filtered each time), while the road frames were already hoisted.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/t300.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">25</span>
 <span class="normal">26</span>
 <span class="normal">27</span>
 <span class="normal">28</span>
@@ -3882,7 +3901,10 @@ sites re-filtered each time), while the road frames were already hoisted.</p>
 <span class="normal">91</span>
 <span class="normal">92</span>
 <span class="normal">93</span>
-<span class="normal">94</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">filter_features</span><span class="p">(</span>
+<span class="normal">94</span>
+<span class="normal">95</span>
+<span class="normal">96</span>
+<span class="normal">97</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">filter_features</span><span class="p">(</span>
     <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span>
     <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">geo_code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -3977,10 +3999,7 @@ sites re-filtered each time), while the road frames were already hoisted.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/t300.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 97</span>
-<span class="normal"> 98</span>
-<span class="normal"> 99</span>
-<span class="normal">100</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">100</span>
 <span class="normal">101</span>
 <span class="normal">102</span>
 <span class="normal">103</span>
@@ -4000,13 +4019,7 @@ sites re-filtered each time), while the road frames were already hoisted.</p>
 <span class="normal">117</span>
 <span class="normal">118</span>
 <span class="normal">119</span>
-<span class="normal">120</span>
-<span class="normal">121</span>
-<span class="normal">122</span>
-<span class="normal">123</span>
-<span class="normal">124</span>
-<span class="normal">125</span>
-<span class="normal">126</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_road_graph_distances</span><span class="p">(</span>
+<span class="normal">120</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_road_graph_distances</span><span class="p">(</span>
     <span class="n">geo_road_nodes_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
     <span class="n">geo_road_edges_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
     <span class="n">geo_park_access_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
@@ -4024,16 +4037,7 @@ sites re-filtered each time), while the road frames were already hoisted.</p>
     <span class="n">geo_graph</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">graph_from_gdfs</span><span class="p">(</span><span class="n">geo_road_nodes_gdf</span><span class="p">,</span> <span class="n">geo_road_edges_gdf</span><span class="p">)</span><span class="o">.</span><span class="n">to_undirected</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_snap</span><span class="p">(</span><span class="n">gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">:</span>
-        <span class="n">gdf</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">gdf</span><span class="o">.</span><span class="n">empty</span> <span class="ow">or</span> <span class="n">geo_graph</span><span class="o">.</span><span class="n">number_of_nodes</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;nearest_road_node&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">gdf</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">gdf</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
-            <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;nearest_road_node_distance&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="s2">&quot;nan&quot;</span><span class="p">)]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">gdf</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">gdf</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">gdf</span>
-        <span class="n">centroids</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">centroid</span>
-        <span class="n">ids</span><span class="p">,</span> <span class="n">dists</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">distance</span><span class="o">.</span><span class="n">nearest_nodes</span><span class="p">(</span><span class="n">geo_graph</span><span class="p">,</span> <span class="n">centroids</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">centroids</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">return_dist</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;nearest_road_node&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ids</span>
-        <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;nearest_road_node_distance&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">dists</span>
-        <span class="k">return</span> <span class="n">gdf</span>
+        <span class="k">return</span> <span class="n">snap_to_edges</span><span class="p">(</span><span class="n">gdf</span><span class="p">,</span> <span class="n">geo_road_edges_gdf</span> <span class="k">if</span> <span class="n">geo_graph</span><span class="o">.</span><span class="n">number_of_nodes</span><span class="p">()</span> <span class="k">else</span> <span class="n">gdf</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="mi">0</span><span class="p">])</span>
 
     <span class="k">return</span> <span class="n">geo_graph</span><span class="p">,</span> <span class="n">_snap</span><span class="p">(</span><span class="n">geo_park_access_gdf</span><span class="p">),</span> <span class="n">_snap</span><span class="p">(</span><span class="n">geo_buildings_gdf</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
@@ -4045,33 +4049,33 @@ sites re-filtered each time), while the road frames were already hoisted.</p>
 <div class="doc doc-object doc-function">
 
 
-<h3 id="verdance.t300.get_closest_park_manhattan" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">get_closest_park_manhattan</span><span class="p">(</span><span class="n">geo_graph</span><span class="p">,</span> <span class="n">geo_buildings_gdf</span><span class="p">,</span> <span class="n">geo_park_access_gdf</span><span class="p">)</span></code>
+<h3 id="verdance.t300.snap_to_edges" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">snap_to_edges</span><span class="p">(</span><span class="n">gdf</span><span class="p">,</span> <span class="n">geo_road_edges_gdf</span><span class="p">)</span></code>
 
-<a href="#verdance.t300.get_closest_park_manhattan" class="headerlink" title="Permanent link">&para;</a></h3>
+<a href="#verdance.t300.snap_to_edges" class="headerlink" title="Permanent link">&para;</a></h3>
 
 
     <div class="doc doc-contents ">
 
-        <p>Network shortest-path distance from each building to its nearest park access point.</p>
-<p>Despite the historical name and output column (<code>distance_manhattan</code>, kept
-for compatibility), this is road-network distance weighted by
-road_edge_length, plus the straight-line snap distances of building and
-access point to their nearest road nodes. Computed with a single
-multi-source Dijkstra from a virtual source linked to every access node
-(weighted by its snap distance), which equals the minimum over all access
-points. Unreachable buildings get None.</p>
+        <p>Snap points to a position <em>along</em> their nearest road edge.</p>
+<p>Snapping to the nearest road <em>node</em> instead sends a walk between two
+points on the same long street out to the end of it and back: a home and
+a park gate 200 m and 250 m along a 1 km edge come out 450 m apart rather
+than 50 m, which fails the 300 m criterion for no reason but the spacing
+of the graph's vertices.</p>
+<p>Adds, per row: the edge snapped to (<code>snap_edge_u</code>, <code>snap_edge_v</code>,
+<code>snap_edge_key</code>) and its <code>snap_edge_length</code>, the distance <code>snap_pos</code> along
+that edge from <code>snap_edge_u</code>, and the straight-line <code>snap_offset</code> from the
+point to the edge. <code>nearest_road_node</code> and <code>nearest_road_node_distance</code>
+are kept as the cheaper endpoint and the cost of walking to it.</p>
+<p><code>snap_pos</code> is measured in <code>road_edge_length</code> units: where that differs
+from the geometry's own length the position is scaled, so a position and
+a graph weight are never mixed on different scales.</p>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/t300.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">129</span>
-<span class="normal">130</span>
-<span class="normal">131</span>
-<span class="normal">132</span>
-<span class="normal">133</span>
-<span class="normal">134</span>
-<span class="normal">135</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">135</span>
 <span class="normal">136</span>
 <span class="normal">137</span>
 <span class="normal">138</span>
@@ -4118,60 +4122,58 @@ points. Unreachable buildings get None.</p>
 <span class="normal">179</span>
 <span class="normal">180</span>
 <span class="normal">181</span>
-<span class="normal">182</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_closest_park_manhattan</span><span class="p">(</span>
-    <span class="n">geo_graph</span><span class="p">:</span> <span class="n">nx</span><span class="o">.</span><span class="n">MultiGraph</span><span class="p">,</span>
-    <span class="n">geo_buildings_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
-    <span class="n">geo_park_access_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Network shortest-path distance from each building to its nearest park access point.</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">snap_to_edges</span><span class="p">(</span><span class="n">gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span> <span class="n">geo_road_edges_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Snap points to a position *along* their nearest road edge.</span>
 
-<span class="sd">    Despite the historical name and output column (`distance_manhattan`, kept</span>
-<span class="sd">    for compatibility), this is road-network distance weighted by</span>
-<span class="sd">    road_edge_length, plus the straight-line snap distances of building and</span>
-<span class="sd">    access point to their nearest road nodes. Computed with a single</span>
-<span class="sd">    multi-source Dijkstra from a virtual source linked to every access node</span>
-<span class="sd">    (weighted by its snap distance), which equals the minimum over all access</span>
-<span class="sd">    points. Unreachable buildings get None.</span>
+<span class="sd">    Snapping to the nearest road *node* instead sends a walk between two</span>
+<span class="sd">    points on the same long street out to the end of it and back: a home and</span>
+<span class="sd">    a park gate 200 m and 250 m along a 1 km edge come out 450 m apart rather</span>
+<span class="sd">    than 50 m, which fails the 300 m criterion for no reason but the spacing</span>
+<span class="sd">    of the graph&#39;s vertices.</span>
+
+<span class="sd">    Adds, per row: the edge snapped to (`snap_edge_u`, `snap_edge_v`,</span>
+<span class="sd">    `snap_edge_key`) and its `snap_edge_length`, the distance `snap_pos` along</span>
+<span class="sd">    that edge from `snap_edge_u`, and the straight-line `snap_offset` from the</span>
+<span class="sd">    point to the edge. `nearest_road_node` and `nearest_road_node_distance`</span>
+<span class="sd">    are kept as the cheaper endpoint and the cost of walking to it.</span>
+
+<span class="sd">    `snap_pos` is measured in `road_edge_length` units: where that differs</span>
+<span class="sd">    from the geometry&#39;s own length the position is scaled, so a position and</span>
+<span class="sd">    a graph weight are never mixed on different scales.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Computing park distances for </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">geo_buildings_gdf</span><span class="p">)</span><span class="si">}</span><span class="s2"> buildings, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">geo_park_access_gdf</span><span class="p">)</span><span class="si">}</span><span class="s2"> access points&quot;</span><span class="p">)</span>
+    <span class="n">gdf</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">gdf</span><span class="o">.</span><span class="n">empty</span> <span class="ow">or</span> <span class="n">geo_road_edges_gdf</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">col</span><span class="p">,</span> <span class="n">dtype</span> <span class="ow">in</span> <span class="n">SNAP_COLUMNS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">fill</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">dtype</span> <span class="ow">is</span> <span class="nb">object</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;nan&quot;</span><span class="p">)</span>
+            <span class="n">gdf</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="n">fill</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">gdf</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">gdf</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">gdf</span>
 
-    <span class="c1"># per road node: the closest access point snapped to it</span>
-    <span class="n">valid_access</span> <span class="o">=</span> <span class="n">geo_park_access_gdf</span><span class="p">[</span><span class="n">geo_park_access_gdf</span><span class="p">[</span><span class="s2">&quot;nearest_road_node&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span>
-    <span class="n">best_access</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">valid_access</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;nearest_road_node_distance&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">&quot;nearest_road_node&quot;</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;nearest_road_node&quot;</span><span class="p">)</span>
-    <span class="p">)</span>
-    <span class="n">source</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>  <span class="c1"># virtual node, cannot collide with road node ids</span>
-    <span class="n">graph</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">()</span>
-    <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">geo_graph</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s2">&quot;road_edge_length&quot;</span><span class="p">):</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">graph</span><span class="o">.</span><span class="n">has_edge</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="ow">or</span> <span class="n">w</span> <span class="o">&lt;</span> <span class="n">graph</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">v</span><span class="p">][</span><span class="s2">&quot;w&quot;</span><span class="p">]:</span>
-            <span class="n">graph</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="n">w</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">node</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">best_access</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
-        <span class="n">graph</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="n">row</span><span class="p">[</span><span class="s2">&quot;nearest_road_node_distance&quot;</span><span class="p">])</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="n">geo_road_edges_gdf</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()[[</span><span class="s2">&quot;u&quot;</span><span class="p">,</span> <span class="s2">&quot;v&quot;</span><span class="p">,</span> <span class="s2">&quot;key&quot;</span><span class="p">,</span> <span class="s2">&quot;road_edge_length&quot;</span><span class="p">,</span> <span class="s2">&quot;geometry&quot;</span><span class="p">]]</span>
+    <span class="n">points</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span><span class="n">geometry</span><span class="o">=</span><span class="n">gdf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">centroid</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">index</span><span class="o">=</span><span class="n">gdf</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="n">gdf</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
+    <span class="n">near</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">sjoin_nearest</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">,</span> <span class="n">distance_col</span><span class="o">=</span><span class="s2">&quot;snap_offset&quot;</span><span class="p">)</span>
+    <span class="n">near</span> <span class="o">=</span> <span class="n">near</span><span class="p">[</span><span class="o">~</span><span class="n">near</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="s2">&quot;first&quot;</span><span class="p">)]</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">gdf</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
 
-    <span class="n">dist</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">nx</span><span class="o">.</span><span class="n">single_source_dijkstra</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">best_access</span><span class="p">)</span> <span class="k">else</span> <span class="p">({},</span> <span class="p">{})</span>
-    <span class="p">)</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">near</span><span class="p">[</span><span class="s2">&quot;index_right&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;int64&quot;</span><span class="p">)</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">edges</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()[</span><span class="n">idx</span><span class="p">]</span>
+    <span class="n">weights</span> <span class="o">=</span> <span class="n">edges</span><span class="p">[</span><span class="s2">&quot;road_edge_length&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)[</span><span class="n">idx</span><span class="p">]</span>
+    <span class="n">geom_length</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+    <span class="n">along</span> <span class="o">=</span> <span class="n">shapely</span><span class="o">.</span><span class="n">line_locate_point</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="n">points</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
+    <span class="n">scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">geom_length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">weights</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">geom_length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">geom_length</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">geo_buildings_gdf</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-            <span class="s2">&quot;building_id&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">geo_buildings_gdf</span><span class="p">[</span><span class="s2">&quot;building_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span><span class="p">),</span>
-            <span class="s2">&quot;closest_park_access_id&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">),</span>
-            <span class="s2">&quot;distance_manhattan&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
-        <span class="p">})</span>
+    <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;snap_edge_u&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">edges</span><span class="p">[</span><span class="s2">&quot;u&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()[</span><span class="n">idx</span><span class="p">]</span>
+    <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;snap_edge_v&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">edges</span><span class="p">[</span><span class="s2">&quot;v&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()[</span><span class="n">idx</span><span class="p">]</span>
+    <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;snap_edge_key&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">edges</span><span class="p">[</span><span class="s2">&quot;key&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()[</span><span class="n">idx</span><span class="p">]</span>
+    <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;snap_edge_length&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">weights</span>
+    <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;snap_pos&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">along</span> <span class="o">*</span> <span class="n">scale</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">weights</span><span class="p">)</span>
+    <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;snap_offset&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">near</span><span class="p">[</span><span class="s2">&quot;snap_offset&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
-    <span class="n">distances</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">building</span> <span class="ow">in</span> <span class="n">geo_buildings_gdf</span><span class="o">.</span><span class="n">itertuples</span><span class="p">():</span>
-        <span class="n">node</span> <span class="o">=</span> <span class="n">building</span><span class="o">.</span><span class="n">nearest_road_node</span>
-        <span class="k">if</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">dist</span><span class="p">:</span>
-            <span class="n">access_node</span> <span class="o">=</span> <span class="n">paths</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
-            <span class="n">d</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">dist</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="o">+</span> <span class="n">building</span><span class="o">.</span><span class="n">nearest_road_node_distance</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-            <span class="n">distances</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">building</span><span class="o">.</span><span class="n">building_id</span><span class="p">,</span> <span class="n">best_access</span><span class="o">.</span><span class="n">at</span><span class="p">[</span><span class="n">access_node</span><span class="p">,</span> <span class="s2">&quot;park_id&quot;</span><span class="p">],</span> <span class="n">d</span><span class="p">))</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">distances</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">building</span><span class="o">.</span><span class="n">building_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
-
-    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">distances</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;building_id&quot;</span><span class="p">,</span> <span class="s2">&quot;closest_park_access_id&quot;</span><span class="p">,</span> <span class="s2">&quot;distance_manhattan&quot;</span><span class="p">])</span>
+    <span class="n">to_u</span> <span class="o">=</span> <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;snap_offset&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;snap_pos&quot;</span><span class="p">]</span>
+    <span class="n">to_v</span> <span class="o">=</span> <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;snap_offset&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;snap_edge_length&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;snap_pos&quot;</span><span class="p">])</span>
+    <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;nearest_road_node&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">to_u</span> <span class="o">&lt;=</span> <span class="n">to_v</span><span class="p">,</span> <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;snap_edge_u&quot;</span><span class="p">],</span> <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;snap_edge_v&quot;</span><span class="p">])</span>
+    <span class="n">gdf</span><span class="p">[</span><span class="s2">&quot;nearest_road_node_distance&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">to_u</span><span class="p">,</span> <span class="n">to_v</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">gdf</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4181,89 +4183,27 @@ points. Unreachable buildings get None.</p>
 <div class="doc doc-object doc-function">
 
 
-<h3 id="verdance.t300.get_closest_park_euclidean" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">get_closest_park_euclidean</span><span class="p">(</span><span class="n">geo_buildings_gdf</span><span class="p">,</span> <span class="n">geo_park_sites_gdf</span><span class="p">)</span></code>
+<h3 id="verdance.t300.get_closest_park_manhattan" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_closest_park_manhattan</span><span class="p">(</span><span class="n">geo_graph</span><span class="p">,</span> <span class="n">geo_buildings_gdf</span><span class="p">,</span> <span class="n">geo_park_access_gdf</span><span class="p">)</span></code>
 
-<a href="#verdance.t300.get_closest_park_euclidean" class="headerlink" title="Permanent link">&para;</a></h3>
-
-
-    <div class="doc doc-contents ">
-
-        <p>Euclidean (straight-line) distance from each building to nearest park site polygon.</p>
-
-
-            <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/verdance/t300.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">185</span>
-<span class="normal">186</span>
-<span class="normal">187</span>
-<span class="normal">188</span>
-<span class="normal">189</span>
-<span class="normal">190</span>
-<span class="normal">191</span>
-<span class="normal">192</span>
-<span class="normal">193</span>
-<span class="normal">194</span>
-<span class="normal">195</span>
-<span class="normal">196</span>
-<span class="normal">197</span>
-<span class="normal">198</span>
-<span class="normal">199</span>
-<span class="normal">200</span>
-<span class="normal">201</span>
-<span class="normal">202</span>
-<span class="normal">203</span>
-<span class="normal">204</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_closest_park_euclidean</span><span class="p">(</span>
-    <span class="n">geo_buildings_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
-    <span class="n">geo_park_sites_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Euclidean (straight-line) distance from each building to nearest park site polygon.&quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">geo_park_sites_gdf</span><span class="o">.</span><span class="n">empty</span> <span class="ow">or</span> <span class="n">geo_buildings_gdf</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-            <span class="s2">&quot;building_id&quot;</span><span class="p">:</span> <span class="n">geo_buildings_gdf</span><span class="p">[</span><span class="s2">&quot;building_id&quot;</span><span class="p">],</span>
-            <span class="s2">&quot;closest_park_site_id&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-            <span class="s2">&quot;distance_euclidean&quot;</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;nan&quot;</span><span class="p">),</span>
-        <span class="p">})</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">sjoin_nearest</span><span class="p">(</span>
-        <span class="n">geo_buildings_gdf</span><span class="p">[[</span><span class="s2">&quot;building_id&quot;</span><span class="p">,</span> <span class="s2">&quot;geometry&quot;</span><span class="p">]],</span>
-        <span class="n">geo_park_sites_gdf</span><span class="p">[[</span><span class="s2">&quot;park_id&quot;</span><span class="p">,</span> <span class="s2">&quot;geometry&quot;</span><span class="p">]],</span>
-        <span class="n">distance_col</span><span class="o">=</span><span class="s2">&quot;distance_euclidean&quot;</span><span class="p">,</span>
-    <span class="p">)</span>
-    <span class="n">result</span><span class="p">[</span><span class="s2">&quot;distance_euclidean&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;distance_euclidean&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-    <span class="c1"># sjoin_nearest returns one row per tied nearest park — keep one per building</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="s2">&quot;building_id&quot;</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">result</span><span class="p">[[</span><span class="s2">&quot;building_id&quot;</span><span class="p">,</span> <span class="s2">&quot;park_id&quot;</span><span class="p">,</span> <span class="s2">&quot;distance_euclidean&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;park_id&quot;</span><span class="p">:</span> <span class="s2">&quot;closest_park_site_id&quot;</span><span class="p">})</span>
-</code></pre></div></td></tr></table></div>
-            </details>
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
-<h3 id="verdance.t300.get_closest_park" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">get_closest_park</span><span class="p">(</span><span class="n">sedona</span><span class="p">,</span> <span class="n">geo_graph</span><span class="p">,</span> <span class="n">geo_buildings_gdf</span><span class="p">,</span> <span class="n">geo_park_access_gdf</span><span class="p">,</span> <span class="n">geo_park_sites_gdf</span><span class="p">)</span></code>
-
-<a href="#verdance.t300.get_closest_park" class="headerlink" title="Permanent link">&para;</a></h3>
+<a href="#verdance.t300.get_closest_park_manhattan" class="headerlink" title="Permanent link">&para;</a></h3>
 
 
     <div class="doc doc-contents ">
 
-        <p>Combine network and Euclidean nearest-park distances into one row per building.</p>
-<p>Every building is kept: with no reachable park (or none within the search
-buffer) its distances are null.</p>
+        <p>Network shortest-path distance from each building to its nearest park access point.</p>
+<p>Despite the historical name and output column (<code>distance_manhattan</code>, kept
+for compatibility), this is road-network distance weighted by
+road_edge_length, plus the straight-line snap distances of building and
+access point to their nearest road nodes. Computed with a single
+multi-source Dijkstra from a virtual source linked to every access node
+(weighted by its snap distance), which equals the minimum over all access
+points. Unreachable buildings get None.</p>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/t300.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">207</span>
-<span class="normal">208</span>
-<span class="normal">209</span>
-<span class="normal">210</span>
-<span class="normal">211</span>
-<span class="normal">212</span>
-<span class="normal">213</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">213</span>
 <span class="normal">214</span>
 <span class="normal">215</span>
 <span class="normal">216</span>
@@ -4271,48 +4211,10 @@ buffer) its distances are null.</p>
 <span class="normal">218</span>
 <span class="normal">219</span>
 <span class="normal">220</span>
-<span class="normal">221</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_closest_park</span><span class="p">(</span>
-    <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span>
-    <span class="n">geo_graph</span><span class="p">:</span> <span class="n">nx</span><span class="o">.</span><span class="n">MultiGraph</span><span class="p">,</span>
-    <span class="n">geo_buildings_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
-    <span class="n">geo_park_access_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
-    <span class="n">geo_park_sites_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Combine network and Euclidean nearest-park distances into one row per building.</span>
-
-<span class="sd">    Every building is kept: with no reachable park (or none within the search</span>
-<span class="sd">    buffer) its distances are null.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">manhattan_df</span> <span class="o">=</span> <span class="n">get_closest_park_manhattan</span><span class="p">(</span><span class="n">geo_graph</span><span class="p">,</span> <span class="n">geo_buildings_gdf</span><span class="p">,</span> <span class="n">geo_park_access_gdf</span><span class="p">)</span>
-    <span class="n">euclidean_df</span> <span class="o">=</span> <span class="n">get_closest_park_euclidean</span><span class="p">(</span><span class="n">geo_buildings_gdf</span><span class="p">,</span> <span class="n">geo_park_sites_gdf</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">manhattan_df</span><span class="p">,</span> <span class="n">euclidean_df</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;building_id&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-            </details>
-    </div>
-
-</div>
-
-<div class="doc doc-object doc-function">
-
-
-<h3 id="verdance.t300.process_geo_code" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">process_geo_code</span><span class="p">(</span><span class="n">sedona</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">,</span> <span class="n">geo_code</span><span class="p">,</span> <span class="n">sub_geo_level</span><span class="p">,</span> <span class="n">road_nodes_gdf</span><span class="p">,</span> <span class="n">road_edges_gdf</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">parks_sites_gdf</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parks_access_gdf</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
-
-<a href="#verdance.t300.process_geo_code" class="headerlink" title="Permanent link">&para;</a></h3>
-
-
-    <div class="doc doc-contents ">
-
-        <p>Compute T300 (distance from each building to its nearest park) for one geo_code.</p>
-<p>Writes <code>T300_&lt;geo_code&gt;.csv</code> with columns building_id,
-closest_park_access_id, distance_manhattan (network distance),
-closest_park_site_id, distance_euclidean, <sub_geo_level>. Returns the
-DataFrame, the cached CSV when overwrite is False, or None on error.</p>
-
-
-            <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/verdance/t300.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">224</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
 <span class="normal">225</span>
 <span class="normal">226</span>
 <span class="normal">227</span>
@@ -4377,7 +4279,289 @@ DataFrame, the cached CSV when overwrite is False, or None on error.</p>
 <span class="normal">286</span>
 <span class="normal">287</span>
 <span class="normal">288</span>
-<span class="normal">289</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_geo_code</span><span class="p">(</span>
+<span class="normal">289</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_closest_park_manhattan</span><span class="p">(</span>
+    <span class="n">geo_graph</span><span class="p">:</span> <span class="n">nx</span><span class="o">.</span><span class="n">MultiGraph</span><span class="p">,</span>
+    <span class="n">geo_buildings_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
+    <span class="n">geo_park_access_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Network shortest-path distance from each building to its nearest park access point.</span>
+
+<span class="sd">    Despite the historical name and output column (`distance_manhattan`, kept</span>
+<span class="sd">    for compatibility), this is road-network distance weighted by</span>
+<span class="sd">    road_edge_length, plus the straight-line snap distances of building and</span>
+<span class="sd">    access point to their nearest road nodes. Computed with a single</span>
+<span class="sd">    multi-source Dijkstra from a virtual source linked to every access node</span>
+<span class="sd">    (weighted by its snap distance), which equals the minimum over all access</span>
+<span class="sd">    points. Unreachable buildings get None.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Computing park distances for </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">geo_buildings_gdf</span><span class="p">)</span><span class="si">}</span><span class="s2"> buildings, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">geo_park_access_gdf</span><span class="p">)</span><span class="si">}</span><span class="s2"> access points&quot;</span><span class="p">)</span>
+
+    <span class="c1"># per road node: the cheapest access point to reach it from, over both</span>
+    <span class="c1"># endpoints of every access point&#39;s snapped edge</span>
+    <span class="n">valid_access</span> <span class="o">=</span> <span class="n">geo_park_access_gdf</span><span class="p">[</span><span class="n">geo_park_access_gdf</span><span class="p">[</span><span class="s2">&quot;snap_edge_u&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span>
+    <span class="n">best_access</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">access</span> <span class="ow">in</span> <span class="n">valid_access</span><span class="o">.</span><span class="n">itertuples</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">node</span><span class="p">,</span> <span class="n">cost</span> <span class="ow">in</span> <span class="n">_attachments</span><span class="p">(</span><span class="n">access</span><span class="p">):</span>
+            <span class="n">current</span> <span class="o">=</span> <span class="n">best_access</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">cost</span> <span class="o">&lt;</span> <span class="n">current</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="n">best_access</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="n">access</span><span class="o">.</span><span class="n">park_id</span><span class="p">)</span>
+
+    <span class="n">source</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>  <span class="c1"># virtual node, cannot collide with road node ids</span>
+    <span class="n">graph</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">Graph</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">geo_graph</span><span class="o">.</span><span class="n">edges</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="s2">&quot;road_edge_length&quot;</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">graph</span><span class="o">.</span><span class="n">has_edge</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="ow">or</span> <span class="n">w</span> <span class="o">&lt;</span> <span class="n">graph</span><span class="p">[</span><span class="n">u</span><span class="p">][</span><span class="n">v</span><span class="p">][</span><span class="s2">&quot;w&quot;</span><span class="p">]:</span>
+            <span class="n">graph</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="n">w</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">node</span><span class="p">,</span> <span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="n">_park_id</span><span class="p">)</span> <span class="ow">in</span> <span class="n">best_access</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">graph</span><span class="o">.</span><span class="n">add_edge</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">node</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="n">cost</span><span class="p">)</span>
+
+    <span class="n">dist</span><span class="p">,</span> <span class="n">paths</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">nx</span><span class="o">.</span><span class="n">single_source_dijkstra</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="n">best_access</span> <span class="k">else</span> <span class="p">({},</span> <span class="p">{})</span>
+    <span class="p">)</span>
+
+    <span class="c1"># access points indexed by the street they sit on, so a building sharing</span>
+    <span class="c1"># that street can walk straight to one instead of out via an endpoint</span>
+    <span class="n">access_by_street</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]]</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">access</span> <span class="ow">in</span> <span class="n">valid_access</span><span class="o">.</span><span class="n">itertuples</span><span class="p">():</span>
+        <span class="n">street</span> <span class="o">=</span> <span class="n">_street</span><span class="p">(</span><span class="n">access</span><span class="p">)</span>
+        <span class="n">access_by_street</span><span class="p">[</span><span class="n">street</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">_position_from_low_node</span><span class="p">(</span><span class="n">access</span><span class="p">,</span> <span class="n">street</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">access</span><span class="o">.</span><span class="n">snap_offset</span><span class="p">),</span> <span class="n">access</span><span class="o">.</span><span class="n">park_id</span><span class="p">)</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">geo_buildings_gdf</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+            <span class="s2">&quot;building_id&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">geo_buildings_gdf</span><span class="p">[</span><span class="s2">&quot;building_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span><span class="p">),</span>
+            <span class="s2">&quot;closest_park_access_id&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">),</span>
+            <span class="s2">&quot;distance_manhattan&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+        <span class="p">})</span>
+
+    <span class="n">distances</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">building</span> <span class="ow">in</span> <span class="n">geo_buildings_gdf</span><span class="o">.</span><span class="n">itertuples</span><span class="p">():</span>
+        <span class="n">best_distance</span><span class="p">,</span> <span class="n">best_park</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;inf&quot;</span><span class="p">),</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">building</span><span class="o">.</span><span class="n">snap_edge_u</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">building</span><span class="o">.</span><span class="n">snap_edge_length</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">node</span><span class="p">,</span> <span class="n">cost</span> <span class="ow">in</span> <span class="n">_attachments</span><span class="p">(</span><span class="n">building</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">dist</span><span class="p">:</span>
+                    <span class="n">candidate</span> <span class="o">=</span> <span class="n">dist</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="o">+</span> <span class="n">cost</span>
+                    <span class="k">if</span> <span class="n">candidate</span> <span class="o">&lt;</span> <span class="n">best_distance</span><span class="p">:</span>
+                        <span class="c1"># paths[node][1] is the access node the walk starts from</span>
+                        <span class="n">best_distance</span><span class="p">,</span> <span class="n">best_park</span> <span class="o">=</span> <span class="n">candidate</span><span class="p">,</span> <span class="n">best_access</span><span class="p">[</span><span class="n">paths</span><span class="p">[</span><span class="n">node</span><span class="p">][</span><span class="mi">1</span><span class="p">]][</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">street</span> <span class="o">=</span> <span class="n">_street</span><span class="p">(</span><span class="n">building</span><span class="p">)</span>
+            <span class="n">position</span> <span class="o">=</span> <span class="n">_position_from_low_node</span><span class="p">(</span><span class="n">building</span><span class="p">,</span> <span class="n">street</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="k">for</span> <span class="n">access_position</span><span class="p">,</span> <span class="n">access_offset</span><span class="p">,</span> <span class="n">park_id</span> <span class="ow">in</span> <span class="n">access_by_street</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">street</span><span class="p">,</span> <span class="p">()):</span>
+                <span class="n">candidate</span> <span class="o">=</span> <span class="n">building</span><span class="o">.</span><span class="n">snap_offset</span> <span class="o">+</span> <span class="n">access_offset</span> <span class="o">+</span> <span class="nb">abs</span><span class="p">(</span><span class="n">position</span> <span class="o">-</span> <span class="n">access_position</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">candidate</span> <span class="o">&lt;</span> <span class="n">best_distance</span><span class="p">:</span>
+                    <span class="n">best_distance</span><span class="p">,</span> <span class="n">best_park</span> <span class="o">=</span> <span class="n">candidate</span><span class="p">,</span> <span class="n">park_id</span>
+        <span class="k">if</span> <span class="n">best_park</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">distances</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">building</span><span class="o">.</span><span class="n">building_id</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">distances</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">building</span><span class="o">.</span><span class="n">building_id</span><span class="p">,</span> <span class="n">best_park</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">best_distance</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
+
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">distances</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;building_id&quot;</span><span class="p">,</span> <span class="s2">&quot;closest_park_access_id&quot;</span><span class="p">,</span> <span class="s2">&quot;distance_manhattan&quot;</span><span class="p">])</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="verdance.t300.get_closest_park_euclidean" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_closest_park_euclidean</span><span class="p">(</span><span class="n">geo_buildings_gdf</span><span class="p">,</span> <span class="n">geo_park_sites_gdf</span><span class="p">)</span></code>
+
+<a href="#verdance.t300.get_closest_park_euclidean" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Euclidean (straight-line) distance from each building to nearest park site polygon.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/verdance/t300.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">292</span>
+<span class="normal">293</span>
+<span class="normal">294</span>
+<span class="normal">295</span>
+<span class="normal">296</span>
+<span class="normal">297</span>
+<span class="normal">298</span>
+<span class="normal">299</span>
+<span class="normal">300</span>
+<span class="normal">301</span>
+<span class="normal">302</span>
+<span class="normal">303</span>
+<span class="normal">304</span>
+<span class="normal">305</span>
+<span class="normal">306</span>
+<span class="normal">307</span>
+<span class="normal">308</span>
+<span class="normal">309</span>
+<span class="normal">310</span>
+<span class="normal">311</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_closest_park_euclidean</span><span class="p">(</span>
+    <span class="n">geo_buildings_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
+    <span class="n">geo_park_sites_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Euclidean (straight-line) distance from each building to nearest park site polygon.&quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">geo_park_sites_gdf</span><span class="o">.</span><span class="n">empty</span> <span class="ow">or</span> <span class="n">geo_buildings_gdf</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+            <span class="s2">&quot;building_id&quot;</span><span class="p">:</span> <span class="n">geo_buildings_gdf</span><span class="p">[</span><span class="s2">&quot;building_id&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;closest_park_site_id&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="s2">&quot;distance_euclidean&quot;</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="s2">&quot;nan&quot;</span><span class="p">),</span>
+        <span class="p">})</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">sjoin_nearest</span><span class="p">(</span>
+        <span class="n">geo_buildings_gdf</span><span class="p">[[</span><span class="s2">&quot;building_id&quot;</span><span class="p">,</span> <span class="s2">&quot;geometry&quot;</span><span class="p">]],</span>
+        <span class="n">geo_park_sites_gdf</span><span class="p">[[</span><span class="s2">&quot;park_id&quot;</span><span class="p">,</span> <span class="s2">&quot;geometry&quot;</span><span class="p">]],</span>
+        <span class="n">distance_col</span><span class="o">=</span><span class="s2">&quot;distance_euclidean&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">result</span><span class="p">[</span><span class="s2">&quot;distance_euclidean&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;distance_euclidean&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="c1"># sjoin_nearest returns one row per tied nearest park — keep one per building</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="s2">&quot;building_id&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span><span class="p">[[</span><span class="s2">&quot;building_id&quot;</span><span class="p">,</span> <span class="s2">&quot;park_id&quot;</span><span class="p">,</span> <span class="s2">&quot;distance_euclidean&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;park_id&quot;</span><span class="p">:</span> <span class="s2">&quot;closest_park_site_id&quot;</span><span class="p">})</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="verdance.t300.get_closest_park" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_closest_park</span><span class="p">(</span><span class="n">sedona</span><span class="p">,</span> <span class="n">geo_graph</span><span class="p">,</span> <span class="n">geo_buildings_gdf</span><span class="p">,</span> <span class="n">geo_park_access_gdf</span><span class="p">,</span> <span class="n">geo_park_sites_gdf</span><span class="p">)</span></code>
+
+<a href="#verdance.t300.get_closest_park" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Combine network and Euclidean nearest-park distances into one row per building.</p>
+<p>Every building is kept: with no reachable park (or none within the search
+buffer) its distances are null.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/verdance/t300.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">314</span>
+<span class="normal">315</span>
+<span class="normal">316</span>
+<span class="normal">317</span>
+<span class="normal">318</span>
+<span class="normal">319</span>
+<span class="normal">320</span>
+<span class="normal">321</span>
+<span class="normal">322</span>
+<span class="normal">323</span>
+<span class="normal">324</span>
+<span class="normal">325</span>
+<span class="normal">326</span>
+<span class="normal">327</span>
+<span class="normal">328</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_closest_park</span><span class="p">(</span>
+    <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span>
+    <span class="n">geo_graph</span><span class="p">:</span> <span class="n">nx</span><span class="o">.</span><span class="n">MultiGraph</span><span class="p">,</span>
+    <span class="n">geo_buildings_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
+    <span class="n">geo_park_access_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
+    <span class="n">geo_park_sites_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Combine network and Euclidean nearest-park distances into one row per building.</span>
+
+<span class="sd">    Every building is kept: with no reachable park (or none within the search</span>
+<span class="sd">    buffer) its distances are null.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">manhattan_df</span> <span class="o">=</span> <span class="n">get_closest_park_manhattan</span><span class="p">(</span><span class="n">geo_graph</span><span class="p">,</span> <span class="n">geo_buildings_gdf</span><span class="p">,</span> <span class="n">geo_park_access_gdf</span><span class="p">)</span>
+    <span class="n">euclidean_df</span> <span class="o">=</span> <span class="n">get_closest_park_euclidean</span><span class="p">(</span><span class="n">geo_buildings_gdf</span><span class="p">,</span> <span class="n">geo_park_sites_gdf</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">manhattan_df</span><span class="p">,</span> <span class="n">euclidean_df</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;building_id&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="verdance.t300.process_geo_code" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">process_geo_code</span><span class="p">(</span><span class="n">sedona</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">,</span> <span class="n">geo_code</span><span class="p">,</span> <span class="n">sub_geo_level</span><span class="p">,</span> <span class="n">road_nodes_gdf</span><span class="p">,</span> <span class="n">road_edges_gdf</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">parks_sites_gdf</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">parks_access_gdf</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#verdance.t300.process_geo_code" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Compute T300 (distance from each building to its nearest park) for one geo_code.</p>
+<p>Writes <code>T300_&lt;geo_code&gt;.csv</code> with columns building_id,
+closest_park_access_id, distance_manhattan (network distance),
+closest_park_site_id, distance_euclidean, <sub_geo_level>. Returns the
+DataFrame, the cached CSV when overwrite is False, or None on error.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/verdance/t300.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">331</span>
+<span class="normal">332</span>
+<span class="normal">333</span>
+<span class="normal">334</span>
+<span class="normal">335</span>
+<span class="normal">336</span>
+<span class="normal">337</span>
+<span class="normal">338</span>
+<span class="normal">339</span>
+<span class="normal">340</span>
+<span class="normal">341</span>
+<span class="normal">342</span>
+<span class="normal">343</span>
+<span class="normal">344</span>
+<span class="normal">345</span>
+<span class="normal">346</span>
+<span class="normal">347</span>
+<span class="normal">348</span>
+<span class="normal">349</span>
+<span class="normal">350</span>
+<span class="normal">351</span>
+<span class="normal">352</span>
+<span class="normal">353</span>
+<span class="normal">354</span>
+<span class="normal">355</span>
+<span class="normal">356</span>
+<span class="normal">357</span>
+<span class="normal">358</span>
+<span class="normal">359</span>
+<span class="normal">360</span>
+<span class="normal">361</span>
+<span class="normal">362</span>
+<span class="normal">363</span>
+<span class="normal">364</span>
+<span class="normal">365</span>
+<span class="normal">366</span>
+<span class="normal">367</span>
+<span class="normal">368</span>
+<span class="normal">369</span>
+<span class="normal">370</span>
+<span class="normal">371</span>
+<span class="normal">372</span>
+<span class="normal">373</span>
+<span class="normal">374</span>
+<span class="normal">375</span>
+<span class="normal">376</span>
+<span class="normal">377</span>
+<span class="normal">378</span>
+<span class="normal">379</span>
+<span class="normal">380</span>
+<span class="normal">381</span>
+<span class="normal">382</span>
+<span class="normal">383</span>
+<span class="normal">384</span>
+<span class="normal">385</span>
+<span class="normal">386</span>
+<span class="normal">387</span>
+<span class="normal">388</span>
+<span class="normal">389</span>
+<span class="normal">390</span>
+<span class="normal">391</span>
+<span class="normal">392</span>
+<span class="normal">393</span>
+<span class="normal">394</span>
+<span class="normal">395</span>
+<span class="normal">396</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_geo_code</span><span class="p">(</span>
     <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span>
     <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">geo_code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
