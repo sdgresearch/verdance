@@ -929,8 +929,18 @@ so no API token is stored anywhere. To cut one:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v&lt;version&gt;<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;v&lt;version&gt;&quot;</span>
 git<span class="w"> </span>push<span class="w"> </span>&lt;remote-for-sdgresearch&gt;<span class="w"> </span>v&lt;version&gt;<span class="w">   </span><span class="c1"># `upstream`, when working from a fork</span>
 </code></pre></div>
-<p>The tag triggers <code>.github/workflows/release.yml</code>, which builds the sdist and wheel and
-uploads them. To check a build locally first:</p>
+<p>The tag triggers <code>.github/workflows/release.yml</code>, which builds the sdist and wheel,
+uploads them to PyPI, and then cuts a GitHub Release for the tag. The release notes are
+the version's section of <code>CHANGELOG.md</code>, extracted by <code>scripts/release_notes.py</code>, and the
+built sdist and wheel are attached to it. A version whose changelog section is missing
+still gets a release, with a generic note and a workflow warning.</p>
+<p>Because the notes are read from the default branch rather than from the tag, a changelog
+correction can be published without re-tagging: run the workflow manually
+(<strong>Actions -&gt; Release -&gt; Run workflow</strong>) and give it the existing tag. A manual run
+rebuilds the tag, refreshes its GitHub Release and re-uploads the attachments, but skips
+the PyPI job — PyPI refuses to re-upload a version it already serves. That manual path is
+also how a tag cut before this step existed gets a release.</p>
+<p>To check a build locally first:</p>
 <div class="highlight"><pre><span></span><code>rm<span class="w"> </span>-rf<span class="w"> </span>dist<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>uv<span class="w"> </span>build<span class="w">                   </span><span class="c1"># dist/verdance-&lt;version&gt;.tar.gz and .whl</span>
 uvx<span class="w"> </span>twine<span class="w"> </span>check<span class="w"> </span>--strict<span class="w"> </span>dist/*
 </code></pre></div>
