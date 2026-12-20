@@ -1029,7 +1029,10 @@ Visibility, use the <code>verdance</code> CLI.</p>
 <span class="normal">192</span>
 <span class="normal">193</span>
 <span class="normal">194</span>
-<span class="normal">195</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
     <span class="n">config</span><span class="p">,</span>
     <span class="n">process</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
@@ -1164,7 +1167,10 @@ Visibility, use the <code>verdance</code> CLI.</p>
     <span class="n">write_run_manifest</span><span class="p">(</span>
         <span class="n">output_dir</span><span class="p">,</span> <span class="n">process</span><span class="p">,</span> <span class="n">codes</span><span class="p">,</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">codes</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">failed</span><span class="p">],</span> <span class="n">failed</span><span class="p">,</span>
         <span class="n">cfg</span><span class="o">=</span><span class="n">cfg</span><span class="p">,</span> <span class="n">duration_s</span><span class="o">=</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">,</span>
-        <span class="n">extra</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;geo_level&quot;</span><span class="p">:</span> <span class="n">gl</span><span class="p">,</span> <span class="s2">&quot;sub_geo_level&quot;</span><span class="p">:</span> <span class="n">sgl</span><span class="p">,</span> <span class="s2">&quot;buffer&quot;</span><span class="p">:</span> <span class="n">buffer</span><span class="p">},</span>
+        <span class="n">extra</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">&quot;geo_level&quot;</span><span class="p">:</span> <span class="n">gl</span><span class="p">,</span> <span class="s2">&quot;sub_geo_level&quot;</span><span class="p">:</span> <span class="n">sgl</span><span class="p">,</span> <span class="s2">&quot;buffer&quot;</span><span class="p">:</span> <span class="n">buffer</span><span class="p">,</span>
+            <span class="o">**</span><span class="p">({</span><span class="s2">&quot;query_method&quot;</span><span class="p">:</span> <span class="n">query_method</span><span class="p">}</span> <span class="k">if</span> <span class="n">process</span> <span class="o">==</span> <span class="s2">&quot;T3&quot;</span> <span class="k">else</span> <span class="p">{}),</span>
+        <span class="p">},</span>
         <span class="n">merge_existing</span><span class="o">=</span><span class="p">(</span><span class="n">geo_code</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">),</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">results</span>
