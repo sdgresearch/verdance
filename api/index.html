@@ -891,8 +891,7 @@ Visibility, use the <code>verdance</code> CLI.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/api.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 57</span>
-<span class="normal"> 58</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 58</span>
 <span class="normal"> 59</span>
 <span class="normal"> 60</span>
 <span class="normal"> 61</span>
@@ -1032,7 +1031,15 @@ Visibility, use the <code>verdance</code> CLI.</p>
 <span class="normal">195</span>
 <span class="normal">196</span>
 <span class="normal">197</span>
-<span class="normal">198</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
     <span class="n">config</span><span class="p">,</span>
     <span class="n">process</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
@@ -1055,6 +1062,7 @@ Visibility, use the <code>verdance</code> CLI.</p>
     <span class="n">rule_t30_buffer</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">rule_distance</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;euclidean&quot;</span><span class="p">,</span>
     <span class="n">rule_t3_metric</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;proximity&quot;</span><span class="p">,</span>
+    <span class="n">rebuild_cache</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Run one verdance process programmatically and return its result.</span>
 
@@ -1128,7 +1136,7 @@ Visibility, use the <code>verdance</code> CLI.</p>
 
     <span class="c1"># only T300 walks the road network and parks; the rest skip ~900 MB of reads</span>
     <span class="n">tables</span> <span class="o">=</span> <span class="n">load_tables</span><span class="p">(</span><span class="n">sedona</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="n">dggs</span><span class="o">=</span><span class="n">dggs</span><span class="p">,</span> <span class="n">dggs_resolution</span><span class="o">=</span><span class="n">dggs_resolution</span><span class="p">,</span>
-                         <span class="n">load_roads_parks</span><span class="o">=</span><span class="p">(</span><span class="n">process</span> <span class="o">==</span> <span class="s2">&quot;T300&quot;</span><span class="p">))</span>
+                         <span class="n">load_roads_parks</span><span class="o">=</span><span class="p">(</span><span class="n">process</span> <span class="o">==</span> <span class="s2">&quot;T300&quot;</span><span class="p">),</span> <span class="n">rebuild_cache</span><span class="o">=</span><span class="n">rebuild_cache</span><span class="p">)</span>
     <span class="n">dirs</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="s2">&quot;output_dirs&quot;</span><span class="p">]</span>
     <span class="n">gl</span> <span class="o">=</span> <span class="n">geo_level</span> <span class="ow">or</span> <span class="n">geo_levels</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">sgl</span> <span class="o">=</span> <span class="n">sub_geo_level</span> <span class="ow">or</span> <span class="p">(</span><span class="n">geo_levels</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">geo_levels</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">geo_levels</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
@@ -1170,6 +1178,12 @@ Visibility, use the <code>verdance</code> CLI.</p>
         <span class="n">extra</span><span class="o">=</span><span class="p">{</span>
             <span class="s2">&quot;geo_level&quot;</span><span class="p">:</span> <span class="n">gl</span><span class="p">,</span> <span class="s2">&quot;sub_geo_level&quot;</span><span class="p">:</span> <span class="n">sgl</span><span class="p">,</span> <span class="s2">&quot;buffer&quot;</span><span class="p">:</span> <span class="n">buffer</span><span class="p">,</span>
             <span class="o">**</span><span class="p">({</span><span class="s2">&quot;query_method&quot;</span><span class="p">:</span> <span class="n">query_method</span><span class="p">}</span> <span class="k">if</span> <span class="n">process</span> <span class="o">==</span> <span class="s2">&quot;T3&quot;</span> <span class="k">else</span> <span class="p">{}),</span>
+            <span class="s2">&quot;inputs_key&quot;</span><span class="p">:</span> <span class="n">provenance</span><span class="o">.</span><span class="n">inputs_key</span><span class="p">(</span><span class="n">cfg</span><span class="p">),</span>
+            <span class="s2">&quot;params&quot;</span><span class="p">:</span> <span class="n">provenance</span><span class="o">.</span><span class="n">module_params</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">process</span><span class="p">,</span> <span class="p">{</span>
+                <span class="s2">&quot;buffer&quot;</span><span class="p">:</span> <span class="n">buffer</span><span class="p">,</span> <span class="s2">&quot;tree_area&quot;</span><span class="p">:</span> <span class="n">tree_area</span><span class="p">,</span> <span class="s2">&quot;tree_height&quot;</span><span class="p">:</span> <span class="n">tree_height</span><span class="p">,</span>
+                <span class="s2">&quot;query_method&quot;</span><span class="p">:</span> <span class="n">query_method</span><span class="p">,</span> <span class="s2">&quot;low_threshold&quot;</span><span class="p">:</span> <span class="n">low_threshold</span><span class="p">,</span>
+                <span class="s2">&quot;high_threshold&quot;</span><span class="p">:</span> <span class="n">high_threshold</span><span class="p">,</span> <span class="s2">&quot;gee_scale&quot;</span><span class="p">:</span> <span class="n">gee_scale</span><span class="p">,</span>
+            <span class="p">}),</span>
         <span class="p">},</span>
         <span class="n">merge_existing</span><span class="o">=</span><span class="p">(</span><span class="n">geo_code</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">),</span>
     <span class="p">)</span>

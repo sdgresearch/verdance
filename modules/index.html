@@ -441,6 +441,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-parquet-input-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The parquet input cache
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The parquet input cache">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#building-identifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building identifiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-results-are-comparable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which results are comparable
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#canopy-cover-source-t30-t30_buildings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -972,6 +1011,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-parquet-input-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The parquet input cache
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The parquet input cache">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#building-identifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building identifiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-results-are-comparable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which results are comparable
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#canopy-cover-source-t30-t30_buildings" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1202,6 +1280,7 @@ verdance<span class="w"> </span>viz<span class="w"> </span>-c<span class="w"> </
 <li><code>--geo_code CODE</code> — process a single geography instead of all</li>
 <li><code>--parallel --n_workers 4</code> — process geo codes concurrently (per-geo Spark views are isolated, so results match sequential runs)</li>
 <li><code>--no-overwrite</code> — skip geo codes whose output CSV already exists (resume an interrupted run)</li>
+<li><code>--rebuild_cache</code> — rebuild <code>database/</code> from the current inputs instead of reusing it; also the way past an <em>inputs changed</em> refusal (see <a href="#the-parquet-input-cache">The parquet input cache</a>)</li>
 <li><code>--query_method sql|rdd</code> — Sedona join strategy for T3 (default <code>sql</code>). <code>sql</code> uses an indexed spatial join and returns a row for <em>every</em> building, with <code>tree_count</code> 0 where no tree is in range; <code>rdd</code> omits those buildings (Merge zero-fills them, so merged totals match, but its per-geo CSVs are incomplete on their own). On the London region (2.83M buildings × 2.58M trees) <code>sql</code> took 47 s against 74 s for <code>rdd</code></li>
 <li><code>--tree_area</code> / <code>--tree_height</code> — a tree counts in T3 and Visibility only if its canopy area (m²) and height (m) are <em>strictly greater</em> than these (defaults 10 and 3)</li>
 <li><code>--vis_engine raster|vector</code> — Visibility engine (default <code>visibility.engine</code>, i.e. <code>raster</code>; see <a href="#tree-visibility-visibility-optional">Tree visibility</a>)</li>
@@ -1211,6 +1290,64 @@ verdance<span class="w"> </span>viz<span class="w"> </span>-c<span class="w"> </
 <li><code>--rule_t3_buffer</code>, <code>--rule_t3_metric</code>, <code>--rule_t30_buffer</code>, <code>--rule_distance</code> — how Merge evaluates the rule per building (see <a href="#merge-and-the-3-30-300-rule">Merge</a>)</li>
 <li><code>--log_level</code> — console log verbosity (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>)</li>
 </ul>
+<h2 id="the-parquet-input-cache">The parquet input cache<a class="headerlink" href="#the-parquet-input-cache" title="Permanent link">&para;</a></h2>
+<p>Every module reads <code>&lt;output&gt;/database/</code>, not the raw inputs: the first run converts the footprints, boundaries, parks and roads to parquet in the configured CRS, builds the buildings overlay, and every later run reuses them. Two things about that cache decide whether results from different runs can be put in one table.</p>
+<h3 id="building-identifiers">Building identifiers<a class="headerlink" href="#building-identifiers" title="Permanent link">&para;</a></h3>
+<p><code>building_id</code> is canonicalised once, when the cache is built, and every output keys buildings by that string:</p>
+<table>
+<thead>
+<tr>
+<th>Source value</th>
+<th>Recorded as</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1001</code>, <code>1001.0</code></td>
+<td><code>"1001"</code></td>
+<td>One null anywhere in the id column makes pandas read the whole column as float64, so <code>1001</code> arrives as <code>1001.0</code>; a plain <code>str()</code> then writes <code>"1001"</code> in one file and <code>"1001.0"</code> in another</td>
+</tr>
+<tr>
+<td><code>" 1001 "</code></td>
+<td><code>"1001"</code></td>
+<td>Whitespace is not part of an identifier</td>
+</tr>
+<tr>
+<td><code>"01"</code></td>
+<td><code>"01"</code></td>
+<td>A leading zero <strong>is</strong> part of one. Colombian DANE and IGAC codes are fixed-width, so <code>"01"</code> and <code>"1"</code> stay different buildings</td>
+</tr>
+<tr>
+<td><code>""</code>, <code>"   "</code>, null</td>
+<td>null</td>
+<td>A building with no identifier cannot be reported per building; it is dropped by the per-building join and counted in no denominator</td>
+</tr>
+</tbody>
+</table>
+<p>This has to happen in the cache, before any module reads it. Measured on Spark 3.5.5 before it did: joining a numeric overlay <code>building_id</code> against the modules' stringified one, building <code>1</code> was handed building <code>'01'</code>'s five trees and building <code>2</code> building <code>' 2 '</code>'s six, because Spark resolves <code>&lt;number&gt; = &lt;string&gt;</code> by casting the <em>string</em> side. Past 2^53 a double id collides with a <em>different</em> string id and takes its row — a wrong value, not a missing one — and under <code>spark.sql.ansi.enabled</code> (optional in Spark 3.5, the default in Spark 4.0) the first non-numeric id aborts the job with <code>CAST_INVALID_INPUT</code>. Normalising only the overlay would have been worse than nothing, because T3 and T300 stringify with <code>.astype(str)</code>.</p>
+<p>Footprints that share an id are reported when the cache is built, naming the count and some examples. Merge still refuses to consolidate them, but the warning now arrives before the modules run rather than after.</p>
+<h3 id="which-results-are-comparable">Which results are comparable<a class="headerlink" href="#which-results-are-comparable" title="Permanent link">&para;</a></h3>
+<p><code>database/provenance.json</code> records what the cache was built from: the cache format version, the CRS, the geography columns, the context-ring width, and a fingerprint of every input layer — a file's size and modification time, or the query parameters for a layer fetched from OSM, Overture or Open Buildings, together with the column names each layer is read through.</p>
+<p>Reusing a cache is checked against that record, and there are four outcomes:</p>
+<ul>
+<li><strong>Matching</strong> — reused silently.</li>
+<li><strong>Changed inputs</strong> — the run stops, listing the fields that differ (<code>layers.buildings.file.size: 418 -&gt; 502</code>, <code>crs: 'EPSG:27700' -&gt; 'EPSG:3857'</code>, …). This is the case that silently mixes observations: the per-region CSVs already in the directory measured the old footprints' identifiers, so consolidating them with a cache rebuilt from new ones produces one table describing two cities. Re-run with <code>--rebuild_cache</code>, use a fresh <code>output.base_dir</code>, or delete <code>provenance.json</code> to accept the cache as it stands.</li>
+<li><strong>An older cache format</strong> — reported as such rather than as changed inputs, since it is the cache's own contents that differ.</li>
+<li><strong>No record at all</strong> — every directory created before this existed. Its contents cannot be checked against anything, so the format version is left unset and the current inputs are recorded: the run warns that results from it are not known to be comparable with a fresh run, but a <em>later</em> change is still caught.</li>
+</ul>
+<p>Each module's manifest carries the same two facts about its own run:</p>
+<ul>
+<li><code>inputs_key</code> — a short hash of the record above, as it stood when that module ran.</li>
+<li><code>params</code> — the effective parameters that change <em>that</em> module's output, CLI overrides included (<code>tree_height</code> and <code>query_method</code> for T3, the canopy height band for T30, nothing for T300). Scoped deliberately: the whole-config <code>config_hash</code> beside it moves whenever any unrelated setting does, which is why it can only ever be recorded and not acted on.</li>
+</ul>
+<p>A single-region retry (<code>--geo_code</code>) compares both against the existing manifest:</p>
+<ul>
+<li>Same parameters, same inputs — merged into the manifest as before, silently.</li>
+<li>Changed parameters — the manifest records <code>superseded_params</code> and <code>regions_needing_rerun</code>, and the run names the parameter and lists the regions still holding the old measurement. Change <code>--tree_height</code> from 3 to 5 and retry one district of three, and the log says <code>tree_height: 3 -&gt; 5</code> and <code>['D1', 'D3']</code>.</li>
+<li>A rebuilt cache since — <code>superseded_inputs_key</code>, and the same list of regions.</li>
+</ul>
+<p>Merge checks the whole set before consolidating: modules recording different <code>inputs_key</code>s did not measure the same city, and modules whose manifests predate provenance recording cannot be shown to match <em>or</em> to differ. Both are reported and written into <code>merge_outcome.json</code> under <code>provenance</code>, so a published result carries the fact. Merge reports rather than refuses — it only consolidates, and refusing would strand finished work.</p>
 <h2 id="canopy-cover-source-t30-t30_buildings">Canopy cover source (T30, T30_buildings)<a class="headerlink" href="#canopy-cover-source-t30-t30_buildings" title="Permanent link">&para;</a></h2>
 <p>T30 and T30_buildings pick their canopy source by what's configured, in priority order:</p>
 <ol>
@@ -1475,6 +1612,7 @@ verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </
 <span class="w">  </span><span class="nt">&quot;units_with_unknowns&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;meets_3&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;meets_30&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;meets_300&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;meets_3_30_300&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>When the modules being merged disagree about what they measured, a <code>provenance</code> key records that too (see <a href="#which-results-are-comparable">Which results are comparable</a>) — a complete run over incomparable inputs is worse than a partial one over consistent ones.</p>
 <p><code>outcome</code> is <code>complete</code> only when no criterion has an unknown anywhere. <code>units_with_unknowns</code> is there because one unmeasured building and half the city are both "partial" and a caller usually needs to tell them apart. A partial run still exits 0, since failing on one district of forty is ordinary and the rest of the table is worth having; <code>verdance --process Merge --fail_on_partial</code> exits 2 instead, for callers that must not publish a half-measured city.</p>
 <h3 id="status-and-evidence-columns">Status and evidence columns<a class="headerlink" href="#status-and-evidence-columns" title="Permanent link">&para;</a></h3>
 <p>A value alone cannot say whether it may be read as an observation — a zero can be a measurement, a placeholder Merge filled in, or a building whose identifier failed to join, and all three look identical in the column. So each criterion carries <code>t3_status</code>, <code>t30_status</code> and <code>t300_status</code> beside its value, with a <code>_evidence</code> column giving the reason in words whenever the status is not <code>measured</code>:</p>
