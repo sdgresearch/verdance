@@ -1039,7 +1039,13 @@ Visibility, use the <code>verdance</code> CLI.</p>
 <span class="normal">203</span>
 <span class="normal">204</span>
 <span class="normal">205</span>
-<span class="normal">206</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
     <span class="n">config</span><span class="p">,</span>
     <span class="n">process</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
@@ -1063,6 +1069,7 @@ Visibility, use the <code>verdance</code> CLI.</p>
     <span class="n">rule_distance</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;euclidean&quot;</span><span class="p">,</span>
     <span class="n">rule_t3_metric</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;proximity&quot;</span><span class="p">,</span>
     <span class="n">rebuild_cache</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">max_snap_distance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Run one verdance process programmatically and return its result.</span>
 
@@ -1083,6 +1090,10 @@ Visibility, use the <code>verdance</code> CLI.</p>
         <span class="p">)</span>
 
     <span class="n">cfg</span> <span class="o">=</span> <span class="n">config</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="k">else</span> <span class="n">load_config</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">max_snap_distance</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">max_snap_distance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;max_snap_distance must be &gt;= 0, got </span><span class="si">{</span><span class="n">max_snap_distance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">cfg</span><span class="o">.</span><span class="n">max_snap_distance</span> <span class="o">=</span> <span class="n">max_snap_distance</span>
     <span class="n">geo_levels</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">geo_levels</span>
 
     <span class="k">if</span> <span class="n">query_method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;sql&quot;</span><span class="p">,</span> <span class="s2">&quot;rdd&quot;</span><span class="p">):</span>
@@ -1183,6 +1194,7 @@ Visibility, use the <code>verdance</code> CLI.</p>
                 <span class="s2">&quot;buffer&quot;</span><span class="p">:</span> <span class="n">buffer</span><span class="p">,</span> <span class="s2">&quot;tree_area&quot;</span><span class="p">:</span> <span class="n">tree_area</span><span class="p">,</span> <span class="s2">&quot;tree_height&quot;</span><span class="p">:</span> <span class="n">tree_height</span><span class="p">,</span>
                 <span class="s2">&quot;query_method&quot;</span><span class="p">:</span> <span class="n">query_method</span><span class="p">,</span> <span class="s2">&quot;low_threshold&quot;</span><span class="p">:</span> <span class="n">low_threshold</span><span class="p">,</span>
                 <span class="s2">&quot;high_threshold&quot;</span><span class="p">:</span> <span class="n">high_threshold</span><span class="p">,</span> <span class="s2">&quot;gee_scale&quot;</span><span class="p">:</span> <span class="n">gee_scale</span><span class="p">,</span>
+                <span class="s2">&quot;max_snap_distance&quot;</span><span class="p">:</span> <span class="n">cfg</span><span class="o">.</span><span class="n">max_snap_distance</span><span class="p">,</span>
             <span class="p">}),</span>
         <span class="p">},</span>
         <span class="n">merge_existing</span><span class="o">=</span><span class="p">(</span><span class="n">geo_code</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">),</span>
@@ -1362,7 +1374,12 @@ here rather than part-way through a long Spark run.</p>
 <span class="normal">210</span>
 <span class="normal">211</span>
 <span class="normal">212</span>
-<span class="normal">213</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_config</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VerdanceConfig</span><span class="p">:</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_config</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VerdanceConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Load and validate a verdance YAML config into a `VerdanceConfig`.</span>
 
 <span class="sd">    Unknown keys, missing required sections and a geographic `crs` are rejected</span>
@@ -1417,6 +1434,10 @@ here rather than part-way through a long Spark run.</p>
     <span class="n">context_buffer</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;context_buffer&quot;</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">_is_num</span><span class="p">(</span><span class="n">context_buffer</span><span class="p">)</span> <span class="ow">or</span> <span class="n">context_buffer</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;context_buffer must be a non-negative number (metres), got </span><span class="si">{</span><span class="n">context_buffer</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">max_snap_distance</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;max_snap_distance&quot;</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_is_num</span><span class="p">(</span><span class="n">max_snap_distance</span><span class="p">)</span> <span class="ow">or</span> <span class="n">max_snap_distance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;max_snap_distance must be a non-negative number (metres), got </span><span class="si">{</span><span class="n">max_snap_distance</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="s2">&quot;output&quot;</span><span class="p">],</span> <span class="nb">dict</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Config section &#39;output&#39; must be a mapping, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="s1">&#39;output&#39;</span><span class="p">])</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
@@ -1511,6 +1532,7 @@ here rather than part-way through a long Spark run.</p>
         <span class="n">visibility</span><span class="o">=</span><span class="n">visibility_cfg</span><span class="p">,</span>
         <span class="n">terrain</span><span class="o">=</span><span class="n">terrain_cfg</span><span class="p">,</span>
         <span class="n">context_buffer</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">context_buffer</span><span class="p">),</span>
+        <span class="n">max_snap_distance</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">max_snap_distance</span><span class="p">),</span>
     <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>

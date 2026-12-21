@@ -831,6 +831,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#verdance.pipeline.park_eligibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        park_eligibility
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1345,6 +1356,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#verdance.pipeline.park_eligibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        park_eligibility
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1671,8 +1693,7 @@ global grid backends that can replace census units.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/pipeline.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">61</span>
-<span class="normal">62</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">62</span>
 <span class="normal">63</span>
 <span class="normal">64</span>
 <span class="normal">65</span>
@@ -1689,7 +1710,8 @@ global grid backends that can replace census units.</p>
 <span class="normal">76</span>
 <span class="normal">77</span>
 <span class="normal">78</span>
-<span class="normal">79</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">setup_output_dirs</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
+<span class="normal">79</span>
+<span class="normal">80</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">setup_output_dirs</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Create output directories and return a dict of named paths.&quot;&quot;&quot;</span>
     <span class="n">base</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">base_dir</span><span class="p">)</span>
     <span class="n">dirs</span> <span class="o">=</span> <span class="p">{</span>
@@ -1739,8 +1761,7 @@ is what keeps legacy outputs identifiable instead of being quietly adopted.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/pipeline.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">163</span>
-<span class="normal">164</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">164</span>
 <span class="normal">165</span>
 <span class="normal">166</span>
 <span class="normal">167</span>
@@ -1808,7 +1829,8 @@ is what keeps legacy outputs identifiable instead of being quietly adopted.</p>
 <span class="normal">229</span>
 <span class="normal">230</span>
 <span class="normal">231</span>
-<span class="normal">232</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">check_input_cache</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">db_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">rebuild</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="normal">232</span>
+<span class="normal">233</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">check_input_cache</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">db_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">rebuild</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Compare the parquet cache in `db_dir` with what the current config would build.</span>
 
 <span class="sd">    Returns one of `provenance.FRESH` (`rebuild` was set, so the cache was</span>
@@ -1909,8 +1931,7 @@ the lazy Spark <code>buildings</code> view rather than an in-driver GeoDataFrame
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/pipeline.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">235</span>
-<span class="normal">236</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">236</span>
 <span class="normal">237</span>
 <span class="normal">238</span>
 <span class="normal">239</span>
@@ -1995,7 +2016,8 @@ the lazy Spark <code>buildings</code> view rather than an in-driver GeoDataFrame
 <span class="normal">318</span>
 <span class="normal">319</span>
 <span class="normal">320</span>
-<span class="normal">321</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_tables</span><span class="p">(</span>
+<span class="normal">321</span>
+<span class="normal">322</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_tables</span><span class="p">(</span>
     <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span>
     <span class="n">dggs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dggs_resolution</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">load_roads_parks</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
@@ -2104,10 +2126,10 @@ the lazy Spark <code>buildings</code> view rather than an in-driver GeoDataFrame
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/pipeline.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">461</span>
-<span class="normal">462</span>
-<span class="normal">463</span>
-<span class="normal">464</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">context_ring</span><span class="p">(</span><span class="n">census_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span> <span class="n">buffer</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">468</span>
+<span class="normal">469</span>
+<span class="normal">470</span>
+<span class="normal">471</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">context_ring</span><span class="p">(</span><span class="n">census_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span> <span class="n">buffer</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The band `buffer` metres wide around the study area (census union), in the census CRS.&quot;&quot;&quot;</span>
     <span class="n">union</span> <span class="o">=</span> <span class="n">census_gdf</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">union_all</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">union</span><span class="o">.</span><span class="n">buffer</span><span class="p">(</span><span class="n">buffer</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="n">union</span><span class="p">)</span>
@@ -2138,14 +2160,7 @@ the study area to cover the ring). Returns None when there is no ring.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/pipeline.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">467</span>
-<span class="normal">468</span>
-<span class="normal">469</span>
-<span class="normal">470</span>
-<span class="normal">471</span>
-<span class="normal">472</span>
-<span class="normal">473</span>
-<span class="normal">474</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">474</span>
 <span class="normal">475</span>
 <span class="normal">476</span>
 <span class="normal">477</span>
@@ -2202,7 +2217,14 @@ the study area to cover the ring). Returns None when there is no ring.</p>
 <span class="normal">528</span>
 <span class="normal">529</span>
 <span class="normal">530</span>
-<span class="normal">531</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ensure_context_buildings</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">531</span>
+<span class="normal">532</span>
+<span class="normal">533</span>
+<span class="normal">534</span>
+<span class="normal">535</span>
+<span class="normal">536</span>
+<span class="normal">537</span>
+<span class="normal">538</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ensure_context_buildings</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;database/context_buildings.parquet: footprints in the context_buffer ring around the study area.</span>
 
 <span class="sd">    They have no census unit, so they are never observers or outputs — only</span>
@@ -2289,17 +2311,17 @@ the study area to cover the ring). Returns None when there is no ring.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/pipeline.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">534</span>
-<span class="normal">535</span>
-<span class="normal">536</span>
-<span class="normal">537</span>
-<span class="normal">538</span>
-<span class="normal">539</span>
-<span class="normal">540</span>
-<span class="normal">541</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">541</span>
 <span class="normal">542</span>
 <span class="normal">543</span>
-<span class="normal">544</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">all_buildings</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">columns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">:</span>
+<span class="normal">544</span>
+<span class="normal">545</span>
+<span class="normal">546</span>
+<span class="normal">547</span>
+<span class="normal">548</span>
+<span class="normal">549</span>
+<span class="normal">550</span>
+<span class="normal">551</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">all_buildings</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">columns</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Study-area buildings plus the context-ring buildings (if built), building_id as str.&quot;&quot;&quot;</span>
     <span class="n">db_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">base_dir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;database&quot;</span>
     <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="n">gpd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">db_dir</span> <span class="o">/</span> <span class="s2">&quot;buildings.parquet&quot;</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)]</span>
@@ -2332,12 +2354,12 @@ the study area to cover the ring). Returns None when there is no ring.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/pipeline.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">591</span>
-<span class="normal">592</span>
-<span class="normal">593</span>
-<span class="normal">594</span>
-<span class="normal">595</span>
-<span class="normal">596</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">build_buildings_overlay</span><span class="p">(</span><span class="n">db_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">598</span>
+<span class="normal">599</span>
+<span class="normal">600</span>
+<span class="normal">601</span>
+<span class="normal">602</span>
+<span class="normal">603</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">build_buildings_overlay</span><span class="p">(</span><span class="n">db_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Create census_buildings_overlay.parquet mapping each building to its census units.&quot;&quot;&quot;</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Building census/buildings overlay lookup&quot;</span><span class="p">)</span>
     <span class="n">buildings_gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">db_dir</span> <span class="o">/</span> <span class="s2">&quot;buildings.parquet&quot;</span><span class="p">)</span>
@@ -2365,11 +2387,11 @@ the study area to cover the ring). Returns None when there is no ring.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/pipeline.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">604</span>
-<span class="normal">605</span>
-<span class="normal">606</span>
-<span class="normal">607</span>
-<span class="normal">608</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">unit_output_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dggs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dggs_resolution</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">611</span>
+<span class="normal">612</span>
+<span class="normal">613</span>
+<span class="normal">614</span>
+<span class="normal">615</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">unit_output_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dggs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dggs_resolution</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Output name for a unit-level module: `name`, or `name_&lt;grid column&gt;` (e.g. T30_h3_9) in DGGS mode.&quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">dggs</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">UNIT_LEVEL_OUTPUTS</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">name</span>
@@ -2399,14 +2421,7 @@ which stay valid).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/pipeline.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">611</span>
-<span class="normal">612</span>
-<span class="normal">613</span>
-<span class="normal">614</span>
-<span class="normal">615</span>
-<span class="normal">616</span>
-<span class="normal">617</span>
-<span class="normal">618</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">618</span>
 <span class="normal">619</span>
 <span class="normal">620</span>
 <span class="normal">621</span>
@@ -2431,7 +2446,14 @@ which stay valid).</p>
 <span class="normal">640</span>
 <span class="normal">641</span>
 <span class="normal">642</span>
-<span class="normal">643</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ensure_dggs_files</span><span class="p">(</span>
+<span class="normal">643</span>
+<span class="normal">644</span>
+<span class="normal">645</span>
+<span class="normal">646</span>
+<span class="normal">647</span>
+<span class="normal">648</span>
+<span class="normal">649</span>
+<span class="normal">650</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ensure_dggs_files</span><span class="p">(</span>
     <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">db_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">system_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">resolution</span><span class="p">:</span> <span class="nb">int</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Build (if missing) and return the DGGS boundaries and buildings-overlay parquets.</span>
@@ -2486,11 +2508,128 @@ which stay valid).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/pipeline.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">646</span>
-<span class="normal">647</span>
-<span class="normal">648</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ensure_h3_files</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">db_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">resolution</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">653</span>
+<span class="normal">654</span>
+<span class="normal">655</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ensure_h3_files</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">db_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">resolution</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Deprecated: use ensure_dggs_files(..., &quot;h3&quot;, resolution).&quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">ensure_dggs_files</span><span class="p">(</span><span class="n">sedona</span><span class="p">,</span> <span class="n">db_dir</span><span class="p">,</span> <span class="n">cfg</span><span class="p">,</span> <span class="s2">&quot;h3&quot;</span><span class="p">,</span> <span class="n">resolution</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="verdance.pipeline.park_eligibility" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">park_eligibility</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span></code>
+
+<a href="#verdance.pipeline.park_eligibility" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Which green spaces this run counted as parks, and on what evidence.</p>
+<p>A pass rate for the "300" depends entirely on what was allowed to be a park,
+and nothing in the output said. Three things decide it, and all three are
+recorded so two cities' figures can be compared knowing whether they asked
+the same question:</p>
+<ul>
+<li><code>area_criterion_ha</code> — the minimum size, or None if every polygon counted
+  whatever its size. The WHO guidance behind the rule uses 0.5–1 ha.</li>
+<li><code>qualifying_values</code> — the locally qualifying spaces a study named through
+  <code>columns.park_function_col</code> / <code>park_function_value</code>, or None where the run
+  took whatever the source called a park.</li>
+<li><code>public_access_evidence</code> — how public access was established. For OSM that
+  is the <code>access</code> tag (<code>osm.exclude_private</code> drops private/no/customers);
+  for a study's own file it is the study's own selection, which verdance
+  cannot inspect.</li>
+<li><code>quality_assessed</code> — whether any criterion beyond size and function was
+  applied. Always False today: verdance has no measure of a park's quality,
+  and saying so is better than leaving the question open.</li>
+</ul>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/verdance/pipeline.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">681</span>
+<span class="normal">682</span>
+<span class="normal">683</span>
+<span class="normal">684</span>
+<span class="normal">685</span>
+<span class="normal">686</span>
+<span class="normal">687</span>
+<span class="normal">688</span>
+<span class="normal">689</span>
+<span class="normal">690</span>
+<span class="normal">691</span>
+<span class="normal">692</span>
+<span class="normal">693</span>
+<span class="normal">694</span>
+<span class="normal">695</span>
+<span class="normal">696</span>
+<span class="normal">697</span>
+<span class="normal">698</span>
+<span class="normal">699</span>
+<span class="normal">700</span>
+<span class="normal">701</span>
+<span class="normal">702</span>
+<span class="normal">703</span>
+<span class="normal">704</span>
+<span class="normal">705</span>
+<span class="normal">706</span>
+<span class="normal">707</span>
+<span class="normal">708</span>
+<span class="normal">709</span>
+<span class="normal">710</span>
+<span class="normal">711</span>
+<span class="normal">712</span>
+<span class="normal">713</span>
+<span class="normal">714</span>
+<span class="normal">715</span>
+<span class="normal">716</span>
+<span class="normal">717</span>
+<span class="normal">718</span>
+<span class="normal">719</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">park_eligibility</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Which green spaces this run counted as parks, and on what evidence.</span>
+
+<span class="sd">    A pass rate for the &quot;300&quot; depends entirely on what was allowed to be a park,</span>
+<span class="sd">    and nothing in the output said. Three things decide it, and all three are</span>
+<span class="sd">    recorded so two cities&#39; figures can be compared knowing whether they asked</span>
+<span class="sd">    the same question:</span>
+
+<span class="sd">    - `area_criterion_ha` — the minimum size, or None if every polygon counted</span>
+<span class="sd">      whatever its size. The WHO guidance behind the rule uses 0.5–1 ha.</span>
+<span class="sd">    - `qualifying_values` — the locally qualifying spaces a study named through</span>
+<span class="sd">      `columns.park_function_col` / `park_function_value`, or None where the run</span>
+<span class="sd">      took whatever the source called a park.</span>
+<span class="sd">    - `public_access_evidence` — how public access was established. For OSM that</span>
+<span class="sd">      is the `access` tag (`osm.exclude_private` drops private/no/customers);</span>
+<span class="sd">      for a study&#39;s own file it is the study&#39;s own selection, which verdance</span>
+<span class="sd">      cannot inspect.</span>
+<span class="sd">    - `quality_assessed` — whether any criterion beyond size and function was</span>
+<span class="sd">      applied. Always False today: verdance has no measure of a park&#39;s quality,</span>
+<span class="sd">      and saying so is better than leaving the question open.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">col</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">columns</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">col</span><span class="o">.</span><span class="n">park_function_value</span>
+    <span class="k">if</span> <span class="n">values</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="n">values</span><span class="p">]</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.config.schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_osm</span><span class="p">,</span> <span class="n">is_overture</span>
+    <span class="k">if</span> <span class="n">is_osm</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">parks_sites</span><span class="p">):</span>
+        <span class="n">access</span> <span class="o">=</span> <span class="s2">&quot;osm access tag&quot;</span> <span class="o">+</span> <span class="p">(</span><span class="s2">&quot;&quot;</span> <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">osm</span><span class="o">.</span><span class="n">exclude_private</span> <span class="k">else</span> <span class="s2">&quot; (private spaces kept: exclude_private is off)&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">is_overture</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">parks_sites</span><span class="p">):</span>
+        <span class="n">access</span> <span class="o">=</span> <span class="s2">&quot;overture land use class, no access tag inspected&quot;</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">access</span> <span class="o">=</span> <span class="s2">&quot;supplied by the study; not inspected by verdance&quot;</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">&quot;area_criterion_ha&quot;</span><span class="p">:</span> <span class="n">cfg</span><span class="o">.</span><span class="n">park_min_area_ha</span><span class="p">,</span>
+        <span class="s2">&quot;qualifying_column&quot;</span><span class="p">:</span> <span class="n">col</span><span class="o">.</span><span class="n">park_function_col</span> <span class="k">if</span> <span class="n">values</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">&quot;qualifying_values&quot;</span><span class="p">:</span> <span class="n">values</span> <span class="k">if</span> <span class="n">col</span><span class="o">.</span><span class="n">park_function_col</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">&quot;public_access_evidence&quot;</span><span class="p">:</span> <span class="n">access</span><span class="p">,</span>
+        <span class="s2">&quot;quality_assessed&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2704,7 +2843,12 @@ here rather than part-way through a long Spark run.</p>
 <span class="normal">210</span>
 <span class="normal">211</span>
 <span class="normal">212</span>
-<span class="normal">213</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_config</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VerdanceConfig</span><span class="p">:</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_config</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VerdanceConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Load and validate a verdance YAML config into a `VerdanceConfig`.</span>
 
 <span class="sd">    Unknown keys, missing required sections and a geographic `crs` are rejected</span>
@@ -2759,6 +2903,10 @@ here rather than part-way through a long Spark run.</p>
     <span class="n">context_buffer</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;context_buffer&quot;</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">_is_num</span><span class="p">(</span><span class="n">context_buffer</span><span class="p">)</span> <span class="ow">or</span> <span class="n">context_buffer</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;context_buffer must be a non-negative number (metres), got </span><span class="si">{</span><span class="n">context_buffer</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">max_snap_distance</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;max_snap_distance&quot;</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_is_num</span><span class="p">(</span><span class="n">max_snap_distance</span><span class="p">)</span> <span class="ow">or</span> <span class="n">max_snap_distance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;max_snap_distance must be a non-negative number (metres), got </span><span class="si">{</span><span class="n">max_snap_distance</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="s2">&quot;output&quot;</span><span class="p">],</span> <span class="nb">dict</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Config section &#39;output&#39; must be a mapping, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="s1">&#39;output&#39;</span><span class="p">])</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
@@ -2853,6 +3001,7 @@ here rather than part-way through a long Spark run.</p>
         <span class="n">visibility</span><span class="o">=</span><span class="n">visibility_cfg</span><span class="p">,</span>
         <span class="n">terrain</span><span class="o">=</span><span class="n">terrain_cfg</span><span class="p">,</span>
         <span class="n">context_buffer</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">context_buffer</span><span class="p">),</span>
+        <span class="n">max_snap_distance</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">max_snap_distance</span><span class="p">),</span>
     <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>

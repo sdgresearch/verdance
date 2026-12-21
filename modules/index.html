@@ -524,6 +524,78 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#walking-distance-to-a-park-t300" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walking distance to a park (T300)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Walking distance to a park (T300)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-walk-is-made-of" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the walk is made of
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-entrance-and-how-well-it-is-known" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which entrance, and how well it is known
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-spaces-count-as-a-park" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which spaces count as a park
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-a-building-has-no-walk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why a building has no walk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#networks-that-are-genuinely-apart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Networks that are genuinely apart
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#merge-and-the-3-30-300-rule" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1094,6 +1166,78 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#walking-distance-to-a-park-t300" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walking distance to a park (T300)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Walking distance to a park (T300)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-walk-is-made-of" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the walk is made of
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-entrance-and-how-well-it-is-known" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which entrance, and how well it is known
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-spaces-count-as-a-park" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which spaces count as a park
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-a-building-has-no-walk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why a building has no walk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#networks-that-are-genuinely-apart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Networks that are genuinely apart
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#merge-and-the-3-30-300-rule" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1281,6 +1425,7 @@ verdance<span class="w"> </span>viz<span class="w"> </span>-c<span class="w"> </
 <li><code>--parallel --n_workers 4</code> — process geo codes concurrently (per-geo Spark views are isolated, so results match sequential runs)</li>
 <li><code>--no-overwrite</code> — skip geo codes whose output CSV already exists (resume an interrupted run)</li>
 <li><code>--rebuild_cache</code> — rebuild <code>database/</code> from the current inputs instead of reusing it; also the way past an <em>inputs changed</em> refusal (see <a href="#the-parquet-input-cache">The parquet input cache</a>)</li>
+<li><code>--max_snap_distance</code> — how far (m) a footprint or park entrance may be from the pedestrian network and still be attached to it in T300 (default <code>100</code>; <code>0</code> = no limit); overrides the config key of the same name</li>
 <li><code>--query_method sql|rdd</code> — Sedona join strategy for T3 (default <code>sql</code>). <code>sql</code> uses an indexed spatial join and returns a row for <em>every</em> building, with <code>tree_count</code> 0 where no tree is in range; <code>rdd</code> omits those buildings (Merge zero-fills them, so merged totals match, but its per-geo CSVs are incomplete on their own). On the London region (2.83M buildings × 2.58M trees) <code>sql</code> took 47 s against 74 s for <code>rdd</code></li>
 <li><code>--tree_area</code> / <code>--tree_height</code> — a tree counts in T3 and Visibility only if its canopy area (m²) and height (m) are <em>strictly greater</em> than these (defaults 10 and 3)</li>
 <li><code>--vis_engine raster|vector</code> — Visibility engine (default <code>visibility.engine</code>, i.e. <code>raster</code>; see <a href="#tree-visibility-visibility-optional">Tree visibility</a>)</li>
@@ -1553,6 +1698,76 @@ verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </
 </tbody>
 </table>
 <p>These runs used flat ground and no context ring. With FABDEM terrain and the 100 m ring (210 k ring trees, 10.6 k ring buildings), Bogotá took 13 min per buffer; the share meeting the 3 by visibility barely moved (10.7 % → 10.7 % at 50 m, 17.5 % → 17.6 % at 100 m) — most of the city sits on the flat Sabana — but terrain changed the visible-tree count of 27–34 % of buildings on the eastern hillsides (Chapinero, La Candelaria, Santa Fe) against 6–8 % on the plain, and the ring added candidates for 0.3 % (50 m) and 0.9 % (100 m) of buildings. Rerunning T3 with the ring trees raised the count of 6,328 edge buildings at 50 m (the share meeting the 3 by proximity went from 28.9 % to 29.0 %). After Merge, 0.2 % of Bogotá's buildings meet 3-30-300 with 3 = trees nearby and 0.1 % with 3 = trees in view — the 30 is the binding criterion (0.3 % of buildings have 30 % canopy within 100 m) — and per UPZ 21–36 % of the trees within 50 m of a building are in view from it (10–19 % within 100 m). Peak memory was 0.6 GB (Cambridge) and 4.3 GB (Bogotá). Swapping Verisk for GBA heights in Cambridge changed <code>meets_3</code> for 1.6 % of buildings. Where vegetation comes from the CHM, every canopy pixel blocks — street trees hide each other — so a smaller share of the candidates is visible than with crown polygons.</p>
+<h2 id="walking-distance-to-a-park-t300">Walking distance to a park (T300)<a class="headerlink" href="#walking-distance-to-a-park-t300" title="Permanent link">&para;</a></h2>
+<p>T300 reports two distances per building: <code>distance_euclidean</code>, the straight line from the footprint to the nearest qualifying park polygon, and <code>distance_manhattan</code>, the walk — a shortest path over the road network weighted by <code>road_edge_length</code>, between a park entrance and the footprint.</p>
+<h3 id="what-the-walk-is-made-of">What the walk is made of<a class="headerlink" href="#what-the-walk-is-made-of" title="Permanent link">&para;</a></h3>
+<p>A footprint and a park entrance are points; the network is a set of lines. Each end of the walk therefore has a <strong>straight-line approach</strong> onto the network, and both are included in the reported distance. Points are attached to a position <em>along</em> the nearest edge rather than to its nearest vertex: a home and a gate 200 m and 250 m along a 1 km street are 50 m apart, where snapping to vertices would send the walk out to the end of the street and back for 450 m — failing the 300 m criterion for no reason but where the graph happens to have a node.</p>
+<p>Those approaches cross whatever lies between the point and the street — a fence, a railway cutting, a river. Past <code>max_snap_distance</code> metres (default 100) that is not a walk but a guess, so the point is not attached at all and the building is reported with the reason instead of a number. The case this is for: a park with no mapped entrance gets its own interior point as a stand-in access point, and before the limit a house 20 m off the street was reported <strong>150 m</strong> from a park it has no mapped way into — 20 m to the street, 50 m along it, and 80 m straight through the boundary. Set <code>max_snap_distance: 0</code> to lift the limit, and raise it for rural areas where homes genuinely stand a long way off any mapped way.</p>
+<p>Each building publishes <code>building_snap_distance</code> and <code>park_access_snap_distance</code> — how much of the reported walk was straight-line, at each end — with the second belonging to the entrance actually used, not the nearest one.</p>
+<h3 id="which-entrance-and-how-well-it-is-known">Which entrance, and how well it is known<a class="headerlink" href="#which-entrance-and-how-well-it-is-known" title="Permanent link">&para;</a></h3>
+<p>Not every access point is an entrance. Three tiers are distinguished, and each access point carries its tier in <code>access_evidence</code>; the building row publishes the tier of the entrance the walk actually used, in <code>park_access_evidence</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>access_evidence</code></th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mapped_entrance</code></td>
+<td>A node tagged as an entrance or gate on the park. Someone surveyed a way in</td>
+</tr>
+<tr>
+<td><code>path_crossing</code></td>
+<td>A point where a mapped path or road crosses the park boundary. A way in is implied by the network, not stated</td>
+</tr>
+<tr>
+<td><code>interior_point</code></td>
+<td>No gate and no crossing: the park's own interior point stands in. Not evidence of a way in at all — a guess, and the reason <code>max_snap_distance</code> exists</td>
+</tr>
+</tbody>
+</table>
+<p>Each park is judged on its own evidence, so a surveyed park beside an unsurveyed one is not dragged down to the weaker tier. The tiers are a precedence, not a union: a park with a gate publishes only its gates, and the crossings and the interior point are not added as extra candidates. When the study supplies its own access-point file, every point is <code>supplied</code> — verdance has no basis to grade what it did not derive. A run logs the counts per tier and warns when any park fell back to its interior point.</p>
+<h3 id="which-spaces-count-as-a-park">Which spaces count as a park<a class="headerlink" href="#which-spaces-count-as-a-park" title="Permanent link">&para;</a></h3>
+<p><code>park_min_area_ha</code> and <code>columns.park_function_col</code> / <code>park_function_value</code> decide which polygons are parks at all; everything downstream measures distance to that set. <code>park_function_value</code> accepts a list as well as a single value, because what counts as public green space is local — a study may need <code>["park", "garden", "recreation_ground"]</code> where another needs one tag. Each park keeps its measured <code>park_area_m2</code>, so the area filter can be audited after the fact rather than inferred from the geometry again.</p>
+<p>The judgement is recorded with the results. The compliance and unit parquets carry <code>verdance_park_eligibility</code> metadata naming the area criterion, the qualifying column and values, and the access evidence tiers in play, plus <code>quality_assessed: false</code> — verdance filters on what the data says a space <em>is</em>, never on whether it is pleasant, safe or maintained, and the flag says so rather than letting a reader assume otherwise. A sibling <code>verdance_distances</code> key labels which distance each column holds, straight line or network walk, so an export does not have to know the column-naming convention.</p>
+<h3 id="why-a-building-has-no-walk">Why a building has no walk<a class="headerlink" href="#why-a-building-has-no-walk" title="Permanent link">&para;</a></h3>
+<p>Four different things end a route with no number, and <code>route_status</code> says which:</p>
+<table>
+<thead>
+<tr>
+<th><code>route_status</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>routed</code></td>
+<td>A walk was found. <code>distance_manhattan</code> is it</td>
+</tr>
+<tr>
+<td><code>no_access_in_range</code></td>
+<td>No park access point anywhere in the search buffer. A finding about the city</td>
+</tr>
+<tr>
+<td><code>building_off_network</code></td>
+<td>The footprint is further than <code>max_snap_distance</code> from any mapped way</td>
+</tr>
+<tr>
+<td><code>access_off_network</code></td>
+<td>Park entrances exist, but none within <code>max_snap_distance</code> of the network — a fenced park, or a park whose only access point is an interior stand-in</td>
+</tr>
+<tr>
+<td><code>no_route</code></td>
+<td>Both ends are attached and the network does not join them: a genuine island, or a road layer that was never noded</td>
+</tr>
+</tbody>
+</table>
+<p>Only <code>no_access_in_range</code> licenses reading a missing distance as "this building has no park within 300 m". Merge enforces that: with a search buffer of at least 300 m, a null distance evaluates <code>meets_300</code> to <code>False</code> under that status alone, and leaves it unknown under the other three with the cause in <code>t300_evidence</code>. Before T300 recorded the reason, all four read as a documented absence, so a building whose walk simply could not be measured was published as non-compliant. A T300 output written before <code>route_status</code> existed keeps the old reading, since it cannot say why.</p>
+<p>A region whose buildings end without a walk logs one line naming the counts, not one line per building.</p>
+<h3 id="networks-that-are-genuinely-apart">Networks that are genuinely apart<a class="headerlink" href="#networks-that-are-genuinely-apart" title="Permanent link">&para;</a></h3>
+<p>Disconnected components are kept, not bridged. A building on an island reaches its own island's park and not the mainland's, and a park across a river is reached over the bridge — 1.7 km where the straight line is 100 m. Both follow from seeding the search from a virtual node joined to <em>every</em> entrance rather than from one of them, and both are pinned as regressions.</p>
 <h2 id="merge-and-the-3-30-300-rule">Merge and the 3-30-300 rule<a class="headerlink" href="#merge-and-the-3-30-300-rule" title="Permanent link">&para;</a></h2>
 <p><code>Merge</code> accepts <code>--t3_buffers</code>, repeated once per buffer (e.g. <code>--t3_buffers 50 --t3_buffers 100</code>; default 10, 25, 50, 75 and 100), and combines every requested T3 buffer (each listed buffer must already have T3 CSVs); Spectral, T30_buildings and Visibility outputs are included only if present. It aggregates to <code>--geo_level</code>, which for Merge defaults to the <strong>second-finest</strong> level of <code>columns.geo_levels</code> (or the DGGS cell level, e.g. <code>h3_9</code>, when a DGGS is configured), reading sub-geo results at <code>--sub_geo_level</code> (default: finest).</p>
 <p>Per unit it reports means — <code>tree_count_&lt;b&gt;m</code>, <code>canopy_cover</code> (area-weighted), <code>park_distance_manhattan</code> (road network) and <code>park_distance_euclidean</code>, plus <code>building_canopy_cover_&lt;b&gt;m</code>, <code>visible_trees_&lt;b&gt;m</code> and <code>visible_trees_ground_&lt;b&gt;m</code> when available — and <code>total_trees</code>. <code>total_trees</code> is filled with 0 for a unit absent from Tree_count's output, whose spatial join is inner-join by construction so an absent unit holds no tree — but only where Tree_count's manifest records that it finished that unit's region. For a unit in a region Tree_count failed on, or never attempted, the column is null rather than a zero that would read as a count. With Visibility it also reports <code>share_visible_&lt;b&gt;m</code>: the % of the unit's building–tree pairs within the buffer where the tree is in view (Σ visible ÷ Σ candidates).</p>
