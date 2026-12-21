@@ -5727,7 +5727,12 @@ kind and threshold.</p>
 <span class="normal">178</span>
 <span class="normal">179</span>
 <span class="normal">180</span>
-<span class="normal">181</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">module</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Metric</span><span class="p">:</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">module</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Metric</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Metric metadata inferred from its column name (rule thresholds, which end is good).</span>
 
 <span class="sd">    `mean_&lt;metric&gt;` (a building metric averaged per unit) inherits its metric&#39;s</span>
@@ -5742,8 +5747,13 @@ kind and threshold.</p>
         <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">_rule_label</span><span class="p">(</span><span class="n">base</span><span class="p">),</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Rule&quot;</span><span class="p">,</span> <span class="s2">&quot;boolean&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="n">_rule_note</span><span class="p">(</span><span class="n">base</span><span class="p">))</span>
     <span class="k">if</span> <span class="p">(</span><span class="n">m</span> <span class="o">:=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;pct_(meets_\w+)&quot;</span><span class="p">,</span> <span class="n">base</span><span class="p">))</span> <span class="ow">and</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="ow">in</span> <span class="n">RULE_FLAGS</span><span class="p">:</span>
         <span class="n">criterion</span> <span class="o">=</span> <span class="n">_rule_label</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">&quot;Meets &quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;% of buildings meeting </span><span class="si">{</span><span class="n">criterion</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Rule&quot;</span><span class="p">,</span> <span class="s2">&quot;percent&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">,</span>
-                      <span class="n">note</span><span class="o">=</span><span class="n">_rule_note</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)))</span>
+        <span class="c1"># &quot;% of buildings&quot; named the wrong denominator. The mean skips nulls, so</span>
+        <span class="c1"># it is the share of buildings where the criterion is *known* — a</span>
+        <span class="c1"># district whose T3 run failed reports the rate of the buildings that</span>
+        <span class="c1"># survived, not of the district. Saying which is the point of plan</span>
+        <span class="c1"># item 1; the counts are published beside it in the unit table.</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;% of evaluated buildings meeting </span><span class="si">{</span><span class="n">criterion</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Rule&quot;</span><span class="p">,</span> <span class="s2">&quot;percent&quot;</span><span class="p">,</span>
+                      <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="n">_denominator_note</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)))</span>
     <span class="k">if</span> <span class="n">m</span> <span class="o">:=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;tree_count_(\d+)m&quot;</span><span class="p">,</span> <span class="n">base</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Trees within </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2"> m&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;T3&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="n">RULE_MIN_TREES</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">base</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;distance_euclidean&quot;</span><span class="p">,</span> <span class="s2">&quot;park_distance_euclidean&quot;</span><span class="p">):</span>
@@ -5805,28 +5815,28 @@ kind and threshold.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/viz/catalog.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">448</span>
-<span class="normal">449</span>
-<span class="normal">450</span>
-<span class="normal">451</span>
-<span class="normal">452</span>
-<span class="normal">453</span>
-<span class="normal">454</span>
-<span class="normal">455</span>
-<span class="normal">456</span>
-<span class="normal">457</span>
-<span class="normal">458</span>
-<span class="normal">459</span>
-<span class="normal">460</span>
-<span class="normal">461</span>
-<span class="normal">462</span>
-<span class="normal">463</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">463</span>
 <span class="normal">464</span>
 <span class="normal">465</span>
 <span class="normal">466</span>
 <span class="normal">467</span>
 <span class="normal">468</span>
-<span class="normal">469</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">build_catalog</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Catalog</span><span class="p">:</span>
+<span class="normal">469</span>
+<span class="normal">470</span>
+<span class="normal">471</span>
+<span class="normal">472</span>
+<span class="normal">473</span>
+<span class="normal">474</span>
+<span class="normal">475</span>
+<span class="normal">476</span>
+<span class="normal">477</span>
+<span class="normal">478</span>
+<span class="normal">479</span>
+<span class="normal">480</span>
+<span class="normal">481</span>
+<span class="normal">482</span>
+<span class="normal">483</span>
+<span class="normal">484</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">build_catalog</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Catalog</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Inspect `&lt;output.base_dir&gt;` and list every layer and metric that can be mapped.&quot;&quot;&quot;</span>
     <span class="n">base</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">base_dir</span><span class="p">)</span>
     <span class="n">db</span> <span class="o">=</span> <span class="n">base</span> <span class="o">/</span> <span class="s2">&quot;database&quot;</span>

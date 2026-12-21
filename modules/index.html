@@ -497,6 +497,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#counts-and-denominators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Counts and denominators
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#detecting-a-partial-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detecting a partial run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#status-and-evidence-columns" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -984,6 +1006,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#counts-and-denominators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Counts and denominators
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#detecting-a-partial-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detecting a partial run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#status-and-evidence-columns" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1331,13 +1375,54 @@ verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </
 <h2 id="merge-and-the-3-30-300-rule">Merge and the 3-30-300 rule<a class="headerlink" href="#merge-and-the-3-30-300-rule" title="Permanent link">&para;</a></h2>
 <p><code>Merge</code> accepts <code>--t3_buffers</code>, repeated once per buffer (e.g. <code>--t3_buffers 50 --t3_buffers 100</code>; default 10, 25, 50, 75 and 100), and combines every requested T3 buffer (each listed buffer must already have T3 CSVs); Spectral, T30_buildings and Visibility outputs are included only if present. It aggregates to <code>--geo_level</code>, which for Merge defaults to the <strong>second-finest</strong> level of <code>columns.geo_levels</code> (or the DGGS cell level, e.g. <code>h3_9</code>, when a DGGS is configured), reading sub-geo results at <code>--sub_geo_level</code> (default: finest).</p>
 <p>Per unit it reports means — <code>tree_count_&lt;b&gt;m</code>, <code>canopy_cover</code> (area-weighted), <code>park_distance_manhattan</code> (road network) and <code>park_distance_euclidean</code>, plus <code>building_canopy_cover_&lt;b&gt;m</code>, <code>visible_trees_&lt;b&gt;m</code> and <code>visible_trees_ground_&lt;b&gt;m</code> when available — and <code>total_trees</code>. <code>total_trees</code> is filled with 0 for a unit absent from Tree_count's output, whose spatial join is inner-join by construction so an absent unit holds no tree — but only where Tree_count's manifest records that it finished that unit's region. For a unit in a region Tree_count failed on, or never attempted, the column is null rather than a zero that would read as a count. With Visibility it also reports <code>share_visible_&lt;b&gt;m</code>: the % of the unit's building–tree pairs within the buffer where the tree is in view (Σ visible ÷ Σ candidates).</p>
-<p>Because the rule is a test every home should pass, Merge also evaluates it <strong>per building</strong> and writes <code>database/T3_30_300_buildings.parquet</code> with <code>meets_3</code>, <code>meets_30</code>, <code>meets_300</code> and <code>meets_3_30_300</code>. The per-unit table gains <code>pct_meets_3</code>, <code>pct_meets_30</code>, <code>pct_meets_300</code> and <code>pct_meets_3_30_300</code> (% of buildings passing):</p>
+<p>Because the rule is a test every home should pass, Merge also evaluates it <strong>per building</strong> and writes <code>database/T3_30_300_buildings.parquet</code> with <code>meets_3</code>, <code>meets_30</code>, <code>meets_300</code> and <code>meets_3_30_300</code>. The per-unit table gains <code>pct_meets_3</code>, <code>pct_meets_30</code>, <code>pct_meets_300</code> and <code>pct_meets_3_30_300</code>, each with the counts behind it (see <a href="#counts-and-denominators">Counts and denominators</a>):</p>
 <ul>
 <li><strong>3</strong> — at least 3 trees within <code>--rule_t3_buffer</code> metres (default <code>50</code>): counted by T3 (<code>--rule_t3_metric proximity</code>, the default) or visible from some floor (<code>--rule_t3_metric visibility</code>, needs Visibility at that buffer). Whenever both outputs exist the table keeps <code>meets_3_proximity</code> and <code>meets_3_visibility</code> beside <code>meets_3</code>, and the combined rule under each, <code>meets_3_30_300_proximity</code> and <code>meets_3_30_300_visibility</code> (with <code>pct_</code> of all four per unit), and the parquet's <code>verdance_rule</code> metadata records which metric and columns the rule used</li>
 <li><strong>30</strong> — canopy cover of the building's sub-geo unit (the neighbourhood reading of the rule) is ≥ 30 %; with <code>--rule_t30_buffer N</code>, T30_buildings canopy within N metres of the building instead</li>
 <li><strong>300</strong> — distance to the nearest park is ≤ 300 m, straight-line by default (<code>--rule_distance euclidean</code>, as in the WHO guideline) or <code>network</code></li>
 </ul>
 <p>A criterion with missing input is left null and excluded from that percentage; the combined rule is only evaluated where all three are known. A criterion whose region the run recorded as <strong>failed</strong> is left null too, value or no value: modules write their per-region CSV only on success, so a region that succeeded once and failed on a later run keeps the earlier CSV on disk, and a number measured under a configuration the run has since superseded is not one the run stands behind. The one exception is the 300 m rule when <code>osm.fetch_buffer &gt;= 300</code> (the 2 km default): a building with null park distance had no reachable park within the search buffer, so <code>meets_300</code> evaluates to <code>False</code> rather than null — but only where T300 actually searched that building's region (<code>t300_status</code> of <code>measured</code> or <code>unreachable</code>). Where T300 failed on the region or never ran it, the distance is null for an entirely different reason, and <code>meets_300</code> stays null rather than reporting a district as non-compliant because the run crashed on it. T3 and Visibility counts are proxies for "seeing" trees: T3 counts trees near the building, Visibility checks line of sight.</p>
+<h3 id="counts-and-denominators">Counts and denominators<a class="headerlink" href="#counts-and-denominators" title="Permanent link">&para;</a></h3>
+<p>A percentage does not say what it is over, and this one is not over what a reader assumes. <code>pct_meets_3</code> is the share of buildings meeting the criterion <strong>among those where it is known</strong> — a district whose T3 run failed on half its buildings reports the rate of the half that survived. That is the right denominator (a run that crashed should not drag a district's score down as though it had been measured and failed) but reading it as "% of buildings in the district" overstates how much of the district was looked at, and two runs over the same city can report the same 40 % with a thousand buildings behind it and with twelve.</p>
+<p>So every percentage is published with its own denominator. Per unit, for each criterion and for the combined rule:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eligible_buildings</code></td>
+<td>Buildings of the unit in the overlay. One column, not one per criterion: eligibility is a property of the city, not of a module's run</td>
+</tr>
+<tr>
+<td><code>evaluated_&lt;flag&gt;</code></td>
+<td>Buildings where the criterion is known — <strong>the denominator of <code>pct_&lt;flag&gt;</code></strong></td>
+</tr>
+<tr>
+<td><code>pass_&lt;flag&gt;</code> / <code>fail_&lt;flag&gt;</code></td>
+<td>The two measured outcomes</td>
+</tr>
+<tr>
+<td><code>unknown_&lt;flag&gt;</code></td>
+<td><code>eligible_buildings</code> − <code>evaluated_&lt;flag&gt;</code>: a module that failed on the region, a value no run stands behind, or an identifier that never joined</td>
+</tr>
+</tbody>
+</table>
+<p><code>pass + fail + unknown</code> equals <code>eligible_buildings</code> for every criterion in every unit, and <code>pct_&lt;flag&gt;</code> is null rather than 0 % where nothing was evaluated. The parquet's <code>verdance_denominators</code> metadata maps each <code>pct_</code> column to its denominator column, so an export or a map can label a percentage without re-deriving the convention. The map labels these metrics "% of evaluated buildings meeting …" for the same reason.</p>
+<h3 id="detecting-a-partial-run">Detecting a partial run<a class="headerlink" href="#detecting-a-partial-run" title="Permanent link">&para;</a></h3>
+<p>A run that failed on one district writes the same full table as a clean one, with the same plausible percentages, so a script driving the pipeline needs something to branch on. Merge writes <code>database/merge_outcome.json</code> (<code>merge_outcome_&lt;grid&gt;.json</code> under a DGGS) beside the merged table:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;outcome&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;partial&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;eligible_buildings&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">48213</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;units&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">112</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;unknown&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;meets_3&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1840</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;meets_30&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;meets_300&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1840</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;meets_3_30_300&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1840</span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;units_with_unknowns&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;meets_3&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;meets_30&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;meets_300&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;meets_3_30_300&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>outcome</code> is <code>complete</code> only when no criterion has an unknown anywhere. <code>units_with_unknowns</code> is there because one unmeasured building and half the city are both "partial" and a caller usually needs to tell them apart. A partial run still exits 0, since failing on one district of forty is ordinary and the rest of the table is worth having; <code>verdance --process Merge --fail_on_partial</code> exits 2 instead, for callers that must not publish a half-measured city.</p>
 <h3 id="status-and-evidence-columns">Status and evidence columns<a class="headerlink" href="#status-and-evidence-columns" title="Permanent link">&para;</a></h3>
 <p>A value alone cannot say whether it may be read as an observation — a zero can be a measurement, a placeholder Merge filled in, or a building whose identifier failed to join, and all three look identical in the column. So each criterion carries <code>t3_status</code>, <code>t30_status</code> and <code>t300_status</code> beside its value, with a <code>_evidence</code> column giving the reason in words whenever the status is not <code>measured</code>:</p>
 <table>
