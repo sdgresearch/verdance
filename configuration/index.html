@@ -780,6 +780,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#verdance.config.schema.DataPaths.trees_layer_required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trees_layer_required
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.config.schema.DataPaths.tree_units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tree_units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.config.schema.DataPaths.trees_crs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trees_crs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#verdance.config.schema.DataPaths.tree_survey_extent" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -806,6 +839,39 @@
     <span class="md-ellipsis">
       
         chm_tiles_dir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.config.schema.DataPaths.canopy_product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        canopy_product
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.config.schema.DataPaths.canopy_fraction_max" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        canopy_fraction_max
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.config.schema.DataPaths.canopy_nodata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        canopy_nodata
       
     </span>
   </a>
@@ -2610,6 +2676,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#verdance.config.schema.DataPaths.trees_layer_required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trees_layer_required
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.config.schema.DataPaths.tree_units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tree_units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.config.schema.DataPaths.trees_crs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        trees_crs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#verdance.config.schema.DataPaths.tree_survey_extent" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2636,6 +2735,39 @@
     <span class="md-ellipsis">
       
         chm_tiles_dir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.config.schema.DataPaths.canopy_product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        canopy_product
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.config.schema.DataPaths.canopy_fraction_max" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        canopy_fraction_max
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.config.schema.DataPaths.canopy_nodata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        canopy_nodata
       
     </span>
   </a>
@@ -3703,6 +3835,13 @@ columns, CRS and Java, so a typo fails in seconds rather than part-way through S
 <h2 id="input-data">Input data<a class="headerlink" href="#input-data" title="Permanent link">&para;</a></h2>
 <p>All inputs are vector files readable by GeoPandas (GeoPackage, Shapefile, GeoJSON,
 (Geo)Parquet…).</p>
+<p><strong>Only the census boundaries are required of every study.</strong> Each process reads its own
+inputs, and asks only for those: <code>T30</code> from a canopy raster needs a boundary file and
+that raster — no footprints, no parks, no network, no provider account — while <code>T300</code>
+needs footprints, parks, entrances and roads. A config missing something is refused by
+name, before Spark starts (<code>T300 cannot run: this config does not set …</code>), and
+<code>verdance validate</code> lists which processes the config is ready for and what each of the
+others still wants.</p>
 <ul>
 <li><strong>Census boundaries</strong> (required, always a file) — one polygon per unit of the <em>finest</em>
   geography, with a column for every level of the hierarchy (e.g. district and tract
@@ -3718,12 +3857,18 @@ columns, CRS and Java, so a typo fails in seconds rather than part-way through S
   <a href="../modules/#building-heights-heights">Building heights</a>.</li>
 <li><strong>Trees</strong> — canopy polygons with height and area attributes (a single file or a
   directory of tiles), or segment them from a CHM with the <code>Trees</code> process — see
-  <a href="../modules/#tree-segmentation-trees">Tree segmentation</a>. Where the inventory covers
+  <a href="../modules/#tree-segmentation-trees">Tree segmentation</a>. A file with several layers is
+  read at <code>columns.tree_layer</code> and refused if it has no such layer, rather than falling
+  back to whichever layer comes first; heights and crown areas are converted from
+  <code>data.tree_units</code> (<code>m</code> or <code>ft</code>); and a file whose coordinates carry no CRS must declare
+  <code>data.trees_crs</code> — see <a href="../modules/#reading-someone-elses-tree-inventory">Reading someone else's tree inventory</a>.
+  Where the inventory covers
   only part of the city, declare it with <code>tree_survey_extent</code> (a polygon file) and
   <code>tree_survey_includes_private</code>; without them every unit is taken to be fully
   surveyed — see <a href="../modules/#how-much-of-the-area-was-observed">How much of the area was observed</a>.</li>
-<li><strong>Canopy for T30</strong> — one of: a directory of CHM raster tiles (<code>.tif</code>,
-  <code>chm_tiles_dir</code>); the Meta/WRI global canopy height model from AWS (<code>meta_chm: v1</code> or
+<li><strong>Canopy for T30</strong> — one of: a directory of canopy raster tiles (<code>.tif</code>,
+  <code>chm_tiles_dir</code>, with <code>canopy_product</code> saying whether they hold heights, a 0/1 mask or
+  fractional cover); the Meta/WRI global canopy height model from AWS (<code>meta_chm: v1</code> or
   <code>v2</code>, no account needed); a GEE canopy-height asset (<code>canopy_height_ee_path</code>, needs
   <code>gee_project</code>); or the tree polygons above. See
   <a href="../modules/#canopy-cover-source-t30-t30_buildings">Canopy cover source</a>.</li>
@@ -3776,50 +3921,7 @@ file; nested sections map to the dataclasses that follow.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/config/schema.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">345</span>
-<span class="normal">346</span>
-<span class="normal">347</span>
-<span class="normal">348</span>
-<span class="normal">349</span>
-<span class="normal">350</span>
-<span class="normal">351</span>
-<span class="normal">352</span>
-<span class="normal">353</span>
-<span class="normal">354</span>
-<span class="normal">355</span>
-<span class="normal">356</span>
-<span class="normal">357</span>
-<span class="normal">358</span>
-<span class="normal">359</span>
-<span class="normal">360</span>
-<span class="normal">361</span>
-<span class="normal">362</span>
-<span class="normal">363</span>
-<span class="normal">364</span>
-<span class="normal">365</span>
-<span class="normal">366</span>
-<span class="normal">367</span>
-<span class="normal">368</span>
-<span class="normal">369</span>
-<span class="normal">370</span>
-<span class="normal">371</span>
-<span class="normal">372</span>
-<span class="normal">373</span>
-<span class="normal">374</span>
-<span class="normal">375</span>
-<span class="normal">376</span>
-<span class="normal">377</span>
-<span class="normal">378</span>
-<span class="normal">379</span>
-<span class="normal">380</span>
-<span class="normal">381</span>
-<span class="normal">382</span>
-<span class="normal">383</span>
-<span class="normal">384</span>
-<span class="normal">385</span>
-<span class="normal">386</span>
-<span class="normal">387</span>
-<span class="normal">388</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">388</span>
 <span class="normal">389</span>
 <span class="normal">390</span>
 <span class="normal">391</span>
@@ -3839,7 +3941,50 @@ file; nested sections map to the dataclasses that follow.</p>
 <span class="normal">405</span>
 <span class="normal">406</span>
 <span class="normal">407</span>
-<span class="normal">408</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="normal">408</span>
+<span class="normal">409</span>
+<span class="normal">410</span>
+<span class="normal">411</span>
+<span class="normal">412</span>
+<span class="normal">413</span>
+<span class="normal">414</span>
+<span class="normal">415</span>
+<span class="normal">416</span>
+<span class="normal">417</span>
+<span class="normal">418</span>
+<span class="normal">419</span>
+<span class="normal">420</span>
+<span class="normal">421</span>
+<span class="normal">422</span>
+<span class="normal">423</span>
+<span class="normal">424</span>
+<span class="normal">425</span>
+<span class="normal">426</span>
+<span class="normal">427</span>
+<span class="normal">428</span>
+<span class="normal">429</span>
+<span class="normal">430</span>
+<span class="normal">431</span>
+<span class="normal">432</span>
+<span class="normal">433</span>
+<span class="normal">434</span>
+<span class="normal">435</span>
+<span class="normal">436</span>
+<span class="normal">437</span>
+<span class="normal">438</span>
+<span class="normal">439</span>
+<span class="normal">440</span>
+<span class="normal">441</span>
+<span class="normal">442</span>
+<span class="normal">443</span>
+<span class="normal">444</span>
+<span class="normal">445</span>
+<span class="normal">446</span>
+<span class="normal">447</span>
+<span class="normal">448</span>
+<span class="normal">449</span>
+<span class="normal">450</span>
+<span class="normal">451</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">VerdanceConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;A complete verdance study-area configuration, loaded from YAML by</span>
 <span class="sd">    `verdance.load_config`.</span>
@@ -4523,26 +4668,76 @@ and Visibility).</p>
 <span class="normal">142</span>
 <span class="normal">143</span>
 <span class="normal">144</span>
-<span class="normal">145</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">DataPaths</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Where each input layer is read from: a file path, or a remote source name.&quot;&quot;&quot;</span>
 
-    <span class="n">buildings</span><span class="p">:</span> <span class="nb">str</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Building footprints: a file path, or one of `osm`, `overture`, `open_buildings`.&quot;&quot;&quot;</span>
-    <span class="n">parks_sites</span><span class="p">:</span> <span class="nb">str</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Park polygons: a file path, or `osm` / `overture`.&quot;&quot;&quot;</span>
-    <span class="n">parks_access</span><span class="p">:</span> <span class="nb">str</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Park access points: a file path, or `osm`.&quot;&quot;&quot;</span>
-    <span class="n">roads</span><span class="p">:</span> <span class="nb">str</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Road edges: a file path, or `osm`.&quot;&quot;&quot;</span>
-    <span class="n">census_boundaries</span><span class="p">:</span> <span class="nb">str</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Census unit boundaries, carrying every column named in `columns.geo_levels`.&quot;&quot;&quot;</span>
+    <span class="n">buildings</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Building footprints: a file path, or one of `osm`, `overture`, `open_buildings`.</span>
+<span class="sd">    Needed by the processes that measure per building; a neighbourhood-canopy study can</span>
+<span class="sd">    leave it out, and whichever process needs it says so by name.&quot;&quot;&quot;</span>
+    <span class="n">parks_sites</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Park polygons: a file path, or `osm` / `overture`. Needed by T300.&quot;&quot;&quot;</span>
+    <span class="n">parks_access</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Park access points: a file path, or `osm`. Needed by T300.&quot;&quot;&quot;</span>
+    <span class="n">roads</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Road edges: a file path, or `osm`. Needed by T300.&quot;&quot;&quot;</span>
+    <span class="n">census_boundaries</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Census unit boundaries, carrying every column named in `columns.geo_levels`.</span>
+<span class="sd">    The one layer every process needs: it defines the study area.&quot;&quot;&quot;</span>
     <span class="n">road_nodes</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Road nodes, when the road network is split across two files.&quot;&quot;&quot;</span>
     <span class="n">trees_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Single vector/parquet file or directory of segmented tree crowns — written by</span>
 <span class="sd">    `Trees`, read by `T3`, `Tree_count`, `Visibility`, and as a fallback by `T30` /</span>
 <span class="sd">    `T30_buildings` when no CHM source is configured.&quot;&quot;&quot;</span>
+    <span class="n">trees_layer_required</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Whether a multi-layer tree file must contain `columns.tree_layer`. True refuses a</span>
+<span class="sd">    file whose layers do not include it, rather than silently reading the first one —</span>
+<span class="sd">    which in a survey GeoPackage is as likely to be the points, the hedges or the</span>
+<span class="sd">    metadata table as the crowns.&quot;&quot;&quot;</span>
+    <span class="n">tree_units</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;m&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Linear unit of the tree inventory&#39;s height and area columns: `m` or `ft`. A</span>
+<span class="sd">    survey in feet read as metres makes every crown three times too tall and every</span>
+<span class="sd">    canopy ten times too large, and nothing in the file says which it is.&quot;&quot;&quot;</span>
+    <span class="n">trees_crs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Source CRS of a tree file whose coordinates carry none, e.g. `EPSG:27700`.</span>
+<span class="sd">    Required for such a file: coordinates with no CRS are not in the study&#39;s CRS by</span>
+<span class="sd">    default, they are in an unknown one, and assuming otherwise silently puts every</span>
+<span class="sd">    crown in the wrong place.&quot;&quot;&quot;</span>
     <span class="n">tree_survey_extent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Polygon file bounding what the tree inventory actually covers. A street-tree</span>
 <span class="sd">    survey covers the highway, not the city: without this, every unit is assumed to be</span>
@@ -4557,6 +4752,22 @@ and Visibility).</p>
     <span class="n">chm_tiles_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Directory of canopy height model tiles. Suits survey tiles; globally-tiled</span>
 <span class="sd">    models belong in `meta_chm`, which reads only the boundary window.&quot;&quot;&quot;</span>
+    <span class="n">canopy_product</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;height&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;What `chm_tiles_dir`&#39;s pixels hold: `height` (metres, binarised by the run&#39;s</span>
+<span class="sd">    height band — the default, and what a CHM is), `mask` (0 = no canopy, 1 = canopy,</span>
+<span class="sd">    already thresholded by whoever made it) or `fraction` (the share of the pixel under</span>
+<span class="sd">    canopy, on 0..`canopy_fraction_max`). Reading a mask or a fractional product as a</span>
+<span class="sd">    height model silently reports nonsense: a 0/1 mask measured against a 3-60 m band</span>
+<span class="sd">    has no pixel in the band at all, so a fully wooded unit reads 0 % cover.&quot;&quot;&quot;</span>
+    <span class="n">canopy_fraction_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;The value a `fraction` product uses for full canopy: 100 for percentages, 1 for</span>
+<span class="sd">    a 0-1 share. Checked against the data, so a percentage declared as a share is</span>
+<span class="sd">    refused rather than read as a hundredfold canopy.&quot;&quot;&quot;</span>
+    <span class="n">canopy_nodata</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Nodata value of `chm_tiles_dir` tiles that do not declare one in the file. Many</span>
+<span class="sd">    products ship 255 or -9999 as plain numbers; read as data those are canopy or a</span>
+<span class="sd">    hole in the ground, never nothing. Refused when a tile declares a different value</span>
+<span class="sd">    itself, since one of the two is then wrong.&quot;&quot;&quot;</span>
     <span class="n">chm_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;*.tif&quot;</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Glob for CHM tiles under `chm_tiles_dir` (searched recursively), used by T30,</span>
 <span class="sd">    T30_buildings and Trees. Defra VOM hillshades (`VOM_HS_*`) are always skipped.&quot;&quot;&quot;</span>
@@ -4594,9 +4805,10 @@ and Visibility).</p>
 
 
 <h5 id="verdance.config.schema.DataPaths.buildings" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">buildings</span></code>
+            <code class="highlight language-python"><span class="n">buildings</span> <span class="o">=</span> <span class="kc">None</span></code>
 
   <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
       <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
   </span>
 
@@ -4605,7 +4817,9 @@ and Visibility).</p>
 
     <div class="doc doc-contents ">
 
-        <p>Building footprints: a file path, or one of <code>osm</code>, <code>overture</code>, <code>open_buildings</code>.</p>
+        <p>Building footprints: a file path, or one of <code>osm</code>, <code>overture</code>, <code>open_buildings</code>.
+Needed by the processes that measure per building; a neighbourhood-canopy study can
+leave it out, and whichever process needs it says so by name.</p>
 
     </div>
 
@@ -4616,9 +4830,10 @@ and Visibility).</p>
 
 
 <h5 id="verdance.config.schema.DataPaths.parks_sites" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">parks_sites</span></code>
+            <code class="highlight language-python"><span class="n">parks_sites</span> <span class="o">=</span> <span class="kc">None</span></code>
 
   <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
       <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
   </span>
 
@@ -4627,7 +4842,7 @@ and Visibility).</p>
 
     <div class="doc doc-contents ">
 
-        <p>Park polygons: a file path, or <code>osm</code> / <code>overture</code>.</p>
+        <p>Park polygons: a file path, or <code>osm</code> / <code>overture</code>. Needed by T300.</p>
 
     </div>
 
@@ -4638,9 +4853,10 @@ and Visibility).</p>
 
 
 <h5 id="verdance.config.schema.DataPaths.parks_access" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">parks_access</span></code>
+            <code class="highlight language-python"><span class="n">parks_access</span> <span class="o">=</span> <span class="kc">None</span></code>
 
   <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
       <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
   </span>
 
@@ -4649,7 +4865,7 @@ and Visibility).</p>
 
     <div class="doc doc-contents ">
 
-        <p>Park access points: a file path, or <code>osm</code>.</p>
+        <p>Park access points: a file path, or <code>osm</code>. Needed by T300.</p>
 
     </div>
 
@@ -4660,9 +4876,10 @@ and Visibility).</p>
 
 
 <h5 id="verdance.config.schema.DataPaths.roads" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">roads</span></code>
+            <code class="highlight language-python"><span class="n">roads</span> <span class="o">=</span> <span class="kc">None</span></code>
 
   <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
       <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
   </span>
 
@@ -4671,7 +4888,7 @@ and Visibility).</p>
 
     <div class="doc doc-contents ">
 
-        <p>Road edges: a file path, or <code>osm</code>.</p>
+        <p>Road edges: a file path, or <code>osm</code>. Needed by T300.</p>
 
     </div>
 
@@ -4682,9 +4899,10 @@ and Visibility).</p>
 
 
 <h5 id="verdance.config.schema.DataPaths.census_boundaries" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">census_boundaries</span></code>
+            <code class="highlight language-python"><span class="n">census_boundaries</span> <span class="o">=</span> <span class="kc">None</span></code>
 
   <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
       <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
   </span>
 
@@ -4693,7 +4911,8 @@ and Visibility).</p>
 
     <div class="doc doc-contents ">
 
-        <p>Census unit boundaries, carrying every column named in <code>columns.geo_levels</code>.</p>
+        <p>Census unit boundaries, carrying every column named in <code>columns.geo_levels</code>.
+The one layer every process needs: it defines the study area.</p>
 
     </div>
 
@@ -4742,6 +4961,83 @@ and Visibility).</p>
         <p>Single vector/parquet file or directory of segmented tree crowns — written by
 <code>Trees</code>, read by <code>T3</code>, <code>Tree_count</code>, <code>Visibility</code>, and as a fallback by <code>T30</code> /
 <code>T30_buildings</code> when no CHM source is configured.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="verdance.config.schema.DataPaths.trees_layer_required" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trees_layer_required</span> <span class="o">=</span> <span class="kc">True</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#verdance.config.schema.DataPaths.trees_layer_required" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Whether a multi-layer tree file must contain <code>columns.tree_layer</code>. True refuses a
+file whose layers do not include it, rather than silently reading the first one —
+which in a survey GeoPackage is as likely to be the points, the hedges or the
+metadata table as the crowns.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="verdance.config.schema.DataPaths.tree_units" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tree_units</span> <span class="o">=</span> <span class="s1">&#39;m&#39;</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#verdance.config.schema.DataPaths.tree_units" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Linear unit of the tree inventory's height and area columns: <code>m</code> or <code>ft</code>. A
+survey in feet read as metres makes every crown three times too tall and every
+canopy ten times too large, and nothing in the file says which it is.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="verdance.config.schema.DataPaths.trees_crs" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">trees_crs</span> <span class="o">=</span> <span class="kc">None</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#verdance.config.schema.DataPaths.trees_crs" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Source CRS of a tree file whose coordinates carry none, e.g. <code>EPSG:27700</code>.
+Required for such a file: coordinates with no CRS are not in the study's CRS by
+default, they are in an unknown one, and assuming otherwise silently puts every
+crown in the wrong place.</p>
 
     </div>
 
@@ -4819,6 +5115,85 @@ hold most of it.</p>
 
         <p>Directory of canopy height model tiles. Suits survey tiles; globally-tiled
 models belong in <code>meta_chm</code>, which reads only the boundary window.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="verdance.config.schema.DataPaths.canopy_product" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">canopy_product</span> <span class="o">=</span> <span class="s1">&#39;height&#39;</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#verdance.config.schema.DataPaths.canopy_product" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>What <code>chm_tiles_dir</code>'s pixels hold: <code>height</code> (metres, binarised by the run's
+height band — the default, and what a CHM is), <code>mask</code> (0 = no canopy, 1 = canopy,
+already thresholded by whoever made it) or <code>fraction</code> (the share of the pixel under
+canopy, on 0..<code>canopy_fraction_max</code>). Reading a mask or a fractional product as a
+height model silently reports nonsense: a 0/1 mask measured against a 3-60 m band
+has no pixel in the band at all, so a fully wooded unit reads 0 % cover.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="verdance.config.schema.DataPaths.canopy_fraction_max" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">canopy_fraction_max</span> <span class="o">=</span> <span class="mf">100.0</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#verdance.config.schema.DataPaths.canopy_fraction_max" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The value a <code>fraction</code> product uses for full canopy: 100 for percentages, 1 for
+a 0-1 share. Checked against the data, so a percentage declared as a share is
+refused rather than read as a hundredfold canopy.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="verdance.config.schema.DataPaths.canopy_nodata" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">canopy_nodata</span> <span class="o">=</span> <span class="kc">None</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#verdance.config.schema.DataPaths.canopy_nodata" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Nodata value of <code>chm_tiles_dir</code> tiles that do not declare one in the file. Many
+products ship 255 or -9999 as plain numbers; read as data those are canopy or a
+hole in the ground, never nothing. Refused when a tile declares a different value
+itself, since one of the two is then wrong.</p>
 
     </div>
 
@@ -5670,13 +6045,13 @@ e.g. <code>{ADM3_code: ADM3_name}</code> — used by the viz.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/config/schema.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">186</span>
-<span class="normal">187</span>
-<span class="normal">188</span>
-<span class="normal">189</span>
-<span class="normal">190</span>
-<span class="normal">191</span>
-<span class="normal">192</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">OutputPaths</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Where verdance writes its caches, intermediate CSVs and result tables.&quot;&quot;&quot;</span>
 
@@ -5760,24 +6135,24 @@ the merged result tables.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/config/schema.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">148</span>
-<span class="normal">149</span>
-<span class="normal">150</span>
-<span class="normal">151</span>
-<span class="normal">152</span>
-<span class="normal">153</span>
-<span class="normal">154</span>
-<span class="normal">155</span>
-<span class="normal">156</span>
-<span class="normal">157</span>
-<span class="normal">158</span>
-<span class="normal">159</span>
-<span class="normal">160</span>
-<span class="normal">161</span>
-<span class="normal">162</span>
-<span class="normal">163</span>
-<span class="normal">164</span>
-<span class="normal">165</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">OSMConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Options for layers sourced from OSM (data paths set to &quot;osm&quot;).&quot;&quot;&quot;</span>
 
@@ -5968,14 +6343,14 @@ so the network can route to parks just outside the study area.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/config/schema.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">176</span>
-<span class="normal">177</span>
-<span class="normal">178</span>
-<span class="normal">179</span>
-<span class="normal">180</span>
-<span class="normal">181</span>
-<span class="normal">182</span>
-<span class="normal">183</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">OvertureConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Options for layers sourced from Overture Maps (buildings or parks_sites set to &quot;overture&quot;).&quot;&quot;&quot;</span>
 
@@ -6062,12 +6437,12 @@ they are usually fenced or ticketed rather than open neighbourhood green space.<
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/config/schema.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">168</span>
-<span class="normal">169</span>
-<span class="normal">170</span>
-<span class="normal">171</span>
-<span class="normal">172</span>
-<span class="normal">173</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">OpenBuildingsConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Options for buildings sourced from Google Open Buildings v3 (data.buildings: open_buildings).&quot;&quot;&quot;</span>
 
@@ -6150,24 +6525,24 @@ they are usually fenced or ticketed rather than open neighbourhood green space.<
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/config/schema.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">209</span>
-<span class="normal">210</span>
-<span class="normal">211</span>
-<span class="normal">212</span>
-<span class="normal">213</span>
-<span class="normal">214</span>
-<span class="normal">215</span>
-<span class="normal">216</span>
-<span class="normal">217</span>
-<span class="normal">218</span>
-<span class="normal">219</span>
-<span class="normal">220</span>
-<span class="normal">221</span>
-<span class="normal">222</span>
-<span class="normal">223</span>
-<span class="normal">224</span>
-<span class="normal">225</span>
-<span class="normal">226</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span>
+<span class="normal">250</span>
+<span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">TreeSegmentationConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Options for the Trees process, which segments tree crowns from a CHM into data.trees_dir.&quot;&quot;&quot;</span>
 
@@ -6358,24 +6733,24 @@ use centroids only.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/config/schema.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">247</span>
-<span class="normal">248</span>
-<span class="normal">249</span>
-<span class="normal">250</span>
-<span class="normal">251</span>
-<span class="normal">252</span>
-<span class="normal">253</span>
-<span class="normal">254</span>
-<span class="normal">255</span>
-<span class="normal">256</span>
-<span class="normal">257</span>
-<span class="normal">258</span>
-<span class="normal">259</span>
-<span class="normal">260</span>
-<span class="normal">261</span>
-<span class="normal">262</span>
-<span class="normal">263</span>
-<span class="normal">264</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">280</span>
+<span class="normal">281</span>
+<span class="normal">282</span>
+<span class="normal">283</span>
+<span class="normal">284</span>
+<span class="normal">285</span>
+<span class="normal">286</span>
+<span class="normal">287</span>
+<span class="normal">288</span>
+<span class="normal">289</span>
+<span class="normal">290</span>
+<span class="normal">291</span>
+<span class="normal">292</span>
+<span class="normal">293</span>
+<span class="normal">294</span>
+<span class="normal">295</span>
+<span class="normal">296</span>
+<span class="normal">297</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">HeightsConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Options for the Heights process, which attaches a height to every building footprint.&quot;&quot;&quot;</span>
 
@@ -6587,22 +6962,22 @@ must cover before it lends the footprint its height.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/config/schema.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">229</span>
-<span class="normal">230</span>
-<span class="normal">231</span>
-<span class="normal">232</span>
-<span class="normal">233</span>
-<span class="normal">234</span>
-<span class="normal">235</span>
-<span class="normal">236</span>
-<span class="normal">237</span>
-<span class="normal">238</span>
-<span class="normal">239</span>
-<span class="normal">240</span>
-<span class="normal">241</span>
-<span class="normal">242</span>
-<span class="normal">243</span>
-<span class="normal">244</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span>
+<span class="normal">267</span>
+<span class="normal">268</span>
+<span class="normal">269</span>
+<span class="normal">270</span>
+<span class="normal">271</span>
+<span class="normal">272</span>
+<span class="normal">273</span>
+<span class="normal">274</span>
+<span class="normal">275</span>
+<span class="normal">276</span>
+<span class="normal">277</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">HeightSourceSpec</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;One entry of heights.sources: a source name (see verdance.heights.SOURCE_NAMES) and its options.&quot;&quot;&quot;</span>
 
@@ -6763,35 +7138,35 @@ Defaults to the source name.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/config/schema.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">267</span>
-<span class="normal">268</span>
-<span class="normal">269</span>
-<span class="normal">270</span>
-<span class="normal">271</span>
-<span class="normal">272</span>
-<span class="normal">273</span>
-<span class="normal">274</span>
-<span class="normal">275</span>
-<span class="normal">276</span>
-<span class="normal">277</span>
-<span class="normal">278</span>
-<span class="normal">279</span>
-<span class="normal">280</span>
-<span class="normal">281</span>
-<span class="normal">282</span>
-<span class="normal">283</span>
-<span class="normal">284</span>
-<span class="normal">285</span>
-<span class="normal">286</span>
-<span class="normal">287</span>
-<span class="normal">288</span>
-<span class="normal">289</span>
-<span class="normal">290</span>
-<span class="normal">291</span>
-<span class="normal">292</span>
-<span class="normal">293</span>
-<span class="normal">294</span>
-<span class="normal">295</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">300</span>
+<span class="normal">301</span>
+<span class="normal">302</span>
+<span class="normal">303</span>
+<span class="normal">304</span>
+<span class="normal">305</span>
+<span class="normal">306</span>
+<span class="normal">307</span>
+<span class="normal">308</span>
+<span class="normal">309</span>
+<span class="normal">310</span>
+<span class="normal">311</span>
+<span class="normal">312</span>
+<span class="normal">313</span>
+<span class="normal">314</span>
+<span class="normal">315</span>
+<span class="normal">316</span>
+<span class="normal">317</span>
+<span class="normal">318</span>
+<span class="normal">319</span>
+<span class="normal">320</span>
+<span class="normal">321</span>
+<span class="normal">322</span>
+<span class="normal">323</span>
+<span class="normal">324</span>
+<span class="normal">325</span>
+<span class="normal">326</span>
+<span class="normal">327</span>
+<span class="normal">328</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">VisibilityConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Options for the Visibility process (line of sight from building windows to trees).&quot;&quot;&quot;</span>
 
@@ -7130,17 +7505,17 @@ and rasterised crowns otherwise; <code>chm</code> and <code>crowns</code> force 
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/config/schema.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">298</span>
-<span class="normal">299</span>
-<span class="normal">300</span>
-<span class="normal">301</span>
-<span class="normal">302</span>
-<span class="normal">303</span>
-<span class="normal">304</span>
-<span class="normal">305</span>
-<span class="normal">306</span>
-<span class="normal">307</span>
-<span class="normal">308</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">331</span>
+<span class="normal">332</span>
+<span class="normal">333</span>
+<span class="normal">334</span>
+<span class="normal">335</span>
+<span class="normal">336</span>
+<span class="normal">337</span>
+<span class="normal">338</span>
+<span class="normal">339</span>
+<span class="normal">340</span>
+<span class="normal">341</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">TerrainConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Ground elevation under buildings and trees for Visibility (raster engine).&quot;&quot;&quot;</span>
 
@@ -7261,34 +7636,34 @@ the second figure represents.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/config/schema.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">315</span>
-<span class="normal">316</span>
-<span class="normal">317</span>
-<span class="normal">318</span>
-<span class="normal">319</span>
-<span class="normal">320</span>
-<span class="normal">321</span>
-<span class="normal">322</span>
-<span class="normal">323</span>
-<span class="normal">324</span>
-<span class="normal">325</span>
-<span class="normal">326</span>
-<span class="normal">327</span>
-<span class="normal">328</span>
-<span class="normal">329</span>
-<span class="normal">330</span>
-<span class="normal">331</span>
-<span class="normal">332</span>
-<span class="normal">333</span>
-<span class="normal">334</span>
-<span class="normal">335</span>
-<span class="normal">336</span>
-<span class="normal">337</span>
-<span class="normal">338</span>
-<span class="normal">339</span>
-<span class="normal">340</span>
-<span class="normal">341</span>
-<span class="normal">342</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">358</span>
+<span class="normal">359</span>
+<span class="normal">360</span>
+<span class="normal">361</span>
+<span class="normal">362</span>
+<span class="normal">363</span>
+<span class="normal">364</span>
+<span class="normal">365</span>
+<span class="normal">366</span>
+<span class="normal">367</span>
+<span class="normal">368</span>
+<span class="normal">369</span>
+<span class="normal">370</span>
+<span class="normal">371</span>
+<span class="normal">372</span>
+<span class="normal">373</span>
+<span class="normal">374</span>
+<span class="normal">375</span>
+<span class="normal">376</span>
+<span class="normal">377</span>
+<span class="normal">378</span>
+<span class="normal">379</span>
+<span class="normal">380</span>
+<span class="normal">381</span>
+<span class="normal">382</span>
+<span class="normal">383</span>
+<span class="normal">384</span>
+<span class="normal">385</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">WeightsConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Per-building dwelling or resident counts, for a population-weighted reading of the rule.</span>
 
@@ -7513,18 +7888,18 @@ no longer change which tiles are read.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/config/schema.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">195</span>
-<span class="normal">196</span>
-<span class="normal">197</span>
-<span class="normal">198</span>
-<span class="normal">199</span>
-<span class="normal">200</span>
-<span class="normal">201</span>
-<span class="normal">202</span>
-<span class="normal">203</span>
-<span class="normal">204</span>
-<span class="normal">205</span>
-<span class="normal">206</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span>
+<span class="normal">238</span>
+<span class="normal">239</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">TileSystemConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Legacy UK VOM tile settings, parsed so older configs still load.</span>
 

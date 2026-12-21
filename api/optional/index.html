@@ -3965,14 +3965,14 @@ as an already-binary tile, t30_buildings.get_canopy_cover_buildings_raster.</p>
         <p>Canopy mask over the boundary as a (band, y, x) DataArray in cfg.crs.</p>
 <p>Canopy pixels (height in [low_threshold, high_threshold]) are 1, other
 mapped pixels 0, unmapped pixels NaN (tile nodata) — the nodata semantics
-of t30.binarise_tiles. Binarised before reprojection (nearest neighbour),
+of t30.canopy_fraction_tiles. Binarised before reprojection (nearest neighbour),
 so no height is ever interpolated. When cache_path is given the mask is
 cached as GeoTIFF and reused if overwrite is False.</p>
 <p>The NaN case only exists for v2, whose tiles this package masks to the
 imagery footprints on download (nodata 255). v1 tiles declare no nodata and
 ship no footprints, so an unimaged v1 pixel reads 0 and is counted as
 mapped-but-treeless, deflating cover where imagery is missing.</p>
-<p>Unlike t30.binarise_tiles, this reads only the boundary window out of a VRT
+<p>Unlike t30.canopy_fraction_tiles, this reads only the boundary window out of a VRT
 over the tiles, because a Meta tile is 32768x32768 (v2) or 65536x65536 (v1)
 pixels — 8-32 GB if it were ever materialised whole.</p>
 
@@ -4059,7 +4059,7 @@ pixels — 8-32 GB if it were ever materialised whole.</p>
 
 <span class="sd">    Canopy pixels (height in [low_threshold, high_threshold]) are 1, other</span>
 <span class="sd">    mapped pixels 0, unmapped pixels NaN (tile nodata) — the nodata semantics</span>
-<span class="sd">    of t30.binarise_tiles. Binarised before reprojection (nearest neighbour),</span>
+<span class="sd">    of t30.canopy_fraction_tiles. Binarised before reprojection (nearest neighbour),</span>
 <span class="sd">    so no height is ever interpolated. When cache_path is given the mask is</span>
 <span class="sd">    cached as GeoTIFF and reused if overwrite is False.</span>
 
@@ -4068,7 +4068,7 @@ pixels — 8-32 GB if it were ever materialised whole.</p>
 <span class="sd">    ship no footprints, so an unimaged v1 pixel reads 0 and is counted as</span>
 <span class="sd">    mapped-but-treeless, deflating cover where imagery is missing.</span>
 
-<span class="sd">    Unlike t30.binarise_tiles, this reads only the boundary window out of a VRT</span>
+<span class="sd">    Unlike t30.canopy_fraction_tiles, this reads only the boundary window out of a VRT</span>
 <span class="sd">    over the tiles, because a Meta tile is 32768x32768 (v2) or 65536x65536 (v1)</span>
 <span class="sd">    pixels — 8-32 GB if it were ever materialised whole.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -4213,7 +4213,7 @@ single-band canopy-height ImageCollection.</p>
 high_threshold]) are 1 and other mapped pixels 0; at a coarser <code>scale</code>
 each pixel holds the canopy fraction of the native pixels it covers.
 Unmapped pixels are NaN — matching the nodata semantics of
-t30.binarise_tiles so get_canopy_cover_raster works unchanged. When
+t30.canopy_fraction_tiles so get_canopy_cover_raster works unchanged. When
 cache_path is given the array is cached as GeoTIFF and reused if
 overwrite is False (use gee_cache_path so the name encodes the settings).</p>
 
@@ -4316,7 +4316,7 @@ overwrite is False (use gee_cache_path so the name encodes the settings).</p>
 <span class="sd">    high_threshold]) are 1 and other mapped pixels 0; at a coarser `scale`</span>
 <span class="sd">    each pixel holds the canopy fraction of the native pixels it covers.</span>
 <span class="sd">    Unmapped pixels are NaN — matching the nodata semantics of</span>
-<span class="sd">    t30.binarise_tiles so get_canopy_cover_raster works unchanged. When</span>
+<span class="sd">    t30.canopy_fraction_tiles so get_canopy_cover_raster works unchanged. When</span>
 <span class="sd">    cache_path is given the array is cached as GeoTIFF and reused if</span>
 <span class="sd">    overwrite is False (use gee_cache_path so the name encodes the settings).</span>
 <span class="sd">    &quot;&quot;&quot;</span>
