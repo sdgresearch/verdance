@@ -4796,7 +4796,7 @@ or "default".</p>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">..pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">all_buildings</span>
 
-    <span class="n">buildings</span> <span class="o">=</span> <span class="n">all_buildings</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>  <span class="c1"># the study area plus the context ring (obstacles for Visibility)</span>
+    <span class="n">buildings</span> <span class="o">=</span> <span class="n">all_buildings</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span>  <span class="c1"># the study plus every other footprint: obstacles for Visibility need heights too</span>
     <span class="n">boundaries</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">db_dir</span> <span class="o">/</span> <span class="s2">&quot;census_boundaries.parquet&quot;</span><span class="p">)</span>
     <span class="n">results</span> <span class="o">=</span> <span class="p">[</span>
         <span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">source_heights</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">spec</span><span class="p">,</span> <span class="n">buildings</span><span class="p">,</span> <span class="n">boundaries</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="n">overwrite</span><span class="p">))</span>
