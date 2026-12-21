@@ -630,6 +630,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#spectral-indices-spectral-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spectral indices (Spectral, optional)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Spectral indices (Spectral, optional)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-pixels-were-looking-at-the-ground" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which pixels were looking at the ground
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-many-clear-looks-the-number-rests-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How many clear looks the number rests on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-part-of-the-year" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which part of the year
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-figure-was-measured-from_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the figure was measured from
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#walking-distance-to-a-park-t300" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1389,6 +1450,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#spectral-indices-spectral-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spectral indices (Spectral, optional)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Spectral indices (Spectral, optional)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-pixels-were-looking-at-the-ground" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which pixels were looking at the ground
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-many-clear-looks-the-number-rests-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How many clear looks the number rests on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-part-of-the-year" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which part of the year
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-figure-was-measured-from_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the figure was measured from
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#walking-distance-to-a-park-t300" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1626,8 +1748,8 @@
 </tr>
 <tr>
 <td><code>Spectral</code> <em>(optional)</em></td>
-<td>Spectral indices (NDVI, NDWI, …) per sub-geo unit via Google Earth Engine: a per-pixel temporal composite over the date range (<code>--composite max</code>, the default, or <code>median</code>), then the spatial median over each unit</td>
-<td>sub-geo code, one column per index</td>
+<td>Spectral indices (NDVI, NDWI, …) per sub-geo unit via Google Earth Engine: a per-pixel temporal composite of the observations screened clear of cloud and shadow (<code>--composite max</code>, the default, or <code>median</code>), then the spatial median over each unit</td>
+<td>sub-geo code, one column per index, <code>clear_observations</code></td>
 </tr>
 <tr>
 <td><code>Merge</code></td>
@@ -1665,7 +1787,7 @@ verdance<span class="w"> </span>viz<span class="w"> </span>-c<span class="w"> </
 <li><code>--vis_engine raster|vector</code> — Visibility engine (default <code>visibility.engine</code>, i.e. <code>raster</code>; see <a href="#tree-visibility-visibility-optional">Tree visibility</a>)</li>
 <li><code>--low_threshold</code> / <code>--high_threshold</code> — canopy-height band in metres for T30/T30_buildings binarisation (default 3–60)</li>
 <li><code>--gee_scale</code> — download resolution in metres for the T30/T30_buildings GEE canopy source (default <code>1.0</code>; raise to e.g. <code>10</code> for faster, lighter downloads over large regions — canopy is still thresholded at native resolution and each coarse pixel stores its canopy fraction, so cover stays unbiased)</li>
-<li><code>--composite max|median</code>, <code>--start_date</code>, <code>--end_date</code>, <code>--imagery_ee_path</code>, <code>--cloud_coverage</code>, <code>--spectral_indexes</code> — Spectral temporal composite, Sentinel-2 date window, Earth Engine collection, cloud filter and indices to compute</li>
+<li><code>--composite max|median</code>, <code>--start_date</code>, <code>--end_date</code>, <code>--imagery_ee_path</code>, <code>--cloud_coverage</code>, <code>--spectral_indexes</code> — Spectral temporal composite, Sentinel-2 date window, Earth Engine collection, scene-level cloud filter and indices to compute. Per-pixel cloud screening, the observation floor and a seasonal window that may cross the new year are config-only, in the <a href="#spectral-indices-spectral-optional"><code>spectral</code> block</a></li>
 <li><code>--rule_t3_buffer</code>, <code>--rule_t3_metric</code>, <code>--rule_t30_buffer</code>, <code>--rule_distance</code> — how Merge evaluates the rule per building (see <a href="#merge-and-the-3-30-300-rule">Merge</a>)</li>
 <li><code>--log_level</code> — console log verbosity (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>)</li>
 </ul>
@@ -2051,6 +2173,103 @@ verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </
 </tbody>
 </table>
 <p>These runs used flat ground and no context ring. With FABDEM terrain and the 100 m ring (210 k ring trees, 10.6 k ring buildings), Bogotá took 13 min per buffer; the share meeting the 3 by visibility barely moved (10.7 % → 10.7 % at 50 m, 17.5 % → 17.6 % at 100 m) — most of the city sits on the flat Sabana — but terrain changed the visible-tree count of 27–34 % of buildings on the eastern hillsides (Chapinero, La Candelaria, Santa Fe) against 6–8 % on the plain, and the ring added candidates for 0.3 % (50 m) and 0.9 % (100 m) of buildings. Rerunning T3 with the ring trees raised the count of 6,328 edge buildings at 50 m (the share meeting the 3 by proximity went from 28.9 % to 29.0 %). After Merge, 0.2 % of Bogotá's buildings meet 3-30-300 with 3 = trees nearby and 0.1 % with 3 = trees in view — the 30 is the binding criterion (0.3 % of buildings have 30 % canopy within 100 m) — and per UPZ 21–36 % of the trees within 50 m of a building are in view from it (10–19 % within 100 m). Peak memory was 0.6 GB (Cambridge) and 4.3 GB (Bogotá). Swapping Verisk for GBA heights in Cambridge changed <code>meets_3</code> for 1.6 % of buildings. Where vegetation comes from the CHM, every canopy pixel blocks — street trees hide each other — so a smaller share of the candidates is visible than with crown polygons.</p>
+<h2 id="spectral-indices-spectral-optional">Spectral indices (Spectral, optional)<a class="headerlink" href="#spectral-indices-spectral-optional" title="Permanent link">&para;</a></h2>
+<p>A spectral index is an average of what a satellite saw. Two things decide
+whether that average means anything: which pixels were looking at the ground,
+and which part of the year they were looking in.</p>
+<h3 id="which-pixels-were-looking-at-the-ground">Which pixels were looking at the ground<a class="headerlink" href="#which-pixels-were-looking-at-the-ground" title="Permanent link">&para;</a></h3>
+<p>Filtering scenes by <code>--cloud_coverage</code> keeps or drops a whole image. A scene
+that is 6 % cloudy passes a 10 % filter and brings its clouds and their shadows
+into the composite with it, pixel for pixel. So <code>spectral.cloud_mask</code> screens
+each pixel instead:</p>
+<table>
+<thead>
+<tr>
+<th><code>cloud_mask</code></th>
+<th>What it reads</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cloud_score_plus</code> <em>(default)</em></td>
+<td>Google's <a href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED">Cloud Score+</a> <code>cs_cdf</code> band, linked to each Sentinel-2 scene: a per-pixel clear-sky score that accounts for clouds and the shadows they cast</td>
+<td>Anything Sentinel-2, top-of-atmosphere or surface reflectance</td>
+</tr>
+<tr>
+<td><code>scl</code></td>
+<td>Sentinel-2 L2A's own scene classification: medium and high cloud probability, cirrus, and (with <code>mask_shadows</code>) cloud shadow</td>
+<td>A surface-reflectance collection where you want the classification's verdict, not Cloud Score+'s</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>Nothing — scene-level filtering only</td>
+<td>Reproducing a study published before per-pixel screening existed</td>
+</tr>
+</tbody>
+</table>
+<p><code>cloud_score_threshold</code> is the <code>cs_cdf</code> value at or above which a pixel counts
+as clear (default <code>0.6</code>; Google documents 0.50–0.65 as the working range).
+Higher keeps fewer, cleaner pixels.</p>
+<p>What this changes is not subtle. Over a pixel of vegetation seen clear on one
+date and under cloud on another, with both scenes inside a 10 % cloud filter:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Scene filter only</th>
+<th>Screened per pixel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NDBI, max composite</td>
+<td><strong>+0.011</strong> (the cloud: bright in both bands, so <code>max</code> picks it)</td>
+<td><strong>−0.25</strong> (the vegetation)</td>
+</tr>
+<tr>
+<td>NDVI, median composite</td>
+<td><strong>0.256</strong> (halved by the cloudy date)</td>
+<td><strong>0.500</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A pixel that was <em>never</em> seen clear is worse than wrong: the scene-level filter
+published NDVI 0.091 and NDBI +0.011 for it — a reading of cloud tops,
+indistinguishable in the output from bare ground.</p>
+<h3 id="how-many-clear-looks-the-number-rests-on">How many clear looks the number rests on<a class="headerlink" href="#how-many-clear-looks-the-number-rests-on" title="Permanent link">&para;</a></h3>
+<p>Every run writes <code>clear_observations</code> beside the indices: the number of
+screened observations behind each unit's value, as the median over its pixels.
+A unit backed by forty clear days and one backed by a single lucky glimpse no
+longer read alike, and a unit whose count is <code>0</code> was never seen clear at all —
+its indices are <strong>unknown</strong>, not low. <code>spectral.min_observations</code> sets the
+fewest looks a unit may be measured from; below it the indices are published as
+null rather than as an average of too little. Aggregated to a region, the count
+is the region's <strong>lowest</strong> unit rather than its mean: a region's indices are
+only as well observed as its worst-observed unit, and a mean would let forty
+clear days in one unit cover for none in the next.</p>
+<h3 id="which-part-of-the-year">Which part of the year<a class="headerlink" href="#which-part-of-the-year" title="Permanent link">&para;</a></h3>
+<p><code>--start_date</code> and <code>--end_date</code> are absolute, so they cannot express a growing
+season that crosses the new year — which is every growing season south of the
+equator. <code>spectral.season_start</code> and <code>season_end</code> are written as <code>MM-DD</code> and
+<code>spectral.years</code> lists the calendar years each season <em>begins</em> in:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">spectral</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">season_start</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;10-01&quot;</span><span class="w">   </span><span class="c1"># Bogotá, Nairobi, Melbourne: a season that wraps</span>
+<span class="w">  </span><span class="nt">season_end</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;03-31&quot;</span>
+<span class="w">  </span><span class="nt">years</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">2022</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2023</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<p>That queries 1 October 2022 – 31 March 2023 and 1 October 2023 – 31 March 2024,
+and nothing in between. Both boundaries are inclusive. Where the closing
+boundary falls later in the year than the opening one the window stays inside
+one calendar year, so a northern-hemisphere season needs no special handling.
+A season set here wins over <code>--start_date</code>/<code>--end_date</code>.</p>
+<h3 id="what-the-figure-was-measured-from_1">What the figure was measured from<a class="headerlink" href="#what-the-figure-was-measured-from_1" title="Permanent link">&para;</a></h3>
+<p>The run manifest records the sensor, the resolved windows, the compositing
+method, the cloud mask and its threshold, and <code>min_observations</code> — and, beside
+them, the dates and scene count that actually came back, which is not the same
+thing as the window that was asked for. <code>Merge</code> copies that record onto
+<code>database/T3_30_300_spectral.parquet</code> as <code>verdance_spectral</code>, so a published
+index can still say what it was measured from years later.</p>
 <h2 id="walking-distance-to-a-park-t300">Walking distance to a park (T300)<a class="headerlink" href="#walking-distance-to-a-park-t300" title="Permanent link">&para;</a></h2>
 <p>T300 reports two distances per building: <code>distance_euclidean</code>, the straight line from the footprint to the nearest qualifying park polygon, and <code>distance_manhattan</code>, the walk — a shortest path over the road network weighted by <code>road_edge_length</code>, between a park entrance and the footprint.</p>
 <h3 id="what-the-walk-is-made-of">What the walk is made of<a class="headerlink" href="#what-the-walk-is-made-of" title="Permanent link">&para;</a></h3>
