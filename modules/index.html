@@ -497,6 +497,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#parent-and-child-unit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parent and child unit codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-overlay-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the overlay decides
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#counts-and-denominators" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1006,6 +1028,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#parent-and-child-unit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parent and child unit codes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-overlay-decides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the overlay decides
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#counts-and-denominators" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1382,6 +1426,15 @@ verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </
 <li><strong>300</strong> — distance to the nearest park is ≤ 300 m, straight-line by default (<code>--rule_distance euclidean</code>, as in the WHO guideline) or <code>network</code></li>
 </ul>
 <p>A criterion with missing input is left null and excluded from that percentage; the combined rule is only evaluated where all three are known. A criterion whose region the run recorded as <strong>failed</strong> is left null too, value or no value: modules write their per-region CSV only on success, so a region that succeeded once and failed on a later run keeps the earlier CSV on disk, and a number measured under a configuration the run has since superseded is not one the run stands behind. The one exception is the 300 m rule when <code>osm.fetch_buffer &gt;= 300</code> (the 2 km default): a building with null park distance had no reachable park within the search buffer, so <code>meets_300</code> evaluates to <code>False</code> rather than null — but only where T300 actually searched that building's region (<code>t300_status</code> of <code>measured</code> or <code>unreachable</code>). Where T300 failed on the region or never ran it, the distance is null for an entirely different reason, and <code>meets_300</code> stays null rather than reporting a district as non-compliant because the run crashed on it. T3 and Visibility counts are proxies for "seeing" trees: T3 counts trees near the building, Visibility checks line of sight.</p>
+<h3 id="parent-and-child-unit-codes">Parent and child unit codes<a class="headerlink" href="#parent-and-child-unit-codes" title="Permanent link">&para;</a></h3>
+<p>A sub-geo code identifies its unit only within its parent. Two districts that each have a <code>Ward 01</code> are ordinary in census hierarchies, and until the parent code was carried through, Merge looked the parent up from the child code alone and matched both: on a fixture where one district's <code>Ward 01</code> had 10 % canopy and the other's had 60 %, <strong>both districts reported 35 %</strong> — and 55 trees, the sum of the two. Not a crash, and not an implausible figure; the same wrong figure in both units.</p>
+<p>T30, Tree_count and Spectral each loop over a parent code and write one CSV per parent, so they know the parent. They now record it as a column, and Merge joins on the full parent–child key: <code>aggregate_t30</code>, <code>aggregate_tree_count</code>, the spectral roll-up, and the per-building canopy join all use it. An output written before this still works — the lookup through <code>census_boundaries.parquet</code> is all a bare child code supports — but Merge logs a warning naming the table, because a halved canopy figure nobody was told about is worse than a noisy one. Re-run the module to record the code.</p>
+<h3 id="what-the-overlay-decides">What the overlay decides<a class="headerlink" href="#what-the-overlay-decides" title="Permanent link">&para;</a></h3>
+<p><code>census_buildings_overlay.parquet</code> maps each building to its units and, since plan item 1, defines the row set of every per-building output. Two of its decisions used to be silent and are now reported:</p>
+<ul>
+<li>A building whose representative point falls in <strong>no</strong> unit is dropped — the overlay is an inner join — so it appears in no output and in no denominator. That is usually a boundary file that does not cover the footprints' extent, or a CRS mismatch.</li>
+<li>A building on the edge two units share matches both (the join uses <code>intersects</code>, so a point exactly on the line is kept) and is assigned to the first match. Merge needs exactly one unit per building, so the choice stands, but it is arbitrary and the count is logged.</li>
+</ul>
 <h3 id="counts-and-denominators">Counts and denominators<a class="headerlink" href="#counts-and-denominators" title="Permanent link">&para;</a></h3>
 <p>A percentage does not say what it is over, and this one is not over what a reader assumes. <code>pct_meets_3</code> is the share of buildings meeting the criterion <strong>among those where it is known</strong> — a district whose T3 run failed on half its buildings reports the rate of the half that survived. That is the right denominator (a run that crashed should not drag a district's score down as though it had been measured and failed) but reading it as "% of buildings in the district" overstates how much of the district was looked at, and two runs over the same city can report the same 40 % with a thousand buildings behind it and with twelve.</p>
 <p>So every percentage is published with its own denominator. Per unit, for each criterion and for the combined rule:</p>

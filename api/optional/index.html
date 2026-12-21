@@ -6143,7 +6143,8 @@ CSV when overwrite is False, or None on error.</p>
 <span class="normal">137</span>
 <span class="normal">138</span>
 <span class="normal">139</span>
-<span class="normal">140</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_geo_code</span><span class="p">(</span>
+<span class="normal">140</span>
+<span class="normal">141</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_geo_code</span><span class="p">(</span>
     <span class="n">geo_code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">sub_geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -6195,8 +6196,9 @@ CSV when overwrite is False, or None on error.</p>
                 <span class="s2">&quot;check date range, cloud_coverage, and imagery_ee_path&quot;</span>
             <span class="p">)</span>
 
-        <span class="kn">from</span><span class="w"> </span><span class="nn">..utils.data_processing</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_csv_atomic</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..utils.data_processing</span><span class="w"> </span><span class="kn">import</span> <span class="n">with_parent_code</span><span class="p">,</span> <span class="n">write_csv_atomic</span>
 
+        <span class="n">geo_spectral_df</span> <span class="o">=</span> <span class="n">with_parent_code</span><span class="p">(</span><span class="n">geo_spectral_df</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">,</span> <span class="n">geo_code</span><span class="p">,</span> <span class="n">sub_geo_level</span><span class="p">)</span>
         <span class="n">write_csv_atomic</span><span class="p">(</span><span class="n">geo_spectral_df</span><span class="p">,</span> <span class="n">out_path</span><span class="p">)</span>
 
         <span class="n">end_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
