@@ -1,0 +1,1340 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Measure the 3-30-300 rule of urban greening for any city, using Apache Sedona">
+      
+      
+      
+        <link rel="canonical" href="https://sdgresearch.github.io/verdance/assessment/">
+      
+      
+        <link rel="prev" href="../visualising/">
+      
+      
+        <link rel="next" href="../troubleshooting/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/logos/verdance-icon-light.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Assessing a run - verdance</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../assets/stylesheets/verdance.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#assessing-a-run-against-observations" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="verdance" class="md-header__button md-logo" aria-label="verdance" data-md-component="logo">
+      
+  <img src="../assets/logos/verdance-icon-mono-inverse.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            verdance
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Assessing a run
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/sdgresearch/verdance" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sdgresearch/verdance
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="verdance" class="md-nav__button md-logo" aria-label="verdance" data-md-component="logo">
+      
+  <img src="../assets/logos/verdance-icon-mono-inverse.svg" alt="logo">
+
+    </a>
+    verdance
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/sdgresearch/verdance" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    sdgresearch/verdance
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visualising/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualising results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessing a run
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessing a run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-half-that-needs-no-field-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The half that needs no field work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-half-that-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The half that does
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The half that does">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-draw-the-sample-and-record-the-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Draw the sample, and record the protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-observe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Observe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-assess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Assess
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-comes-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What comes out
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What comes out">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-the-evidence-runs-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the evidence runs out
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-locally-adopted-target-beside-the-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A locally adopted target, beside the rule
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licence and data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../api/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/data-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/optional/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optional modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-half-that-needs-no-field-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The half that needs no field work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-half-that-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The half that does
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The half that does">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-draw-the-sample-and-record-the-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Draw the sample, and record the protocol
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-observe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Observe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-assess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Assess
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-comes-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What comes out
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What comes out">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-the-evidence-runs-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the evidence runs out
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-locally-adopted-target-beside-the-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A locally adopted target, beside the rule
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="assessing-a-run-against-observations">Assessing a run against observations<a class="headerlink" href="#assessing-a-run-against-observations" title="Permanent link">&para;</a></h1>
+<p>Everything else in verdance measures a city. This part measures the
+measurement: whether a building the run calls compliant is compliant, how far
+the published pass rate moves once that error is accounted for, and how much of
+the figure was the analyst's choice of settings rather than the city's greenery.</p>
+<p>It is deliberately separate from <code>verdance validate</code>, which checks the
+<em>inputs</em> — that a tree file is in the CRS it claims, that a canopy raster holds
+what it says. This checks the <em>output</em>.</p>
+<div class="admonition note">
+<p class="admonition-title">What verdance can and cannot supply</p>
+<p>The machinery here is complete and runs today; the reference observations
+are not something software can provide. verdance ships no field data, and
+a published cross-city validation of the 3-30-300 rule needs surveyed
+window views, interpreted imagery or lidar, and walked routes in each city
+assessed. What follows is the apparatus for that work, and one half of it —
+how far a city's pass rate moves under settings the rule leaves open —
+needs no field work at all and applies to every study.</p>
+</div>
+<h2 id="the-half-that-needs-no-field-work">The half that needs no field work<a class="headerlink" href="#the-half-that-needs-no-field-work" title="Permanent link">&para;</a></h2>
+<p>The rule fixes three numbers and leaves open what each is measured over: trees
+nearby or trees in view, the canopy of the neighbourhood or of the building's
+own surroundings, a straight line or a walk. Each choice is defensible, each
+moves the answer, and a study that publishes one pass rate has silently made
+all three.</p>
+<div class="highlight"><pre><span></span><code>verdance<span class="w"> </span>assess<span class="w"> </span>-c<span class="w"> </span>config.yaml
+</code></pre></div>
+<p>On a 400-building fixture the combined pass rate ran from <strong>3.8 % to 21.0 %</strong>
+across the eight combinations an ordinary run already publishes columns for — a
+span of 17 points. The report gives the span, every combination behind it, and
+the criteria the run published only one setting for, which it therefore cannot
+vary. The span is <strong>not</strong> a confidence interval: every combination is measured
+over the same census of buildings, so none of the spread is sampling error.</p>
+<h2 id="the-half-that-does">The half that does<a class="headerlink" href="#the-half-that-does" title="Permanent link">&para;</a></h2>
+<h3 id="1-draw-the-sample-and-record-the-protocol">1. Draw the sample, and record the protocol<a class="headerlink" href="#1-draw-the-sample-and-record-the-protocol" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>verdance<span class="w"> </span>sample<span class="w"> </span>-c<span class="w"> </span>config.yaml<span class="w"> </span>--size<span class="w"> </span><span class="m">400</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--strata<span class="w"> </span>city<span class="w"> </span>--strata<span class="w"> </span>built_form<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--holdout<span class="w"> </span>Kolkata<span class="w"> </span>--holdout<span class="w"> </span>Bogota<span class="w"> </span>--city_column<span class="w"> </span>city<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--allocation<span class="w"> </span>proportional<span class="w"> </span>--min_per_stratum<span class="w"> </span><span class="m">30</span><span class="w"> </span>--seed<span class="w"> </span><span class="m">7</span>
+</code></pre></div>
+<p>This writes <code>&lt;output&gt;/assessment/protocol.json</code> and <code>sample.csv</code>. The protocol
+records the strata, the allocation, the seed, the cities reserved for
+evaluation and a fingerprint of the table sampled; the draw is deterministic in
+(seed, strata, sorted ids), so <code>verdance assess</code> can redraw it and confirm that
+the units examined are the units it chose. A sample reshaped once the results
+were in no longer matches its protocol, and the report says so instead of
+reporting an accuracy it cannot support.</p>
+<p>Three things the design decides:</p>
+<ul>
+<li><strong>Strata.</strong> Sample the kinds of place the study contains rather than the
+  kinds it finds convenient: high-rise and low-rise districts, informal
+  settlements, dry climates, steep terrain, islands. Every populated stratum
+  gets at least <code>--min_per_stratum</code> units, because a stratum sampled at its
+  proportional share often cannot support an estimate of its own.</li>
+<li><strong>Allocation.</strong> <code>proportional</code> needs no weighting to read; <code>equal</code> is what a
+  comparison <em>between</em> strata needs; <code>neyman</code> buys the tightest overall
+  interval and starves the small strata.</li>
+<li><strong>The holdout.</strong> Whole cities, named before anything is tuned. The report
+  cites the protocol's date and lists them.</li>
+</ul>
+<h3 id="2-observe">2. Observe<a class="headerlink" href="#2-observe" title="Permanent link">&para;</a></h3>
+<p>Fill in the reference columns of <code>sample.csv</code> from the field work. One row per
+examined unit:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>building_id</code></td>
+<td>the unit, as the published table keys it</td>
+</tr>
+<tr>
+<td><code>ref_trees</code></td>
+<td>trees in view from the home's windows, counted on site or from street-level imagery</td>
+</tr>
+<tr>
+<td><code>ref_canopy_pct</code></td>
+<td>the neighbourhood's canopy share, interpreted from imagery or measured from local lidar</td>
+</tr>
+<tr>
+<td><code>ref_walk_m</code></td>
+<td>the walk to a verified entrance, traced on the ground</td>
+</tr>
+<tr>
+<td><code>survey_date</code>, <code>source</code>, <code>completeness</code></td>
+<td>when, by whom, and how complete</td>
+</tr>
+</tbody>
+</table>
+<p>What the surveyor records is a measurement, never a verdict: the reference
+flag is derived from the reference value at the same threshold the run uses, so
+a sample taken under one assumption can be re-read under another. A criterion
+left unobserved is unknown, not a failure — and the whole rule is unknown for a
+building whose third criterion nobody looked at.</p>
+<h3 id="3-assess">3. Assess<a class="headerlink" href="#3-assess" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>verdance<span class="w"> </span>assess<span class="w"> </span>-c<span class="w"> </span>config.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--reference<span class="w"> </span>assessment/sample.csv<span class="w"> </span>--protocol<span class="w"> </span>assessment/protocol.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--city_column<span class="w"> </span>city<span class="w"> </span>--min_examined<span class="w"> </span><span class="m">50</span><span class="w"> </span>--max_half_width<span class="w"> </span><span class="m">5</span>
+</code></pre></div>
+<h2 id="what-comes-out">What comes out<a class="headerlink" href="#what-comes-out" title="Permanent link">&para;</a></h2>
+<p>The reference sample is drawn <em>within the mapped classes</em> — the buildings the
+run published as passing, as failing, and as unevaluable — so each class can be
+sampled at a rate the analyst chooses rather than at the rate it happens to
+occur. Everything is then weighted back to the population by <code>W = N / N_total</code>,
+following <a href="https://doi.org/10.1016/j.rse.2014.02.015">Olofsson et al.
+(2014)</a>. Three numbers come out of
+that design, and they answer different questions:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Question</th>
+<th>One minus it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>User's accuracy</strong> of the pass class</td>
+<td>of the buildings the run calls passing, how many really pass</td>
+<td>the false-pass rate</td>
+</tr>
+<tr>
+<td><strong>Producer's accuracy</strong> of the pass class</td>
+<td>of the buildings that really pass, how many the run finds</td>
+<td>the false-fail rate</td>
+</tr>
+<tr>
+<td><strong>Corrected pass rate</strong></td>
+<td>what share of the city really passes</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>The corrected rate is the figure a city should be compared on, and it is not
+the published one. With the sample drawn one way, the raw share of the sample
+is an artefact of the design: a study that examines every published pass and
+one failure in eighteen might see 56.7 % of its sample pass where the city's
+rate is 17.0 % ± 7.6.</p>
+<p>Intervals are Wilson score intervals, not <code>p ± z·√(p(1−p)/n)</code>: the textbook
+interval runs past 0 and 1, and collapses to zero width exactly where an
+assessment most needs one — a sample in which every unit agreed. "No errors in
+40 units" is 84–100 %, not certainty.</p>
+<p>The report also separates the disagreements that are <strong>threshold effects</strong>: a
+building the run puts at 29 % canopy and the surveyor at 31 % is the threshold
+falling inside the measurement's own error, and should not be read in the same
+breath as a building the run puts at 60 % and the surveyor at 5 %.</p>
+<h3 id="where-the-evidence-runs-out">Where the evidence runs out<a class="headerlink" href="#where-the-evidence-runs-out" title="Permanent link">&para;</a></h3>
+<p>The last section names every figure that cannot carry a comparison between
+cities, and why — too few units examined, an interval wider than the
+differences being claimed (<code>--max_half_width</code>, in percentage points), a sample
+that misses part of the study, or a criterion the run published only one
+setting for. A figure listed there should not be used to compare this study
+with another one.</p>
+<h2 id="a-locally-adopted-target-beside-the-rule">A locally adopted target, beside the rule<a class="headerlink" href="#a-locally-adopted-target-beside-the-rule" title="Permanent link">&para;</a></h2>
+<p>In a dry city, tree canopy is the wrong thing to ask for. An arid-climate
+municipality may adopt a vegetation-cover target met by drought-adapted shrub,
+irrigated grass or shade structures, and meeting it is a real achievement that
+is not a 30 % canopy share. Both get published, labelled as what they are:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">local_target</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20 % vegetation cover</span>
+<span class="w">  </span><span class="nt">column</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NDVI</span>
+<span class="w">  </span><span class="nt">threshold</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
+<span class="w">  </span><span class="nt">comparison</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ge</span><span class="w">          </span><span class="c1"># ge: reach it; le: stay under it</span>
+<span class="w">  </span><span class="nt">units</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">index</span>
+<span class="w">  </span><span class="nt">adopted_by</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Dubai Municipality</span>
+<span class="w">  </span><span class="nt">note</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Counts drought-adapted shrub and irrigated grass, not only tree canopy.</span>
+</code></pre></div>
+<p>Merge then publishes <code>meets_local_target</code> beside the rule's flags, with its own
+pass rate and denominators, and records the target in the table's
+<code>verdance_local_target</code> metadata — who adopted it, what it is tested on, and
+<code>part_of_rule: false</code>. It never enters <code>meets_30</code> or <code>meets_3_30_300</code>: folding
+the two together would make two cities' "30" mean different things while
+carrying the same name.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
