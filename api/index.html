@@ -1379,7 +1379,11 @@ here rather than part-way through a long Spark run.</p>
 <span class="normal">215</span>
 <span class="normal">216</span>
 <span class="normal">217</span>
-<span class="normal">218</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_config</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VerdanceConfig</span><span class="p">:</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_config</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VerdanceConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Load and validate a verdance YAML config into a `VerdanceConfig`.</span>
 
 <span class="sd">    Unknown keys, missing required sections and a geographic `crs` are rejected</span>
@@ -1483,6 +1487,10 @@ here rather than part-way through a long Spark run.</p>
             <span class="n">census_boundaries</span><span class="o">=</span><span class="n">data_raw</span><span class="p">[</span><span class="s2">&quot;census_boundaries&quot;</span><span class="p">],</span>
             <span class="n">road_nodes</span><span class="o">=</span><span class="n">data_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;road_nodes&quot;</span><span class="p">),</span>
             <span class="n">trees_dir</span><span class="o">=</span><span class="n">data_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;trees_dir&quot;</span><span class="p">),</span>
+            <span class="n">tree_survey_extent</span><span class="o">=</span><span class="n">data_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tree_survey_extent&quot;</span><span class="p">),</span>
+            <span class="n">tree_survey_includes_private</span><span class="o">=</span><span class="n">_parse_optional_bool</span><span class="p">(</span>
+                <span class="n">data_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tree_survey_includes_private&quot;</span><span class="p">),</span> <span class="s2">&quot;data.tree_survey_includes_private&quot;</span>
+            <span class="p">),</span>
             <span class="n">chm_tiles_dir</span><span class="o">=</span><span class="n">data_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;chm_tiles_dir&quot;</span><span class="p">),</span>
             <span class="n">chm_pattern</span><span class="o">=</span><span class="n">data_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;chm_pattern&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;*.tif&quot;</span><span class="p">,</span>
             <span class="n">chm_overlap</span><span class="o">=</span><span class="n">_parse_chm_overlap</span><span class="p">(</span><span class="n">data_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;chm_overlap&quot;</span><span class="p">)),</span>

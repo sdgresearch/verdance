@@ -491,6 +491,84 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-the-canopy-area-is-t30-t30_buildings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the canopy area is (T30, T30_buildings)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What the canopy area is (T30, T30_buildings)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-point-is-not-a-crown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A point is not a crown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-much-of-the-area-was-observed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How much of the area was observed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How much of the area was observed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaring-what-a-tree-inventory-covers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaring what a tree inventory covers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-figure-was-measured-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the figure was measured from
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-pixels-belong-to-which-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which pixels belong to which unit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tree-segmentation-trees" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1133,6 +1211,84 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-the-canopy-area-is-t30-t30_buildings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the canopy area is (T30, T30_buildings)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What the canopy area is (T30, T30_buildings)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-point-is-not-a-crown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A point is not a crown
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-much-of-the-area-was-observed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How much of the area was observed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How much of the area was observed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaring-what-a-tree-inventory-covers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaring what a tree inventory covers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-figure-was-measured-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the figure was measured from
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-pixels-belong-to-which-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which pixels belong to which unit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tree-segmentation-trees" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1514,8 +1670,93 @@ verdance<span class="w"> </span>viz<span class="w"> </span>-c<span class="w"> </
 <span class="nt">gee_project</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-gee-project</span>
 </code></pre></div>
 <p>Downloaded rasters are cached under <code>&lt;base_dir&gt;/database/gee_canopy/</code>, named by geo code, height band and scale. At the native 1 m scale large regions can be slow — use <code>--gee_scale 10</code> to trade detail for speed: the mask is binarised at the native 1 m and averaged to canopy fraction per 10 m pixel server-side, so cover estimates stay consistent with 1 m runs.
-4. <strong>Tree polygons</strong> (<code>trees_dir</code>) — canopy cover as the area of the union of crowns clipped to each unit / unit area (a crown straddling two units counts only its own part in each; overlapping crowns are not double-counted); used when no raster or GEE source is set. Point trees fall back to their <code>tree_area</code> attribute.</p>
+4. <strong>Tree polygons</strong> (<code>trees_dir</code>) — canopy cover as the area of the union of crowns clipped to each unit / unit area; used when no raster or GEE source is set. A point tree is given a crown first, from its <code>tree_area</code> — see <a href="#what-the-canopy-area-is-t30-t30_buildings">What the canopy area is</a>.</p>
 <p>Where T30 reports canopy per sub-geo unit, <code>T30_buildings</code> reports it per building, within <code>--buffer</code> metres of each footprint (<code>--buffer 0</code> for the footprint alone). Raster sources run distributed through Sedona (<code>RS_TileExplode</code> + <code>RS_ZonalStats</code>), so large CHM tile sets scale across Spark workers; the vector source uses an <code>ST_Intersection</code> area ratio. CHM nodata pixels are excluded from <code>total_pixels</code> in both modules. Where CHM tiles overlap (e.g. several survey years), <code>data.chm_overlap</code> decides which heights are used — <code>latest</code> (default; the last path in sorted order, i.e. the latest year for <code>&lt;dir&gt;/&lt;year&gt;/</code> layouts) or <code>max</code> (per-pixel maximum) — in T30, T30_buildings and Trees alike; T30_buildings first composites overlapping tiles into non-overlapping chunks under the CHM cache, since it sums pixel counts per tile. One difference to keep in mind: T30_buildings counts every pixel <em>touching</em> a buffer while T30 counts pixels whose <em>centre</em> falls in the unit. CHM tiles are searched recursively under <code>chm_tiles_dir</code>, matching <code>data.chm_pattern</code> (default <code>*.tif</code>); Defra VOM hillshades (<code>VOM_HS_*</code>, stored beside every height tile) are always skipped. In <code>Merge</code>, per-building canopy is averaged up to the geo level as <code>building_canopy_cover_&lt;buffer&gt;m</code> (included automatically when T30_buildings output exists).</p>
+<h2 id="what-the-canopy-area-is-t30-t30_buildings">What the canopy area is (T30, T30_buildings)<a class="headerlink" href="#what-the-canopy-area-is-t30-t30_buildings" title="Permanent link">&para;</a></h2>
+<p>Canopy cover is a share of ground, so the canopy it is measured from has to be an area that exists. Both modules therefore clip and union before they divide: crowns are cut to the unit or buffer, and the union of the pieces is taken, so a crown straddling a boundary contributes only its own part to each side, two records of the same overlapping canopy are counted once, and the canopy credited to an area can never exceed it.</p>
+<h3 id="a-point-is-not-a-crown">A point is not a crown<a class="headerlink" href="#a-point-is-not-a-crown" title="Permanent link">&para;</a></h3>
+<p>An inventory often records a trunk position and a crown area rather than a crown. Adding those areas up is not a measurement: before this was fixed, <strong>two 60 m² point records in a 100 m² unit reported 120 % cover</strong>, and in building buffers a single point among the crowns switched the whole calculation to summing recorded areas — a 20 m crown overlapping a 10 m buffer by a quarter went from 25 % to <strong>129.7 %</strong>.</p>
+<p>Each point is now given a crown: a circle of the recorded <code>tree_area</code>, centred on the trunk, discretised as a 64-sided polygon whose area is exactly the recorded figure. The same clip-and-union arithmetic then runs over mapped and modelled crowns alike, and one point in a polygon inventory no longer changes how the polygons are treated.</p>
+<p>The circle is an assumption, and it is reported as one. Beside <code>canopy_area_m2</code> — the measured canopy in square metres — every row carries <code>canopy_modelled_m2</code>, the part of that canopy coming from discs. A unit whose canopy is mostly modelled is a different measurement from one resting on surveyed crowns, and the cover percentage alone does not say which it is. Where a disc overlaps a mapped crown the overlap counts in both figures, so the modelled number is an upper bound on what the assumption contributed. On a raster source nothing is modelled and the column is 0: a canopy pixel was observed as one.</p>
+<p>A point with no positive <code>tree_area</code> gets no crown, since there is nothing to model it from, and the run says how many it dropped.</p>
+<h3 id="how-much-of-the-area-was-observed">How much of the area was observed<a class="headerlink" href="#how-much-of-the-area-was-observed" title="Permanent link">&para;</a></h3>
+<p>Cover is reported over the ground that was actually observed, which is the only honest reading of it — and not the number the 30 % criterion asks about. A unit a fifth observed with canopy over half of what was observed observes 50 % cover; its whole-unit share is anywhere from 10 % (the unobserved four fifths hold nothing) to 90 % (they are all canopy). Published as "50 %" the unit passes the criterion, and the run established nothing of the sort.</p>
+<p>Every canopy row therefore carries four areas and the two ends they allow:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>canopy_area_m2</code></td>
+<td>the canopy measured, after clipping and unioning</td>
+</tr>
+<tr>
+<td><code>canopy_modelled_m2</code></td>
+<td>the part of it modelled from point records</td>
+</tr>
+<tr>
+<td><code>observed_area_m2</code></td>
+<td>the area the source actually saw: valid (non-nodata) pixels, or the surveyed extent</td>
+</tr>
+<tr>
+<td><code>eligible_area_m2</code></td>
+<td>the area in question — the unit, or the buffer</td>
+</tr>
+<tr>
+<td><code>canopy_cover_min</code></td>
+<td>the whole-area share if none of the unobserved ground is canopy</td>
+</tr>
+<tr>
+<td><code>canopy_cover_max</code></td>
+<td>the whole-area share if all of it is</td>
+</tr>
+</tbody>
+</table>
+<p>Where the whole area was observed both bounds equal the observed cover, so a fully surveyed study reads exactly as it did before — including a treeless unit, which reports 0 % with both bounds at 0 rather than becoming unknown. Where the bounds straddle 30 %, <code>meets_30</code> is left <strong>unknown</strong> and <code>t30_status</code> becomes <code>incomplete</code>, with <code>t30_evidence</code> naming the two ends and the share of the area behind them. The percentages in the unit table then carry it in <code>unknown_meets_30</code>, as any other unmeasured criterion does.</p>
+<p>Rolling up to a coarser geography re-derives the bounds from the summed areas rather than averaging them — a district is not the mean of its wards' uncertainty — and weights the cover by <code>observed_area_m2</code>, so a ward surveyed down one street does not speak for the ground nobody looked at.</p>
+<h4 id="declaring-what-a-tree-inventory-covers">Declaring what a tree inventory covers<a class="headerlink" href="#declaring-what-a-tree-inventory-covers" title="Permanent link">&para;</a></h4>
+<p>A raster says what it did not see: nodata. A vector inventory does not, so without a declaration every unit is taken to be fully surveyed — which is what the vector path has always assumed, and is wrong for the common case of a street-tree register covering the highway and nothing else. Two optional keys say otherwise:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">data</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">trees_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trees/</span>
+<span class="w">  </span><span class="nt">tree_survey_extent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">highway_boundary.gpkg</span><span class="w">   </span><span class="c1"># what the survey covers</span>
+<span class="w">  </span><span class="nt">tree_survey_includes_private</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">         </span><span class="c1"># whether garden trees are in it</span>
+</code></pre></div>
+<p><code>tree_survey_extent</code> bounds <code>observed_area_m2</code> to the unit's intersection with it; canopy <em>outside</em> it is still measured, since the extent says what was looked at, not what may be counted. <code>tree_survey_includes_private</code> is recorded, not used: a public-realm-only survey understates canopy wherever gardens hold most of it, and left unset the record says the study has not said rather than reading it as a no. The guess verdance declines to make is the tempting one — deriving the extent from the trees' own convex hull would call a gap in the survey a gap in the canopy, or the reverse, with nothing to say which.</p>
+<h3 id="what-the-figure-was-measured-from">What the figure was measured from<a class="headerlink" href="#what-the-figure-was-measured-from" title="Permanent link">&para;</a></h3>
+<p>Two cities' canopy percentages are comparable only if they answered the same question, and the number carries none of that. The compliance and unit parquets hold a <code>verdance_canopy</code> record:</p>
+<ul>
+<li><code>source</code> / <code>release</code> — the canopy data. The same Cambridge square reads 7.63 % under Meta CHM v1 and 12.78 % under v2, so the release is part of the figure.</li>
+<li><code>height_band_m</code> — what counted as a tree, read from the module's own run manifest rather than from the config in hand, which may have moved since.</li>
+<li><code>pixel_size_m</code> — the sampling the cover was counted at where the run chose it (<code>--gee_scale</code>); null where it is the source's native grid.</li>
+<li><code>imagery_dates</code> — the range across the tiles covering the area, from the sidecar written beside each cached Meta mask; null where the source declares no dates.</li>
+<li><code>neighbourhood</code> — what "neighbourhood" meant: a census unit at a named level, or a buffer of a given radius around each footprint.</li>
+<li><code>pixel_edge_convention</code>, <code>crowns_clipped_and_unioned</code>, and for a vector inventory <code>point_crown_model</code>, <code>survey_extent</code> and <code>survey_includes_private</code>.</li>
+</ul>
+<h3 id="which-pixels-belong-to-which-unit">Which pixels belong to which unit<a class="headerlink" href="#which-pixels-belong-to-which-unit" title="Permanent link">&para;</a></h3>
+<p>The two modules count raster pixels by different rules, and both are recorded in <code>utils.canopy.PIXEL_EDGE_CONVENTION</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Convention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T30</td>
+<td>a pixel belongs to the unit containing its <strong>centre</strong> — counted once, for one unit</td>
+</tr>
+<tr>
+<td>T30_buildings</td>
+<td>every pixel <strong>touching</strong> the buffer counts, so a pixel can serve several buildings</td>
+</tr>
+</tbody>
+</table>
+<p>The difference is deliberate: units tile the city and must not double-count, where buffers overlap by design. On a 20 m crown centred on a unit boundary, the two paths agree — the vector path clips it to 200 m² a side, and at 1 m the pixel centres fall the same way — but they would not agree on a grid offset by half a pixel, which is why the convention is written down rather than inferred. At 1 m the discrepancy is smaller than the boundary itself is accurate to; at 10 m (<code>--gee_scale 10</code>) it is not, and a unit smaller than a few pixels should be read with that in mind.</p>
 <h2 id="tree-segmentation-trees">Tree segmentation (Trees)<a class="headerlink" href="#tree-segmentation-trees" title="Permanent link">&para;</a></h2>
 <p><code>Trees</code> derives the crowns T3 counts from a canopy height model, so the "3" can be measured anywhere a CHM exists:</p>
 <div class="highlight"><pre><span></span><code>verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>config.yaml<span class="w"> </span>-p<span class="w"> </span>Trees<span class="w"> </span>--parallel<span class="w"> </span>--n_workers<span class="w"> </span><span class="m">32</span><span class="w">   </span><span class="c1"># writes data.trees_dir/trees_&lt;geo_code&gt;.parquet</span>
