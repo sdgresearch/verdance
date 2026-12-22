@@ -543,6 +543,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#trees-with-no-recorded-height" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trees with no recorded height
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#declaring-what-a-tree-inventory-covers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -790,6 +801,17 @@
     <span class="md-ellipsis">
       
         What the overlay decides
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-outputs-are-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which outputs are read
       
     </span>
   </a>
@@ -1442,6 +1464,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#trees-with-no-recorded-height" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trees with no recorded height
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#declaring-what-a-tree-inventory-covers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1689,6 +1722,17 @@
     <span class="md-ellipsis">
       
         What the overlay decides
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-outputs-are-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which outputs are read
       
     </span>
   </a>
@@ -2014,6 +2058,10 @@ verdance<span class="w"> </span>viz<span class="w"> </span>-c<span class="w"> </
 <td>the part of it modelled from point records</td>
 </tr>
 <tr>
+<td><code>canopy_unknown_m2</code></td>
+<td>ground shaded only by crowns with no recorded height, left out of the cover</td>
+</tr>
+<tr>
 <td><code>observed_area_m2</code></td>
 <td>the area the source actually saw: valid (non-nodata) pixels, or the surveyed extent</td>
 </tr>
@@ -2027,12 +2075,14 @@ verdance<span class="w"> </span>viz<span class="w"> </span>-c<span class="w"> </
 </tr>
 <tr>
 <td><code>canopy_cover_max</code></td>
-<td>the whole-area share if all of it is</td>
+<td>the whole-area share if all of it is, and every crown of unknown height counts</td>
 </tr>
 </tbody>
 </table>
 <p>Where the whole area was observed both bounds equal the observed cover, so a fully surveyed study reads exactly as it did before — including a treeless unit, which reports 0 % with both bounds at 0 rather than becoming unknown. Where the bounds straddle 30 %, <code>meets_30</code> is left <strong>unknown</strong> and <code>t30_status</code> becomes <code>incomplete</code>, with <code>t30_evidence</code> naming the two ends and the share of the area behind them. The percentages in the unit table then carry it in <code>unknown_meets_30</code>, as any other unmeasured criterion does.</p>
 <p>Rolling up to a coarser geography re-derives the bounds from the summed areas rather than averaging them — a district is not the mean of its wards' uncertainty — and weights the cover by <code>observed_area_m2</code>, so a ward surveyed down one street does not speak for the ground nobody looked at.</p>
+<h4 id="trees-with-no-recorded-height">Trees with no recorded height<a class="headerlink" href="#trees-with-no-recorded-height" title="Permanent link">&para;</a></h4>
+<p>A tree polygon counts as canopy only inside the height band, and an inventory often leaves some heights blank. Counting those crowns readmits the shrubs the band exists to exclude; dropping them understates canopy wherever heights are sparse. So they stay out of <code>canopy_cover</code>, and the ground only they shade is reported as <code>canopy_unknown_m2</code> and added to <code>canopy_cover_max</code>. A unit at 20 % with another 15 % under crowns of unknown height is somewhere between 20 % and 35 %, so its <code>meets_30</code> is unknown; one at 40 % passes whatever those heights are. T30 also records <code>heightless_crown_pct</code>, the share of the unit's mapped trees with no height. An output written before these columns is bounded as it was: re-run T30 or T30_buildings to get them.</p>
 <h4 id="declaring-what-a-tree-inventory-covers">Declaring what a tree inventory covers<a class="headerlink" href="#declaring-what-a-tree-inventory-covers" title="Permanent link">&para;</a></h4>
 <p>A raster says what it did not see: nodata. A vector inventory does not, so without a declaration every unit is taken to be fully surveyed — which is what the vector path has always assumed, and is wrong for the common case of a street-tree register covering the highway and nothing else. Two optional keys say otherwise:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">data</span><span class="p">:</span>
@@ -2443,14 +2493,14 @@ index can still say what it was measured from years later.</p>
 <p>Disconnected components are kept, not bridged. A building on an island reaches its own island's park and not the mainland's, and a park across a river is reached over the bridge — 1.7 km where the straight line is 100 m. Both follow from seeding the search from a virtual node joined to <em>every</em> entrance rather than from one of them, and both are pinned as regressions.</p>
 <h2 id="merge-and-the-3-30-300-rule">Merge and the 3-30-300 rule<a class="headerlink" href="#merge-and-the-3-30-300-rule" title="Permanent link">&para;</a></h2>
 <p><code>Merge</code> accepts <code>--t3_buffers</code>, repeated once per buffer (e.g. <code>--t3_buffers 50 --t3_buffers 100</code>; default 10, 25, 50, 75 and 100), and combines every requested T3 buffer (each listed buffer must already have T3 CSVs); Spectral, T30_buildings and Visibility outputs are included only if present. It aggregates to <code>--geo_level</code>, which for Merge defaults to the <strong>second-finest</strong> level of <code>columns.geo_levels</code> (or the DGGS cell level, e.g. <code>h3_9</code>, when a DGGS is configured), reading sub-geo results at <code>--sub_geo_level</code> (default: finest).</p>
-<p>Per unit it reports means — <code>tree_count_&lt;b&gt;m</code>, <code>canopy_cover</code> (area-weighted), <code>park_distance_manhattan</code> (road network) and <code>park_distance_euclidean</code>, plus <code>building_canopy_cover_&lt;b&gt;m</code>, <code>visible_trees_&lt;b&gt;m</code> and <code>visible_trees_ground_&lt;b&gt;m</code> when available — and <code>total_trees</code>. <code>total_trees</code> is filled with 0 for a unit absent from Tree_count's output, whose spatial join is inner-join by construction so an absent unit holds no tree — but only where Tree_count's manifest records that it finished that unit's region. For a unit in a region Tree_count failed on, or never attempted, the column is null rather than a zero that would read as a count. With Visibility it also reports <code>share_visible_&lt;b&gt;m</code>: the % of the unit's building–tree pairs within the buffer where the tree is in view (Σ visible ÷ Σ candidates).</p>
+<p>Per unit it reports means — <code>tree_count_&lt;b&gt;m</code>, <code>canopy_cover</code> (area-weighted), <code>park_distance_manhattan</code> (road network) and <code>park_distance_euclidean</code>, plus <code>building_canopy_cover_&lt;b&gt;m</code>, <code>visible_trees_&lt;b&gt;m</code> and <code>visible_trees_ground_&lt;b&gt;m</code> when available — and <code>total_trees</code>. <code>total_trees</code> is filled with 0 for a unit absent from Tree_count's output, whose spatial join is inner-join by construction so an absent unit holds no tree — but only where Tree_count's manifest records that it finished that unit's region. For a unit in a region Tree_count failed on, or never attempted, the column is null rather than a zero that would read as a count. It is null too where Tree_count ran on finer regions than the merge and only some of a unit's were counted: the partial sum is not the unit's total. <code>total_trees_min</code> holds what was counted, a lower bound equal to <code>total_trees</code> wherever that is known, and <code>total_trees_status</code> says <code>measured</code> or <code>incomplete</code>. With Visibility it also reports <code>share_visible_&lt;b&gt;m</code>: the % of the unit's building–tree pairs within the buffer where the tree is in view (Σ visible ÷ Σ candidates).</p>
 <p>Because the rule is a test every home should pass, Merge also evaluates it <strong>per building</strong> and writes <code>database/T3_30_300_buildings.parquet</code> with <code>meets_3</code>, <code>meets_30</code>, <code>meets_300</code> and <code>meets_3_30_300</code>. The per-unit table gains <code>pct_meets_3</code>, <code>pct_meets_30</code>, <code>pct_meets_300</code> and <code>pct_meets_3_30_300</code>, each with the counts behind it (see <a href="#counts-and-denominators">Counts and denominators</a>):</p>
 <ul>
 <li><strong>3</strong> — at least 3 trees within <code>--rule_t3_buffer</code> metres (default <code>50</code>): counted by T3 (<code>--rule_t3_metric proximity</code>, the default) or visible from some floor (<code>--rule_t3_metric visibility</code>, needs Visibility at that buffer). Whenever both outputs exist the table keeps <code>meets_3_proximity</code> and <code>meets_3_visibility</code> beside <code>meets_3</code>, and the combined rule under each, <code>meets_3_30_300_proximity</code> and <code>meets_3_30_300_visibility</code> (with <code>pct_</code> of all four per unit), and the parquet's <code>verdance_rule</code> metadata records which metric and columns the rule used</li>
 <li><strong>30</strong> — canopy cover of the building's sub-geo unit (the neighbourhood reading of the rule) is ≥ 30 %; with <code>--rule_t30_buffer N</code>, T30_buildings canopy within N metres of the building instead</li>
 <li><strong>300</strong> — distance to the nearest park is ≤ 300 m, straight-line by default (<code>--rule_distance euclidean</code>, as in the WHO guideline) or <code>network</code></li>
 </ul>
-<p>A criterion with missing input is left null and excluded from that percentage; the combined rule is only evaluated where all three are known. A criterion whose region the run recorded as <strong>failed</strong> is left null too, value or no value: modules write their per-region CSV only on success, so a region that succeeded once and failed on a later run keeps the earlier CSV on disk, and a number measured under a configuration the run has since superseded is not one the run stands behind. The one exception is the 300 m rule when <code>osm.fetch_buffer &gt;= 300</code> (the 2 km default): a building with null park distance had no reachable park within the search buffer, so <code>meets_300</code> evaluates to <code>False</code> rather than null — but only where T300 actually searched that building's region (<code>t300_status</code> of <code>measured</code> or <code>unreachable</code>). Where T300 failed on the region or never ran it, the distance is null for an entirely different reason, and <code>meets_300</code> stays null rather than reporting a district as non-compliant because the run crashed on it. T3 and Visibility counts are proxies for "seeing" trees: T3 counts trees near the building, Visibility checks line of sight.</p>
+<p>A criterion with missing input is left null and excluded from that percentage; the combined rule is only evaluated where all three are known. A criterion whose region the run recorded as <strong>failed</strong> is left null too, value or no value: a region that succeeded once and failed on a later run keeps the earlier CSV on disk, and a number the latest run does not stand behind is not published. The one exception is the 300 m rule when <code>osm.fetch_buffer &gt;= 300</code> (the 2 km default): a building with null park distance had no reachable park within the search buffer, so <code>meets_300</code> evaluates to <code>False</code> rather than null — but only where T300 actually searched that building's region (<code>t300_status</code> of <code>measured</code> or <code>unreachable</code>). Where T300 failed on the region or never ran it, the distance is null for an entirely different reason, and <code>meets_300</code> stays null rather than reporting a district as non-compliant because the run crashed on it. T3 and Visibility counts are proxies for "seeing" trees: T3 counts trees near the building, Visibility checks line of sight.</p>
 <h3 id="parent-and-child-unit-codes">Parent and child unit codes<a class="headerlink" href="#parent-and-child-unit-codes" title="Permanent link">&para;</a></h3>
 <p>A sub-geo code identifies its unit only within its parent. Two districts that each have a <code>Ward 01</code> are ordinary in census hierarchies, and until the parent code was carried through, Merge looked the parent up from the child code alone and matched both: on a fixture where one district's <code>Ward 01</code> had 10 % canopy and the other's had 60 %, <strong>both districts reported 35 %</strong> — and 55 trees, the sum of the two. Not a crash, and not an implausible figure; the same wrong figure in both units.</p>
 <p>T30, Tree_count and Spectral each loop over a parent code and write one CSV per parent, so they know the parent. They now record it as a column, and Merge joins on the full parent–child key: <code>aggregate_t30</code>, <code>aggregate_tree_count</code>, the spectral roll-up, and the per-building canopy join all use it. An output written before this still works — the lookup through <code>census_boundaries.parquet</code> is all a bare child code supports — but Merge logs a warning naming the table, because a halved canopy figure nobody was told about is worse than a noisy one. Re-run the module to record the code.</p>
@@ -2460,6 +2510,9 @@ index can still say what it was measured from years later.</p>
 <li>A building whose representative point falls in <strong>no</strong> unit is dropped — the overlay is an inner join — so it appears in no output and in no denominator. That is usually a boundary file that does not cover the footprints' extent, or a CRS mismatch.</li>
 <li>A building on the edge two units share matches both (the join uses <code>intersects</code>, so a point exactly on the line is kept) and is assigned to the first match. Merge needs exactly one unit per building, so the choice stands, but it is arbitrary and the count is logged.</li>
 </ul>
+<p>A footprint with no <code>building_id</code> is kept. When the parquet cache is built it is given an id derived from its geometry (<code>noid_…</code>), the same one on every rebuild, so it is measured and counted like any other home. A weights file cannot match it, so it appears in <code>unweighted_buildings</code>. A cache built before this drops such buildings and logs how many; <code>--rebuild_cache</code> brings them back.</p>
+<h3 id="which-outputs-are-read">Which outputs are read<a class="headerlink" href="#which-outputs-are-read" title="Permanent link">&para;</a></h3>
+<p>Merge reads each module's per-region CSVs, and leaves out those of a region whose latest run the manifest records as failed: the file is from an earlier run, and its values become unknown until the region is re-run. A region the manifest does not mention keeps its file. CSVs written by different versions of verdance can share a directory; their columns are matched by name.</p>
 <h3 id="counts-and-denominators">Counts and denominators<a class="headerlink" href="#counts-and-denominators" title="Permanent link">&para;</a></h3>
 <p>A percentage does not say what it is over, and this one is not over what a reader assumes. <code>pct_meets_3</code> is the share of buildings meeting the criterion <strong>among those where it is known</strong> — a district whose T3 run failed on half its buildings reports the rate of the half that survived. That is the right denominator (a run that crashed should not drag a district's score down as though it had been measured and failed) but reading it as "% of buildings in the district" overstates how much of the district was looked at, and two runs over the same city can report the same 40 % with a thousand buildings behind it and with twelve.</p>
 <p>So every percentage is published with its own denominator. Per unit, for each criterion and for the combined rule:</p>
