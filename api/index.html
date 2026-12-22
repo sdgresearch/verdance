@@ -948,9 +948,7 @@ Visibility, use the <code>verdance</code> CLI.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/api.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 59</span>
-<span class="normal"> 60</span>
-<span class="normal"> 61</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 61</span>
 <span class="normal"> 62</span>
 <span class="normal"> 63</span>
 <span class="normal"> 64</span>
@@ -1107,7 +1105,26 @@ Visibility, use the <code>verdance</code> CLI.</p>
 <span class="normal">215</span>
 <span class="normal">216</span>
 <span class="normal">217</span>
-<span class="normal">218</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span>
     <span class="n">config</span><span class="p">,</span>
     <span class="n">process</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
@@ -1151,10 +1168,27 @@ Visibility, use the <code>verdance</code> CLI.</p>
             <span class="sa">f</span><span class="s2">&quot;Spectral and raster Visibility. Programmatic processes: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">PROCESS_FNS</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;Merge&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">.&quot;</span>
         <span class="p">)</span>
 
-    <span class="n">cfg</span> <span class="o">=</span> <span class="n">config</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="k">else</span> <span class="n">load_config</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+    <span class="n">cfg</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">config</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="k">else</span> <span class="n">load_config</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">process</span> <span class="o">==</span> <span class="s2">&quot;Visibility&quot;</span> <span class="ow">and</span> <span class="n">cfg</span><span class="o">.</span><span class="n">visibility</span><span class="o">.</span><span class="n">engine</span> <span class="o">==</span> <span class="s2">&quot;raster&quot;</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+            <span class="s2">&quot;verdance.run supports only vector Visibility; set visibility.engine: vector or use the `verdance` CLI &quot;</span>
+            <span class="s2">&quot;for the raster engine&quot;</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">buffer</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;buffer must be &gt;= 0, got </span><span class="si">{</span><span class="n">buffer</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">low_threshold</span> <span class="o">&gt;</span> <span class="n">high_threshold</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;low_threshold (</span><span class="si">{</span><span class="n">low_threshold</span><span class="si">}</span><span class="s2">) must be &lt;= high_threshold (</span><span class="si">{</span><span class="n">high_threshold</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">gee_scale</span><span class="p">)</span> <span class="ow">or</span> <span class="n">gee_scale</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;gee_scale must be a finite number &gt; 0, got </span><span class="si">{</span><span class="n">gee_scale</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">b</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">t3_buffers</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;t3_buffers must all be &gt;= 0, got </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">t3_buffers</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rule_t3_buffer</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;rule_t3_buffer must be &gt;= 0, got </span><span class="si">{</span><span class="n">rule_t3_buffer</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rule_t30_buffer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">rule_t30_buffer</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;rule_t30_buffer must be &gt;= 0, got </span><span class="si">{</span><span class="n">rule_t30_buffer</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">max_snap_distance</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">max_snap_distance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;max_snap_distance must be &gt;= 0, got </span><span class="si">{</span><span class="n">max_snap_distance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">max_snap_distance</span><span class="p">)</span> <span class="ow">or</span> <span class="n">max_snap_distance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;max_snap_distance must be a finite number &gt;= 0, got </span><span class="si">{</span><span class="n">max_snap_distance</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="n">cfg</span><span class="o">.</span><span class="n">max_snap_distance</span> <span class="o">=</span> <span class="n">max_snap_distance</span>
     <span class="c1"># Named before Spark starts: a missing layer is a config fault, and reading</span>
     <span class="c1"># it as a FileNotFoundError three modules deep says nothing about which</span>
@@ -1292,18 +1326,7 @@ here rather than part-way through a long Spark run.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/config/loader.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 71</span>
-<span class="normal"> 72</span>
-<span class="normal"> 73</span>
-<span class="normal"> 74</span>
-<span class="normal"> 75</span>
-<span class="normal"> 76</span>
-<span class="normal"> 77</span>
-<span class="normal"> 78</span>
-<span class="normal"> 79</span>
-<span class="normal"> 80</span>
-<span class="normal"> 81</span>
-<span class="normal"> 82</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 82</span>
 <span class="normal"> 83</span>
 <span class="normal"> 84</span>
 <span class="normal"> 85</span>
@@ -1472,7 +1495,18 @@ here rather than part-way through a long Spark run.</p>
 <span class="normal">248</span>
 <span class="normal">249</span>
 <span class="normal">250</span>
-<span class="normal">251</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_config</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VerdanceConfig</span><span class="p">:</span>
+<span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_config</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VerdanceConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Load and validate a verdance YAML config into a `VerdanceConfig`.</span>
 
 <span class="sd">    Unknown keys, missing required sections and a geographic `crs` are rejected</span>
@@ -1612,20 +1646,20 @@ here rather than part-way through a long Spark run.</p>
             <span class="n">building_height_col</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;building_height_col&quot;</span><span class="p">),</span>
             <span class="n">building_use_col</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;building_use_col&quot;</span><span class="p">),</span>
             <span class="n">building_use_value</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;building_use_value&quot;</span><span class="p">),</span>
-            <span class="n">road_node_id</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;road_node_id&quot;</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">),</span>
-            <span class="n">road_edge_start</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;road_edge_start&quot;</span><span class="p">,</span> <span class="s2">&quot;start_node&quot;</span><span class="p">),</span>
-            <span class="n">road_edge_end</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;road_edge_end&quot;</span><span class="p">,</span> <span class="s2">&quot;end_node&quot;</span><span class="p">),</span>
-            <span class="n">road_edge_length</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;road_edge_length&quot;</span><span class="p">,</span> <span class="s2">&quot;length&quot;</span><span class="p">),</span>
+            <span class="n">road_node_id</span><span class="o">=</span><span class="n">_col_or_default</span><span class="p">(</span><span class="n">columns_raw</span><span class="p">,</span> <span class="s2">&quot;road_node_id&quot;</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">),</span>
+            <span class="n">road_edge_start</span><span class="o">=</span><span class="n">_col_or_default</span><span class="p">(</span><span class="n">columns_raw</span><span class="p">,</span> <span class="s2">&quot;road_edge_start&quot;</span><span class="p">,</span> <span class="s2">&quot;start_node&quot;</span><span class="p">),</span>
+            <span class="n">road_edge_end</span><span class="o">=</span><span class="n">_col_or_default</span><span class="p">(</span><span class="n">columns_raw</span><span class="p">,</span> <span class="s2">&quot;road_edge_end&quot;</span><span class="p">,</span> <span class="s2">&quot;end_node&quot;</span><span class="p">),</span>
+            <span class="n">road_edge_length</span><span class="o">=</span><span class="n">_col_or_default</span><span class="p">(</span><span class="n">columns_raw</span><span class="p">,</span> <span class="s2">&quot;road_edge_length&quot;</span><span class="p">,</span> <span class="s2">&quot;length&quot;</span><span class="p">),</span>
             <span class="n">road_edge_layer</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;road_edge_layer&quot;</span><span class="p">,</span> <span class="s2">&quot;road_link&quot;</span><span class="p">),</span>
             <span class="n">road_node_layer</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;road_node_layer&quot;</span><span class="p">,</span> <span class="s2">&quot;road_node&quot;</span><span class="p">),</span>
-            <span class="n">park_id</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;park_id&quot;</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">),</span>
+            <span class="n">park_id</span><span class="o">=</span><span class="n">_col_or_default</span><span class="p">(</span><span class="n">columns_raw</span><span class="p">,</span> <span class="s2">&quot;park_id&quot;</span><span class="p">,</span> <span class="s2">&quot;id&quot;</span><span class="p">),</span>
             <span class="n">park_function_col</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;park_function_col&quot;</span><span class="p">),</span>
             <span class="n">park_function_value</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;park_function_value&quot;</span><span class="p">),</span>
             <span class="n">park_access_ref_col</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;park_access_ref_col&quot;</span><span class="p">),</span>
-            <span class="n">tree_height_col</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tree_height_col&quot;</span><span class="p">,</span> <span class="s2">&quot;height&quot;</span><span class="p">),</span>
-            <span class="n">tree_area_col</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tree_area_col&quot;</span><span class="p">,</span> <span class="s2">&quot;area&quot;</span><span class="p">),</span>
-            <span class="n">tree_id_col</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tree_id_col&quot;</span><span class="p">,</span> <span class="s2">&quot;treeID&quot;</span><span class="p">),</span>
-            <span class="n">tree_layer</span><span class="o">=</span><span class="n">columns_raw</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tree_layer&quot;</span><span class="p">,</span> <span class="s2">&quot;trees&quot;</span><span class="p">),</span>
+            <span class="n">tree_height_col</span><span class="o">=</span><span class="n">_col_or_default</span><span class="p">(</span><span class="n">columns_raw</span><span class="p">,</span> <span class="s2">&quot;tree_height_col&quot;</span><span class="p">,</span> <span class="s2">&quot;height&quot;</span><span class="p">),</span>
+            <span class="n">tree_area_col</span><span class="o">=</span><span class="n">_col_or_default</span><span class="p">(</span><span class="n">columns_raw</span><span class="p">,</span> <span class="s2">&quot;tree_area_col&quot;</span><span class="p">,</span> <span class="s2">&quot;area&quot;</span><span class="p">),</span>
+            <span class="n">tree_id_col</span><span class="o">=</span><span class="n">_col_or_default</span><span class="p">(</span><span class="n">columns_raw</span><span class="p">,</span> <span class="s2">&quot;tree_id_col&quot;</span><span class="p">,</span> <span class="s2">&quot;treeID&quot;</span><span class="p">),</span>
+            <span class="n">tree_layer</span><span class="o">=</span><span class="n">_col_or_default</span><span class="p">(</span><span class="n">columns_raw</span><span class="p">,</span> <span class="s2">&quot;tree_layer&quot;</span><span class="p">,</span> <span class="s2">&quot;trees&quot;</span><span class="p">),</span>
             <span class="n">geo_levels</span><span class="o">=</span><span class="n">columns_raw</span><span class="p">[</span><span class="s2">&quot;geo_levels&quot;</span><span class="p">],</span>
             <span class="n">geo_level_labels</span><span class="o">=</span><span class="n">_level_mapping</span><span class="p">(</span><span class="n">columns_raw</span><span class="p">,</span> <span class="s2">&quot;geo_level_labels&quot;</span><span class="p">),</span>
             <span class="n">geo_level_names</span><span class="o">=</span><span class="n">_level_mapping</span><span class="p">(</span><span class="n">columns_raw</span><span class="p">,</span> <span class="s2">&quot;geo_level_names&quot;</span><span class="p">),</span>

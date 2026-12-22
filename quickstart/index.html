@@ -1028,9 +1028,10 @@ below; on a shared machine or a small home directory, point the caches at a larg
 <a href="../installation/#environment-variables">installation</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Rebuild the cache after changing inputs</p>
-<p>The parquet cache under <code>database/</code> is built once from the inputs. <strong>Delete
-<code>&lt;output.base_dir&gt;/database/</code> after changing input files or column mappings</strong> so it
-is rebuilt.</p>
+<p>The parquet cache under <code>database/</code> is built once from the inputs. Pass
+<code>--rebuild_cache</code> on your next <code>verdance run</code> after changing input files or
+column mappings so the input cache is rebuilt without deleting cached CHMs,
+building heights, merged outputs, or <code>viz.duckdb</code>.</p>
 </div>
 
 
