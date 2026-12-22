@@ -3933,11 +3933,13 @@ reported for the neighbourhood of every footprint rather than per census unit.</
 
     <div class="doc doc-contents ">
 
-        <p>Per-building canopy cover (%) via distributed Sedona RS_ZonalStats.</p>
+        <p>Per-building canopy cover (%) from canopy rasters, distributed over Spark.</p>
 <p>Requires the <code>buildings_buffers_&lt;geo_code&gt;</code> temp view to be registered
-(done by filter_buffer_geometries()). All tiles are binarised and loaded
-into one Sedona DataFrame so Spark distributes the (building x tile) join
-in a single job. SUM across tiles assumes non-overlapping tiles (callers
+(done by filter_buffer_geometries()). Spark hands neighbouring buildings
+to the same task, which reads the raster windows under them and counts
+pixels with rasterio. Sedona's RS_ZonalStats did this before, and lost part
+of any buffer crossing one of its 512-pixel tiles whenever the raster's
+pixel width and height differed, even by a rounding error. The sum across tiles assumes non-overlapping tiles (callers
 composite overlapping ones with chm_sources.resolve_overlap): buffers
 spanning a tile boundary aggregate correctly.</p>
 <p>With already_binary=True the tiles are assumed to hold a 1/0/nodata canopy
@@ -3954,91 +3956,7 @@ in <code>utils.canopy.PIXEL_EDGE_CONVENTION</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/t30_buildings.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 43</span>
-<span class="normal"> 44</span>
-<span class="normal"> 45</span>
-<span class="normal"> 46</span>
-<span class="normal"> 47</span>
-<span class="normal"> 48</span>
-<span class="normal"> 49</span>
-<span class="normal"> 50</span>
-<span class="normal"> 51</span>
-<span class="normal"> 52</span>
-<span class="normal"> 53</span>
-<span class="normal"> 54</span>
-<span class="normal"> 55</span>
-<span class="normal"> 56</span>
-<span class="normal"> 57</span>
-<span class="normal"> 58</span>
-<span class="normal"> 59</span>
-<span class="normal"> 60</span>
-<span class="normal"> 61</span>
-<span class="normal"> 62</span>
-<span class="normal"> 63</span>
-<span class="normal"> 64</span>
-<span class="normal"> 65</span>
-<span class="normal"> 66</span>
-<span class="normal"> 67</span>
-<span class="normal"> 68</span>
-<span class="normal"> 69</span>
-<span class="normal"> 70</span>
-<span class="normal"> 71</span>
-<span class="normal"> 72</span>
-<span class="normal"> 73</span>
-<span class="normal"> 74</span>
-<span class="normal"> 75</span>
-<span class="normal"> 76</span>
-<span class="normal"> 77</span>
-<span class="normal"> 78</span>
-<span class="normal"> 79</span>
-<span class="normal"> 80</span>
-<span class="normal"> 81</span>
-<span class="normal"> 82</span>
-<span class="normal"> 83</span>
-<span class="normal"> 84</span>
-<span class="normal"> 85</span>
-<span class="normal"> 86</span>
-<span class="normal"> 87</span>
-<span class="normal"> 88</span>
-<span class="normal"> 89</span>
-<span class="normal"> 90</span>
-<span class="normal"> 91</span>
-<span class="normal"> 92</span>
-<span class="normal"> 93</span>
-<span class="normal"> 94</span>
-<span class="normal"> 95</span>
-<span class="normal"> 96</span>
-<span class="normal"> 97</span>
-<span class="normal"> 98</span>
-<span class="normal"> 99</span>
-<span class="normal">100</span>
-<span class="normal">101</span>
-<span class="normal">102</span>
-<span class="normal">103</span>
-<span class="normal">104</span>
-<span class="normal">105</span>
-<span class="normal">106</span>
-<span class="normal">107</span>
-<span class="normal">108</span>
-<span class="normal">109</span>
-<span class="normal">110</span>
-<span class="normal">111</span>
-<span class="normal">112</span>
-<span class="normal">113</span>
-<span class="normal">114</span>
-<span class="normal">115</span>
-<span class="normal">116</span>
-<span class="normal">117</span>
-<span class="normal">118</span>
-<span class="normal">119</span>
-<span class="normal">120</span>
-<span class="normal">121</span>
-<span class="normal">122</span>
-<span class="normal">123</span>
-<span class="normal">124</span>
-<span class="normal">125</span>
-<span class="normal">126</span>
-<span class="normal">127</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">127</span>
 <span class="normal">128</span>
 <span class="normal">129</span>
 <span class="normal">130</span>
@@ -4164,7 +4082,20 @@ in <code>utils.canopy.PIXEL_EDGE_CONVENTION</code>.</p>
 <span class="normal">250</span>
 <span class="normal">251</span>
 <span class="normal">252</span>
-<span class="normal">253</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_canopy_cover_buildings_raster</span><span class="p">(</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_canopy_cover_buildings_raster</span><span class="p">(</span>
     <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span>
     <span class="n">chm_paths</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span>
     <span class="n">geo_code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -4176,12 +4107,14 @@ in <code>utils.canopy.PIXEL_EDGE_CONVENTION</code>.</p>
     <span class="n">fraction_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span><span class="p">,</span>
     <span class="n">nodata</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Per-building canopy cover (%) via distributed Sedona RS_ZonalStats.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Per-building canopy cover (%) from canopy rasters, distributed over Spark.</span>
 
 <span class="sd">    Requires the `buildings_buffers_&lt;geo_code&gt;` temp view to be registered</span>
-<span class="sd">    (done by filter_buffer_geometries()). All tiles are binarised and loaded</span>
-<span class="sd">    into one Sedona DataFrame so Spark distributes the (building x tile) join</span>
-<span class="sd">    in a single job. SUM across tiles assumes non-overlapping tiles (callers</span>
+<span class="sd">    (done by filter_buffer_geometries()). Spark hands neighbouring buildings</span>
+<span class="sd">    to the same task, which reads the raster windows under them and counts</span>
+<span class="sd">    pixels with rasterio. Sedona&#39;s RS_ZonalStats did this before, and lost part</span>
+<span class="sd">    of any buffer crossing one of its 512-pixel tiles whenever the raster&#39;s</span>
+<span class="sd">    pixel width and height differed, even by a rounding error. The sum across tiles assumes non-overlapping tiles (callers</span>
 <span class="sd">    composite overlapping ones with chm_sources.resolve_overlap): buffers</span>
 <span class="sd">    spanning a tile boundary aggregate correctly.</span>
 
@@ -4203,14 +4136,11 @@ in <code>utils.canopy.PIXEL_EDGE_CONVENTION</code>.</p>
     <span class="c1"># Pre-filter: skip tiles that can&#39;t be decoded (corrupt compression or</span>
     <span class="c1"># invalid format), sampling rows at 25/50/75% of tile height to catch</span>
     <span class="c1"># mid-file corruption cheaply, and fail loudly on CRS mismatches — a tile</span>
-    <span class="c1"># in another CRS would silently miss every building in RS_Intersects.</span>
+    <span class="c1"># in another CRS would silently miss every building.</span>
     <span class="n">expected_crs</span> <span class="o">=</span> <span class="n">CRS</span><span class="o">.</span><span class="n">from_epsg</span><span class="p">(</span><span class="n">epsg</span><span class="p">)</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
-    <span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 
-    <span class="n">paths_by_nd</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
-    <span class="n">valid_paths</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">specs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">pixel_areas</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">chm_paths</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
@@ -4252,103 +4182,37 @@ in <code>utils.canopy.PIXEL_EDGE_CONVENTION</code>.</p>
                         <span class="n">_</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="nb">slice</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">n_rows</span> <span class="o">*</span> <span class="n">frac</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_rows</span> <span class="o">*</span> <span class="n">frac</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">values</span>
                 <span class="n">xres</span><span class="p">,</span> <span class="n">yres</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">rio</span><span class="o">.</span><span class="n">resolution</span><span class="p">()</span>
                 <span class="n">pixel_areas</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">xres</span> <span class="o">*</span> <span class="n">yres</span><span class="p">),</span> <span class="mi">6</span><span class="p">))</span>
-            <span class="n">valid_paths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
-            <span class="n">paths_by_nd</span><span class="p">[</span><span class="n">eff_nd</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+            <span class="n">specs</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                <span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="s2">&quot;nodata&quot;</span><span class="p">:</span> <span class="n">eff_nd</span><span class="p">,</span> <span class="s2">&quot;product&quot;</span><span class="p">:</span> <span class="s2">&quot;binary&quot;</span> <span class="k">if</span> <span class="n">already_binary</span> <span class="k">else</span> <span class="n">product</span><span class="p">,</span>
+                <span class="s2">&quot;low&quot;</span><span class="p">:</span> <span class="n">low_threshold</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">:</span> <span class="n">high_threshold</span><span class="p">,</span> <span class="s2">&quot;fraction_max&quot;</span><span class="p">:</span> <span class="n">fraction_max</span><span class="p">,</span>
+            <span class="p">})</span>
         <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
             <span class="k">raise</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Skipping unreadable tile </span><span class="si">{</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">valid_paths</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">specs</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No valid CHM tiles found for </span><span class="si">{</span><span class="n">geo_code</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
-    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Loading </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">valid_paths</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">chm_paths</span><span class="p">)</span><span class="si">}</span><span class="s2"> valid CHM tiles into Sedona&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Loading </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">specs</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">chm_paths</span><span class="p">)</span><span class="si">}</span><span class="s2"> valid CHM tiles&quot;</span><span class="p">)</span>
 
-    <span class="c1"># Tile-explode large rasters into 512×512 chunks, then convert pixels into</span>
-    <span class="c1"># canopy fraction in [0, 1] (`tile`) and valid-pixel counts according to</span>
-    <span class="c1"># `product` (height / mask / fraction).</span>
-    <span class="c1"># In Sedona / GeoTools:</span>
-    <span class="c1"># - Finite file-declared nodata tags (e.g. -9999, 255) are preserved by</span>
-    <span class="c1">#   RS_BandNoDataValue and skipped by RS_ZonalStats(raw_tile, ..., &#39;count&#39;),</span>
-    <span class="c1">#   but Jiffle&#39;s `isnull(rast[0])` does NOT treat finite file nodata as null.</span>
-    <span class="c1">#   Grouping tiles by their effective finite nodata ensures RS_MapAlgebra</span>
-    <span class="c1">#   always maps declared nodata to 0.0 even when low_threshold &lt;= nodata &lt;= high_threshold.</span>
-    <span class="c1"># - Float32 tiles tagged with nodata=NaN (such as `resolve_overlap`, Meta v2,</span>
-    <span class="c1">#   and GEE binary masks) report RS_BandNoDataValue IS NULL, and</span>
-    <span class="c1">#   RS_ZonalStats(..., &#39;count&#39;) counts NaN as valid; Jiffle&#39;s `isnull(rast[0])`</span>
-    <span class="c1">#   catches those NaN pixels (and must wrap all comparisons via ternary since</span>
-    <span class="c1">#   Jiffle does not short-circuit &amp;&amp;/|| over null).</span>
-    <span class="k">if</span> <span class="n">already_binary</span><span class="p">:</span>
-        <span class="n">inner_tree</span> <span class="o">=</span> <span class="s2">&quot;rast[0]&quot;</span>
-    <span class="k">elif</span> <span class="n">product</span> <span class="o">==</span> <span class="s2">&quot;height&quot;</span><span class="p">:</span>
-        <span class="n">inner_tree</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;(rast[0] &gt;= </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">low_threshold</span><span class="p">)</span><span class="si">}</span><span class="s2"> &amp;&amp; rast[0] &lt;= </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">high_threshold</span><span class="p">)</span><span class="si">}</span><span class="s2">) ? 1.0 : 0.0&quot;</span>
-    <span class="k">elif</span> <span class="n">product</span> <span class="o">==</span> <span class="s2">&quot;mask&quot;</span><span class="p">:</span>
-        <span class="n">inner_tree</span> <span class="o">=</span> <span class="s2">&quot;(rast[0] == 1.0) ? 1.0 : 0.0&quot;</span>
-    <span class="k">elif</span> <span class="n">product</span> <span class="o">==</span> <span class="s2">&quot;fraction&quot;</span><span class="p">:</span>
-        <span class="n">fmax</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">fraction_max</span><span class="p">)</span>
-        <span class="n">inner_tree</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;(rast[0] &gt;= 0.0 &amp;&amp; rast[0] &lt;= </span><span class="si">{</span><span class="n">fmax</span><span class="si">}</span><span class="s2">) ? (rast[0] / </span><span class="si">{</span><span class="n">fmax</span><span class="si">}</span><span class="s2">) : 0.0&quot;</span>
-    <span class="k">else</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">already_binary</span> <span class="ow">and</span> <span class="n">product</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;height&quot;</span><span class="p">,</span> <span class="s2">&quot;mask&quot;</span><span class="p">,</span> <span class="s2">&quot;fraction&quot;</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unknown canopy_product </span><span class="si">{</span><span class="n">product</span><span class="si">!r}</span><span class="s2">, expected &#39;height&#39;, &#39;mask&#39;, or &#39;fraction&#39;&quot;</span><span class="p">)</span>
 
-    <span class="n">group_dfs</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">nd_val</span><span class="p">,</span> <span class="n">group_paths</span> <span class="ow">in</span> <span class="n">paths_by_nd</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">nd_val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">tree_script</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;out = isnull(rast[0]) ? 0.0 : (rast[0] == </span><span class="si">{</span><span class="n">nd_val</span><span class="si">}</span><span class="s2"> ? 0.0 : (</span><span class="si">{</span><span class="n">inner_tree</span><span class="si">}</span><span class="s2">));&quot;</span>
-            <span class="n">valid_script</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;out = isnull(rast[0]) ? 0.0 : (rast[0] == </span><span class="si">{</span><span class="n">nd_val</span><span class="si">}</span><span class="s2"> ? 0.0 : 1.0);&quot;</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">tree_script</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;out = isnull(rast[0]) ? 0.0 : (</span><span class="si">{</span><span class="n">inner_tree</span><span class="si">}</span><span class="s2">);&quot;</span>
-            <span class="n">valid_script</span> <span class="o">=</span> <span class="s2">&quot;out = isnull(rast[0]) ? 0.0 : 1.0;&quot;</span>
-
-        <span class="n">tile_expr</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;CASE WHEN RS_BandNoDataValue(tile, 1) IS NOT NULL THEN tile &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;ELSE RS_MapAlgebra(tile, &#39;D&#39;, &#39;</span><span class="si">{</span><span class="n">tree_script</span><span class="si">}</span><span class="s2">&#39;) END&quot;</span>
-            <span class="k">if</span> <span class="n">already_binary</span>
-            <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;RS_MapAlgebra(tile, &#39;D&#39;, &#39;</span><span class="si">{</span><span class="n">tree_script</span><span class="si">}</span><span class="s2">&#39;)&quot;</span>
-        <span class="p">)</span>
-        <span class="n">valid_tile_expr</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;RS_MapAlgebra(tile, &#39;D&#39;, &#39;</span><span class="si">{</span><span class="n">valid_script</span><span class="si">}</span><span class="s2">&#39;)&quot;</span>
-        <span class="n">group_raw</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">sedona</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">&quot;binaryFile&quot;</span><span class="p">)</span>
-            <span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">group_paths</span><span class="p">)</span>
-            <span class="o">.</span><span class="n">selectExpr</span><span class="p">(</span><span class="s2">&quot;RS_FromGeoTiff(content) AS raster&quot;</span><span class="p">)</span>
-        <span class="p">)</span>
-        <span class="n">group_exploded</span> <span class="o">=</span> <span class="n">group_raw</span><span class="o">.</span><span class="n">selectExpr</span><span class="p">(</span><span class="s2">&quot;RS_TileExplode(raster, 512, 512) AS (x_idx, y_idx, tile)&quot;</span><span class="p">)</span>
-        <span class="n">group_dfs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-            <span class="n">group_exploded</span><span class="o">.</span><span class="n">selectExpr</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">tile_expr</span><span class="si">}</span><span class="s2"> AS tile&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;tile AS raw_tile&quot;</span><span class="p">,</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">valid_tile_expr</span><span class="si">}</span><span class="s2"> AS valid_tile&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;(RS_BandNoDataValue(tile, 1) IS NOT NULL) AS has_file_nd&quot;</span><span class="p">,</span>
-            <span class="p">)</span>
-        <span class="p">)</span>
-    <span class="n">binary_sdf</span> <span class="o">=</span> <span class="n">functools</span><span class="o">.</span><span class="n">reduce</span><span class="p">(</span><span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">unionAll</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="n">group_dfs</span><span class="p">)</span>
-    <span class="n">binary_sdf</span><span class="o">.</span><span class="n">createOrReplaceTempView</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;binary_tiles_</span><span class="si">{</span><span class="n">sfx</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-
-    <span class="n">buildings_sdf</span> <span class="o">=</span> <span class="n">sedona</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;SELECT building_id, ST_SetSRID(geometry, </span><span class="si">{</span><span class="n">epsg</span><span class="si">}</span><span class="s2">) AS geometry FROM buildings_buffers_</span><span class="si">{</span><span class="n">sfx</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="c1"># Neighbours share a task, so a task reads one stretch of the raster</span>
+    <span class="n">buffers</span> <span class="o">=</span> <span class="n">sedona</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">&quot;SELECT building_id, ST_AsBinary(geometry) AS wkb, &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;FLOOR(ST_YMin(geometry) / 1000) AS _row, ST_XMin(geometry) AS _col FROM buildings_buffers_</span><span class="si">{</span><span class="n">sfx</span><span class="si">}</span><span class="s2">&quot;</span>
     <span class="p">)</span>
-    <span class="n">buildings_sdf</span><span class="o">.</span><span class="n">createOrReplaceTempView</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;buildings_partitioned_</span><span class="si">{</span><span class="n">sfx</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-
-    <span class="c1"># &#39;sum&#39; on `tile` = tree pixels (canopy fraction for fraction/coarsened GEE</span>
-    <span class="c1"># masks); valid pixels use RS_ZonalStats(..., &#39;count&#39;) when the tile carries</span>
-    <span class="c1"># a finite file-declared nodata tag, and `valid_tile` sum otherwise (which</span>
-    <span class="c1"># excludes IEEE NaN and config-declared `canopy_nodata`). allTouched is true.</span>
-    <span class="n">result_sdf</span> <span class="o">=</span> <span class="n">sedona</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;&quot;&quot;</span>
-<span class="s2">        SELECT</span>
-<span class="s2">            b.building_id,</span>
-<span class="s2">            SUM(RS_ZonalStats(bt.tile, b.geometry, 1, &#39;sum&#39;, true)) AS tree_pixels,</span>
-<span class="s2">            SUM(</span>
-<span class="s2">                CASE WHEN bt.has_file_nd</span>
-<span class="s2">                     THEN RS_ZonalStats(bt.raw_tile,   b.geometry, 1, &#39;count&#39;, true)</span>
-<span class="s2">                     ELSE RS_ZonalStats(bt.valid_tile, b.geometry, 1, &#39;sum&#39;,   true)</span>
-<span class="s2">                END</span>
-<span class="s2">            ) AS total_pixels</span>
-<span class="s2">        FROM buildings_partitioned_</span><span class="si">{</span><span class="n">sfx</span><span class="si">}</span><span class="s2"> b, binary_tiles_</span><span class="si">{</span><span class="n">sfx</span><span class="si">}</span><span class="s2"> bt</span>
-<span class="s2">        WHERE RS_Intersects(bt.tile, b.geometry)</span>
-<span class="s2">        GROUP BY b.building_id</span>
-<span class="s2">    &quot;&quot;&quot;</span><span class="p">)</span>
-
-    <span class="n">result_df</span> <span class="o">=</span> <span class="n">result_sdf</span><span class="o">.</span><span class="n">toPandas</span><span class="p">()</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;RS_ZonalStats returned </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">result_df</span><span class="p">)</span><span class="si">}</span><span class="s2"> buildings before filtering&quot;</span><span class="p">)</span>
+    <span class="n">n_tasks</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">sedona</span><span class="o">.</span><span class="n">sparkContext</span><span class="o">.</span><span class="n">defaultParallelism</span><span class="p">,</span> <span class="n">buffers</span><span class="o">.</span><span class="n">count</span><span class="p">()</span> <span class="o">//</span> <span class="mi">500</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">counted</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">buffers</span><span class="o">.</span><span class="n">repartitionByRange</span><span class="p">(</span><span class="n">n_tasks</span><span class="p">,</span> <span class="s2">&quot;_row&quot;</span><span class="p">,</span> <span class="s2">&quot;_col&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;building_id&quot;</span><span class="p">,</span> <span class="s2">&quot;wkb&quot;</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">rdd</span><span class="o">.</span><span class="n">mapPartitions</span><span class="p">(</span><span class="n">functools</span><span class="o">.</span><span class="n">partial</span><span class="p">(</span><span class="n">_zonal_counts</span><span class="p">,</span> <span class="n">specs</span><span class="o">=</span><span class="n">specs</span><span class="p">))</span>
+        <span class="o">.</span><span class="n">collect</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="n">result_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">counted</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;building_id&quot;</span><span class="p">,</span> <span class="s2">&quot;tree_pixels&quot;</span><span class="p">,</span> <span class="s2">&quot;total_pixels&quot;</span><span class="p">,</span> <span class="s2">&quot;eligible_area_m2&quot;</span><span class="p">])</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Counted canopy pixels around </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">result_df</span><span class="p">)</span><span class="si">}</span><span class="s2"> buildings before filtering&quot;</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">result_df</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">RESULT_COLUMNS</span><span class="p">)</span>
@@ -4357,10 +4221,6 @@ in <code>utils.canopy.PIXEL_EDGE_CONVENTION</code>.</p>
     <span class="n">result_df</span> <span class="o">=</span> <span class="n">result_df</span><span class="p">[</span><span class="n">result_df</span><span class="p">[</span><span class="s2">&quot;total_pixels&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
     <span class="n">result_df</span><span class="p">[</span><span class="s2">&quot;tree_pixels&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">result_df</span><span class="p">[</span><span class="s2">&quot;tree_pixels&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">result_df</span><span class="p">[</span><span class="s2">&quot;canopy_cover&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">100.0</span> <span class="o">*</span> <span class="n">result_df</span><span class="p">[</span><span class="s2">&quot;tree_pixels&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">result_df</span><span class="p">[</span><span class="s2">&quot;total_pixels&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-    <span class="n">buffer_areas</span> <span class="o">=</span> <span class="n">sedona</span><span class="o">.</span><span class="n">sql</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;SELECT building_id, ST_Area(geometry) AS eligible_area_m2 FROM buildings_buffers_</span><span class="si">{</span><span class="n">sfx</span><span class="si">}</span><span class="s2">&quot;</span>
-    <span class="p">)</span><span class="o">.</span><span class="n">toPandas</span><span class="p">()</span>
-    <span class="n">result_df</span> <span class="o">=</span> <span class="n">result_df</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">buffer_areas</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;building_id&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pixel_areas</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">&quot;CHM tiles for </span><span class="si">{</span><span class="n">geo_code</span><span class="si">}</span><span class="s2"> have different pixel sizes (</span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">pixel_areas</span><span class="p">)</span><span class="si">}</span><span class="s2"> m²); &quot;</span>
@@ -4414,20 +4274,7 @@ added back with 0 afterwards.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/t30_buildings.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">256</span>
-<span class="normal">257</span>
-<span class="normal">258</span>
-<span class="normal">259</span>
-<span class="normal">260</span>
-<span class="normal">261</span>
-<span class="normal">262</span>
-<span class="normal">263</span>
-<span class="normal">264</span>
-<span class="normal">265</span>
-<span class="normal">266</span>
-<span class="normal">267</span>
-<span class="normal">268</span>
-<span class="normal">269</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">269</span>
 <span class="normal">270</span>
 <span class="normal">271</span>
 <span class="normal">272</span>
@@ -4534,7 +4381,20 @@ added back with 0 afterwards.</p>
 <span class="normal">373</span>
 <span class="normal">374</span>
 <span class="normal">375</span>
-<span class="normal">376</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_canopy_cover_buildings_vector</span><span class="p">(</span>
+<span class="normal">376</span>
+<span class="normal">377</span>
+<span class="normal">378</span>
+<span class="normal">379</span>
+<span class="normal">380</span>
+<span class="normal">381</span>
+<span class="normal">382</span>
+<span class="normal">383</span>
+<span class="normal">384</span>
+<span class="normal">385</span>
+<span class="normal">386</span>
+<span class="normal">387</span>
+<span class="normal">388</span>
+<span class="normal">389</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_canopy_cover_buildings_vector</span><span class="p">(</span>
     <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span>
     <span class="n">geo_code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">trees_gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
@@ -4687,20 +4547,7 @@ False, or None on error.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/t30_buildings.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">379</span>
-<span class="normal">380</span>
-<span class="normal">381</span>
-<span class="normal">382</span>
-<span class="normal">383</span>
-<span class="normal">384</span>
-<span class="normal">385</span>
-<span class="normal">386</span>
-<span class="normal">387</span>
-<span class="normal">388</span>
-<span class="normal">389</span>
-<span class="normal">390</span>
-<span class="normal">391</span>
-<span class="normal">392</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">392</span>
 <span class="normal">393</span>
 <span class="normal">394</span>
 <span class="normal">395</span>
@@ -4828,7 +4675,20 @@ False, or None on error.</p>
 <span class="normal">517</span>
 <span class="normal">518</span>
 <span class="normal">519</span>
-<span class="normal">520</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_geo_code</span><span class="p">(</span>
+<span class="normal">520</span>
+<span class="normal">521</span>
+<span class="normal">522</span>
+<span class="normal">523</span>
+<span class="normal">524</span>
+<span class="normal">525</span>
+<span class="normal">526</span>
+<span class="normal">527</span>
+<span class="normal">528</span>
+<span class="normal">529</span>
+<span class="normal">530</span>
+<span class="normal">531</span>
+<span class="normal">532</span>
+<span class="normal">533</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_geo_code</span><span class="p">(</span>
     <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span>
     <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">geo_code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
