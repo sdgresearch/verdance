@@ -5922,7 +5922,11 @@ default. Returns the output path, or None on error.</p>
 <span class="normal">633</span>
 <span class="normal">634</span>
 <span class="normal">635</span>
-<span class="normal">636</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_geo_code</span><span class="p">(</span>
+<span class="normal">636</span>
+<span class="normal">637</span>
+<span class="normal">638</span>
+<span class="normal">639</span>
+<span class="normal">640</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_geo_code</span><span class="p">(</span>
     <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">geo_code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">cfg</span><span class="p">,</span>
@@ -5938,6 +5942,7 @@ default. Returns the output path, or None on error.</p>
 <span class="sd">    polygons (or centroids) in cfg.crs — the column names T3 expects by</span>
 <span class="sd">    default. Returns the output path, or None on error.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..utils.data_processing</span><span class="w"> </span><span class="kn">import</span> <span class="n">stamp_searched_area</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..utils.manifest</span><span class="w"> </span><span class="kn">import</span> <span class="n">_code_str</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.chm_sources</span><span class="w"> </span><span class="kn">import</span> <span class="n">chm_mosaic</span><span class="p">,</span> <span class="n">boundary_bounds_in</span>
 
@@ -5983,6 +5988,9 @@ default. Returns the output path, or None on error.</p>
         <span class="kn">from</span><span class="w"> </span><span class="nn">..pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">_write_parquet_atomic</span>
 
         <span class="n">_write_parquet_atomic</span><span class="p">(</span><span class="n">trees</span><span class="p">,</span> <span class="n">out_path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">trees</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
+            <span class="c1"># A file with no rows has no extent, so say which ground was searched</span>
+            <span class="n">stamp_searched_area</span><span class="p">(</span><span class="n">out_path</span><span class="p">,</span> <span class="n">boundary</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">cfg</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Trees: </span><span class="si">{</span><span class="n">geo_code</span><span class="si">}</span><span class="s2"> — </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">trees</span><span class="p">)</span><span class="si">}</span><span class="s2"> trees -&gt; </span><span class="si">{</span><span class="n">out_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">out_path</span>
     <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
@@ -9779,7 +9787,12 @@ from chm_layers (if given) else from veg_geoms/veg_h crowns.</p>
 <span class="normal">175</span>
 <span class="normal">176</span>
 <span class="normal">177</span>
-<span class="normal">178</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">build_dsm</span><span class="p">(</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">build_dsm</span><span class="p">(</span>
     <span class="n">bounds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span> <span class="n">res</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">crs</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">bldg_geoms</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">bldg_h</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">target_crowns</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
@@ -9820,10 +9833,15 @@ from chm_layers (if given) else from veg_geoms/veg_h crowns.</p>
     <span class="n">layers</span> <span class="o">=</span> <span class="n">crown_layers</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">target_crowns</span><span class="p">))</span>
     <span class="n">crown_id</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">layers</span><span class="p">)),</span> <span class="o">*</span><span class="n">shape</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">members</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">layers</span><span class="p">):</span>
-        <span class="n">rasterio</span><span class="o">.</span><span class="n">features</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span>
-            <span class="p">((</span><span class="n">target_crowns</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">members</span><span class="p">),</span>
-            <span class="n">out</span><span class="o">=</span><span class="n">crown_id</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">transform</span><span class="o">=</span><span class="n">transform</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;int32&quot;</span><span class="p">,</span> <span class="n">all_touched</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="p">)</span>
+        <span class="c1"># Touched cells first, so a crown smaller than a cell is still marked, then</span>
+        <span class="c1"># cell centres on top. Segmented crowns share edges: with touched cells</span>
+        <span class="c1"># alone the later neighbour took cells the vegetation surface gives to the</span>
+        <span class="c1"># earlier one, and that tree then hid itself.</span>
+        <span class="k">for</span> <span class="n">all_touched</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">):</span>
+            <span class="n">rasterio</span><span class="o">.</span><span class="n">features</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span>
+                <span class="p">((</span><span class="n">target_crowns</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">members</span><span class="p">),</span>
+                <span class="n">out</span><span class="o">=</span><span class="n">crown_id</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="n">transform</span><span class="o">=</span><span class="n">transform</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;int32&quot;</span><span class="p">,</span> <span class="n">all_touched</span><span class="o">=</span><span class="n">all_touched</span><span class="p">,</span>
+            <span class="p">)</span>
     <span class="k">return</span> <span class="n">DSM</span><span class="p">(</span><span class="n">dsm</span><span class="p">,</span> <span class="n">bldg</span><span class="p">,</span> <span class="n">crown_id</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">res</span><span class="p">,</span> <span class="n">ground</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -9850,12 +9868,7 @@ crowns), do not.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/optional/visibility/dsm.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">181</span>
-<span class="normal">182</span>
-<span class="normal">183</span>
-<span class="normal">184</span>
-<span class="normal">185</span>
-<span class="normal">186</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">186</span>
 <span class="normal">187</span>
 <span class="normal">188</span>
 <span class="normal">189</span>
@@ -9876,7 +9889,12 @@ crowns), do not.</p>
 <span class="normal">204</span>
 <span class="normal">205</span>
 <span class="normal">206</span>
-<span class="normal">207</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">crown_layers</span><span class="p">(</span><span class="n">crowns</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">crown_layers</span><span class="p">(</span><span class="n">crowns</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Split crown indices into layers of crowns that do not overlap (greedy colouring).</span>
 
 <span class="sd">    Crowns that merely touch (segmented neighbours) share a layer; ones whose</span>

@@ -4801,7 +4801,7 @@ inventing the other.</p>
 
 
 <h3 id="verdance.assess.sensitivity.flag_under" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">flag_under</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">criterion</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">apply_canopy_bounds</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">flag_under</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">criterion</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">bounds_column</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#verdance.assess.sensitivity.flag_under" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -4813,7 +4813,10 @@ inventing the other.</p>
 - Criterion 300: a null distance with <code>t300_status == 'unreachable'</code> is <code>False</code>
   rather than unknown (T300 searched &gt;= 300 m and found no park).
 - Criterion 30: when <code>canopy_cover_min</code>/<code>canopy_cover_max</code> belong to <code>column</code>
-  and straddle 30 %, the verdict is left unknown (<code>pd.NA</code>).</p>
+  and straddle 30 %, the verdict is left unknown (<code>pd.NA</code>). The table holds one
+  pair of bounds, for the canopy column the rule was read from, which
+  <code>bounds_column</code> names. Unnamed, they are applied only where the table has a
+  single canopy column for them to belong to.</p>
 
 
             <details class="mkdocstrings-source">
@@ -4854,13 +4857,12 @@ inventing the other.</p>
 <span class="normal">110</span>
 <span class="normal">111</span>
 <span class="normal">112</span>
-<span class="normal">113</span>
-<span class="normal">114</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">flag_under</span><span class="p">(</span>
+<span class="normal">113</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">flag_under</span><span class="p">(</span>
     <span class="n">frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">criterion</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">column</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
-    <span class="n">apply_canopy_bounds</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">bounds_column</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The criterion&#39;s verdict read from one column, as a nullable boolean.</span>
 
@@ -4868,7 +4870,10 @@ inventing the other.</p>
 <span class="sd">    - Criterion 300: a null distance with `t300_status == &#39;unreachable&#39;` is `False`</span>
 <span class="sd">      rather than unknown (T300 searched &gt;= 300 m and found no park).</span>
 <span class="sd">    - Criterion 30: when `canopy_cover_min`/`canopy_cover_max` belong to `column`</span>
-<span class="sd">      and straddle 30 %, the verdict is left unknown (`pd.NA`).</span>
+<span class="sd">      and straddle 30 %, the verdict is left unknown (`pd.NA`). The table holds one</span>
+<span class="sd">      pair of bounds, for the canopy column the rule was read from, which</span>
+<span class="sd">      `bounds_column` names. Unnamed, they are applied only where the table has a</span>
+<span class="sd">      single canopy column for them to belong to.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">threshold</span><span class="p">,</span> <span class="n">comparison</span> <span class="o">=</span> <span class="n">_TESTS</span><span class="p">[</span><span class="n">criterion</span><span class="p">]</span>
     <span class="n">values</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="n">column</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span>
@@ -4877,21 +4882,17 @@ inventing the other.</p>
     <span class="k">if</span> <span class="n">criterion</span> <span class="o">==</span> <span class="s2">&quot;300&quot;</span> <span class="ow">and</span> <span class="s2">&quot;t300_status&quot;</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
         <span class="n">unreachable</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">&quot;t300_status&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;unreachable&quot;</span><span class="p">)</span>
         <span class="n">flag</span> <span class="o">=</span> <span class="n">flag</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">unreachable</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
-    <span class="k">if</span> <span class="p">(</span>
-        <span class="n">criterion</span> <span class="o">==</span> <span class="s2">&quot;30&quot;</span>
-        <span class="ow">and</span> <span class="n">apply_canopy_bounds</span>
-        <span class="ow">and</span> <span class="p">{</span><span class="s2">&quot;canopy_cover_min&quot;</span><span class="p">,</span> <span class="s2">&quot;canopy_cover_max&quot;</span><span class="p">}</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
-    <span class="p">):</span>
-        <span class="n">lo</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">&quot;canopy_cover_min&quot;</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span>
-        <span class="n">hi</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">&quot;canopy_cover_max&quot;</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span>
-        <span class="n">has_bounds</span> <span class="o">=</span> <span class="n">lo</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">hi</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span>
-        <span class="c1"># Only apply the bounds to rows whose observed column matches the</span>
-        <span class="c1"># bounded interval (preventing unit bounds from masking a separate</span>
-        <span class="c1"># building-buffer column, or vice versa).</span>
-        <span class="n">compatible</span> <span class="o">=</span> <span class="n">has_bounds</span> <span class="o">&amp;</span> <span class="n">values</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">lo</span> <span class="o">&lt;=</span> <span class="n">values</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">values</span> <span class="o">&lt;=</span> <span class="n">hi</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">)</span>
-        <span class="n">straddles</span> <span class="o">=</span> <span class="n">compatible</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">lo</span> <span class="o">&lt;</span> <span class="n">threshold</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">hi</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">)</span>
-        <span class="n">bounded</span> <span class="o">=</span> <span class="p">(</span><span class="n">lo</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;boolean&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">straddles</span><span class="p">)</span>
-        <span class="n">flag</span> <span class="o">=</span> <span class="n">flag</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="o">~</span><span class="n">compatible</span><span class="p">,</span> <span class="n">bounded</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">criterion</span> <span class="o">==</span> <span class="s2">&quot;30&quot;</span> <span class="ow">and</span> <span class="p">{</span><span class="s2">&quot;canopy_cover_min&quot;</span><span class="p">,</span> <span class="s2">&quot;canopy_cover_max&quot;</span><span class="p">}</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">):</span>
+        <span class="n">owner</span> <span class="o">=</span> <span class="n">bounds_column</span>
+        <span class="k">if</span> <span class="n">owner</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">canopy_columns</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">available_settings</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;30&quot;</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+            <span class="n">owner</span> <span class="o">=</span> <span class="n">canopy_columns</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">canopy_columns</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">column</span> <span class="o">==</span> <span class="n">owner</span><span class="p">:</span>
+            <span class="n">lo</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">&quot;canopy_cover_min&quot;</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span>
+            <span class="n">hi</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s2">&quot;canopy_cover_max&quot;</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span>
+            <span class="n">has_bounds</span> <span class="o">=</span> <span class="n">lo</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">hi</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">values</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span>
+            <span class="n">straddles</span> <span class="o">=</span> <span class="n">has_bounds</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">lo</span> <span class="o">&lt;</span> <span class="n">threshold</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">hi</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">)</span>
+            <span class="n">flag</span> <span class="o">=</span> <span class="n">flag</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="o">~</span><span class="n">has_bounds</span><span class="p">,</span> <span class="p">(</span><span class="n">lo</span> <span class="o">&gt;=</span> <span class="n">threshold</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;boolean&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">straddles</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">flag</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -4903,7 +4904,7 @@ inventing the other.</p>
 
 
 <h3 id="verdance.assess.sensitivity.rate_under" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">rate_under</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">choice</span><span class="p">,</span> <span class="n">weight_col</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">rate_under</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">choice</span><span class="p">,</span> <span class="n">weight_col</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bounds_column</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#verdance.assess.sensitivity.rate_under" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -4918,7 +4919,8 @@ table mean the same thing. <code>unknown</code> counts the rest.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/assess/sensitivity.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">127</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">126</span>
+<span class="normal">127</span>
 <span class="normal">128</span>
 <span class="normal">129</span>
 <span class="normal">130</span>
@@ -4944,14 +4946,23 @@ table mean the same thing. <code>unknown</code> counts the rest.</p>
 <span class="normal">150</span>
 <span class="normal">151</span>
 <span class="normal">152</span>
-<span class="normal">153</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rate_under</span><span class="p">(</span><span class="n">frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">choice</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">weight_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rate_under</span><span class="p">(</span>
+    <span class="n">frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">choice</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="n">weight_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">bounds_column</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The combined pass rate when the rule is read under one choice of settings.</span>
 
 <span class="sd">    The denominator is the buildings where all three criteria are known, which</span>
 <span class="sd">    is `summarise_rule`&#39;s convention — so a rate here and a rate in the unit</span>
 <span class="sd">    table mean the same thing. `unknown` counts the rest.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">flags</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">criterion</span><span class="p">:</span> <span class="n">flag_under</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">criterion</span><span class="p">,</span> <span class="n">column</span><span class="p">)</span> <span class="k">for</span> <span class="n">criterion</span><span class="p">,</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">choice</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+    <span class="n">flags</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+        <span class="n">criterion</span><span class="p">:</span> <span class="n">flag_under</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">criterion</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="n">bounds_column</span><span class="o">=</span><span class="n">bounds_column</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">criterion</span><span class="p">,</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">choice</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+    <span class="p">})</span>
     <span class="n">known</span> <span class="o">=</span> <span class="n">flags</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="n">passes</span> <span class="o">=</span> <span class="n">known</span> <span class="o">&amp;</span> <span class="n">flags</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="n">out</span> <span class="o">=</span> <span class="p">{</span>
@@ -4981,7 +4992,7 @@ table mean the same thing. <code>unknown</code> counts the rest.</p>
 
 
 <h3 id="verdance.assess.sensitivity.sensitivity" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">sensitivity</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">weight_col</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">sensitivity</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">weight_col</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bounds_column</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#verdance.assess.sensitivity.sensitivity" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -4993,16 +5004,13 @@ table mean the same thing. <code>unknown</code> counts the rest.</p>
 of settings, and the span between the lowest and the highest combined rate
 — the part of a published figure that is the analyst's choice rather than
 the city's greenery. Criteria the table can only read one way are named in
-<code>not_varied</code>, because a span computed over one option is not a span.</p>
+<code>not_varied</code>, because a span computed over one option is not a span.
+<code>bounds_column</code> names the canopy column the coverage bounds describe.</p>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/assess/sensitivity.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">156</span>
-<span class="normal">157</span>
-<span class="normal">158</span>
-<span class="normal">159</span>
-<span class="normal">160</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">160</span>
 <span class="normal">161</span>
 <span class="normal">162</span>
 <span class="normal">163</span>
@@ -5072,11 +5080,18 @@ the city's greenery. Criteria the table can only read one way are named in
 <span class="normal">227</span>
 <span class="normal">228</span>
 <span class="normal">229</span>
-<span class="normal">230</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sensitivity</span><span class="p">(</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sensitivity</span><span class="p">(</span>
     <span class="n">frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">settings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">weight_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">labels</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">bounds_column</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Every pass rate this table supports, per criterion and combined.</span>
 
@@ -5085,6 +5100,7 @@ the city's greenery. Criteria the table can only read one way are named in
 <span class="sd">    — the part of a published figure that is the analyst&#39;s choice rather than</span>
 <span class="sd">    the city&#39;s greenery. Criteria the table can only read one way are named in</span>
 <span class="sd">    `not_varied`, because a span computed over one option is not a span.</span>
+<span class="sd">    `bounds_column` names the canopy column the coverage bounds describe.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">settings</span> <span class="o">=</span> <span class="n">settings</span> <span class="k">if</span> <span class="n">settings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">available_settings</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
     <span class="n">labels</span> <span class="o">=</span> <span class="n">labels</span> <span class="ow">or</span> <span class="p">{}</span>
@@ -5097,7 +5113,7 @@ the city's greenery. Criteria the table can only read one way are named in
     <span class="k">for</span> <span class="n">criterion</span><span class="p">,</span> <span class="n">options</span> <span class="ow">in</span> <span class="n">settings</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="n">rows_c</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">options</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="n">flags</span> <span class="o">=</span> <span class="n">flag_under</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">criterion</span><span class="p">,</span> <span class="n">column</span><span class="p">)</span>
+            <span class="n">flags</span> <span class="o">=</span> <span class="n">flag_under</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">criterion</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="n">bounds_column</span><span class="o">=</span><span class="n">bounds_column</span><span class="p">)</span>
             <span class="n">entry</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{</span>
                 <span class="s2">&quot;setting&quot;</span><span class="p">:</span> <span class="n">label</span><span class="p">,</span>
                 <span class="s2">&quot;column&quot;</span><span class="p">:</span> <span class="n">column</span><span class="p">,</span>
@@ -5118,7 +5134,7 @@ the city's greenery. Criteria the table can only read one way are named in
         <span class="k">for</span> <span class="n">choice</span> <span class="ow">in</span> <span class="n">itertools</span><span class="o">.</span><span class="n">product</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">)):</span>
             <span class="n">labelled</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">label</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">choice</span><span class="p">)}</span>
             <span class="n">columns</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">column</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">column</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">choice</span><span class="p">)}</span>
-            <span class="n">row</span> <span class="o">=</span> <span class="n">rate_under</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">weight_col</span><span class="p">)</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">rate_under</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">weight_col</span><span class="p">,</span> <span class="n">bounds_column</span><span class="p">)</span>
             <span class="n">row</span><span class="p">[</span><span class="s2">&quot;labels&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">labelled</span>
             <span class="n">combinations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
 
@@ -5590,7 +5606,9 @@ verdicts but not the measurement errors.</p>
 <span class="normal">213</span>
 <span class="normal">214</span>
 <span class="normal">215</span>
-<span class="normal">216</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">assess_run</span><span class="p">(</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">assess_run</span><span class="p">(</span>
     <span class="n">frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">sample</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
@@ -5616,6 +5634,8 @@ verdicts but not the measurement errors.</p>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">rule</span> <span class="o">=</span> <span class="n">rule</span> <span class="ow">or</span> <span class="n">EvidenceRule</span><span class="p">()</span>
     <span class="n">value_columns</span> <span class="o">=</span> <span class="n">value_columns</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="c1"># The table&#39;s one pair of coverage bounds describes the canopy column its rule was read from</span>
+    <span class="n">bounds_column</span> <span class="o">=</span> <span class="n">value_columns</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;meets_30&quot;</span><span class="p">)</span>
     <span class="n">report</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">&quot;generated&quot;</span><span class="p">:</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span>
         <span class="s2">&quot;frame&quot;</span><span class="p">:</span> <span class="n">frame_fingerprint</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">id_column</span><span class="p">)</span> <span class="k">if</span> <span class="n">id_column</span> <span class="ow">in</span> <span class="n">frame</span><span class="o">.</span><span class="n">columns</span> <span class="k">else</span> <span class="p">{</span><span class="s2">&quot;units&quot;</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">))},</span>
@@ -5712,10 +5732,10 @@ verdicts but not the measurement errors.</p>
                 <span class="s2">&quot;units&quot;</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">in_city</span><span class="p">)),</span>
                 <span class="s2">&quot;examined&quot;</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sampled</span><span class="p">)),</span>
                 <span class="s2">&quot;criteria&quot;</span><span class="p">:</span> <span class="n">_one</span><span class="p">(</span><span class="n">in_city</span><span class="p">,</span> <span class="n">sampled</span><span class="p">),</span>
-                <span class="s2">&quot;sensitivity&quot;</span><span class="p">:</span> <span class="n">sensitivity</span><span class="p">(</span><span class="n">in_city</span><span class="p">,</span> <span class="n">weight_col</span><span class="o">=</span><span class="n">weight_col</span><span class="p">),</span>
+                <span class="s2">&quot;sensitivity&quot;</span><span class="p">:</span> <span class="n">sensitivity</span><span class="p">(</span><span class="n">in_city</span><span class="p">,</span> <span class="n">weight_col</span><span class="o">=</span><span class="n">weight_col</span><span class="p">,</span> <span class="n">bounds_column</span><span class="o">=</span><span class="n">bounds_column</span><span class="p">),</span>
             <span class="p">}</span>
         <span class="n">report</span><span class="p">[</span><span class="s2">&quot;cities&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">cities</span>
-    <span class="n">report</span><span class="p">[</span><span class="s2">&quot;sensitivity&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">sensitivity</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">weight_col</span><span class="o">=</span><span class="n">weight_col</span><span class="p">)</span>
+    <span class="n">report</span><span class="p">[</span><span class="s2">&quot;sensitivity&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">sensitivity</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">weight_col</span><span class="o">=</span><span class="n">weight_col</span><span class="p">,</span> <span class="n">bounds_column</span><span class="o">=</span><span class="n">bounds_column</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">detection</span><span class="p">:</span>
         <span class="n">report</span><span class="p">[</span><span class="s2">&quot;detection&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">detection</span>
     <span class="k">if</span> <span class="n">local_target</span><span class="p">:</span>
@@ -5746,9 +5766,7 @@ verdicts but not the measurement errors.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/assess/report.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">234</span>
-<span class="normal">235</span>
-<span class="normal">236</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">236</span>
 <span class="normal">237</span>
 <span class="normal">238</span>
 <span class="normal">239</span>
@@ -5903,7 +5921,9 @@ verdicts but not the measurement errors.</p>
 <span class="normal">388</span>
 <span class="normal">389</span>
 <span class="normal">390</span>
-<span class="normal">391</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">render_markdown</span><span class="p">(</span><span class="n">report</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="normal">391</span>
+<span class="normal">392</span>
+<span class="normal">393</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">render_markdown</span><span class="p">(</span><span class="n">report</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The assessment as a document, in the order a reader needs it.&quot;&quot;&quot;</span>
     <span class="n">lines</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;# Held-out assessment of the 3-30-300 rule&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">]</span>
     <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Generated </span><span class="si">{</span><span class="n">report</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;generated&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">. &quot;</span>
@@ -6083,14 +6103,14 @@ verdicts but not the measurement errors.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/assess/report.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">410</span>
-<span class="normal">411</span>
-<span class="normal">412</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">412</span>
 <span class="normal">413</span>
 <span class="normal">414</span>
 <span class="normal">415</span>
 <span class="normal">416</span>
-<span class="normal">417</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_report</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">report</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">stem</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;assessment&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
+<span class="normal">417</span>
+<span class="normal">418</span>
+<span class="normal">419</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_report</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">report</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">stem</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;assessment&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Write the assessment as JSON and as markdown. Returns both paths.&quot;&quot;&quot;</span>
     <span class="n">directory</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
     <span class="n">directory</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
