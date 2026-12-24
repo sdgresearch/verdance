@@ -1413,6 +1413,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#verdance.optional.spectral.over_memory_limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        over_memory_limit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.optional.spectral.reduce_units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce_units
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#verdance.optional.spectral.process_geo_code" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2563,6 +2585,28 @@
     <span class="md-ellipsis">
       
         calculate_median_index
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.optional.spectral.over_memory_limit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        over_memory_limit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.optional.spectral.reduce_units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce_units
       
     </span>
   </a>
@@ -6356,15 +6400,15 @@ depends on this optional module; both share the once-per-process guard.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">39</span>
-<span class="normal">40</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">40</span>
 <span class="normal">41</span>
 <span class="normal">42</span>
 <span class="normal">43</span>
 <span class="normal">44</span>
 <span class="normal">45</span>
 <span class="normal">46</span>
-<span class="normal">47</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">setup_gee</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">47</span>
+<span class="normal">48</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">setup_gee</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Initialise Google Earth Engine (defaults to GEE_PROJECT_NAME from .env).</span>
 
 <span class="sd">    Thin wrapper over verdance.utils.gee.ensure_gee so core code no longer</span>
@@ -6398,8 +6442,7 @@ choice (<code>spectral.years</code>).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">50</span>
-<span class="normal">51</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">51</span>
 <span class="normal">52</span>
 <span class="normal">53</span>
 <span class="normal">54</span>
@@ -6414,7 +6457,8 @@ choice (<code>spectral.years</code>).</p>
 <span class="normal">63</span>
 <span class="normal">64</span>
 <span class="normal">65</span>
-<span class="normal">66</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">parse_month_day</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">where</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="normal">66</span>
+<span class="normal">67</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">parse_month_day</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">where</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The month and day in an `MM-DD` season boundary, or a ValueError naming the field.</span>
 
 <span class="sd">    A season is written without a year on purpose: it is the same weeks of</span>
@@ -6461,8 +6505,7 @@ because Earth Engine's <code>filterDate</code> excludes it.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">74</span>
-<span class="normal">75</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">75</span>
 <span class="normal">76</span>
 <span class="normal">77</span>
 <span class="normal">78</span>
@@ -6482,7 +6525,8 @@ because Earth Engine's <code>filterDate</code> excludes it.</p>
 <span class="normal">92</span>
 <span class="normal">93</span>
 <span class="normal">94</span>
-<span class="normal">95</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">season_windows</span><span class="p">(</span><span class="n">season_start</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">season_end</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">years</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="normal">95</span>
+<span class="normal">96</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">season_windows</span><span class="p">(</span><span class="n">season_start</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">season_end</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">years</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;One date range per year for a season written as `MM-DD` boundaries.</span>
 
 <span class="sd">    Where the closing boundary falls earlier in the year than the opening one,</span>
@@ -6531,8 +6575,7 @@ with <code>end_date</code> exclusive.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 98</span>
-<span class="normal"> 99</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 99</span>
 <span class="normal">100</span>
 <span class="normal">101</span>
 <span class="normal">102</span>
@@ -6549,7 +6592,8 @@ with <code>end_date</code> exclusive.</p>
 <span class="normal">113</span>
 <span class="normal">114</span>
 <span class="normal">115</span>
-<span class="normal">116</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">date_windows</span><span class="p">(</span>
+<span class="normal">116</span>
+<span class="normal">117</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">date_windows</span><span class="p">(</span>
     <span class="n">start_date</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">end_date</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
@@ -6590,13 +6634,13 @@ with <code>end_date</code> exclusive.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">129</span>
-<span class="normal">130</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">130</span>
 <span class="normal">131</span>
 <span class="normal">132</span>
 <span class="normal">133</span>
 <span class="normal">134</span>
-<span class="normal">135</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">has_band</span><span class="p">(</span><span class="n">collection</span><span class="p">:</span> <span class="s2">&quot;ee.ImageCollection&quot;</span><span class="p">,</span> <span class="n">band</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="normal">135</span>
+<span class="normal">136</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">has_band</span><span class="p">(</span><span class="n">collection</span><span class="p">:</span> <span class="s2">&quot;ee.ImageCollection&quot;</span><span class="p">,</span> <span class="n">band</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Whether the collection&#39;s images carry `band` (one `getInfo` round trip).&quot;&quot;&quot;</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">band</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">collection</span><span class="o">.</span><span class="n">first</span><span class="p">()</span><span class="o">.</span><span class="n">bandNames</span><span class="p">()</span><span class="o">.</span><span class="n">getInfo</span><span class="p">()</span> <span class="ow">or</span> <span class="p">[])</span>
@@ -6630,8 +6674,7 @@ a unit's value comes from the times it was actually visible.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">152</span>
-<span class="normal">153</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">153</span>
 <span class="normal">154</span>
 <span class="normal">155</span>
 <span class="normal">156</span>
@@ -6673,7 +6716,8 @@ a unit's value comes from the times it was actually visible.</p>
 <span class="normal">192</span>
 <span class="normal">193</span>
 <span class="normal">194</span>
-<span class="normal">195</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">screen_clouds</span><span class="p">(</span>
+<span class="normal">195</span>
+<span class="normal">196</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">screen_clouds</span><span class="p">(</span>
     <span class="n">collection</span><span class="p">:</span> <span class="s2">&quot;ee.ImageCollection&quot;</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">cloud_mask</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;cloud_score_plus&quot;</span><span class="p">,</span>
@@ -6739,8 +6783,7 @@ a unit's value comes from the times it was actually visible.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">218</span>
-<span class="normal">219</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">219</span>
 <span class="normal">220</span>
 <span class="normal">221</span>
 <span class="normal">222</span>
@@ -6772,7 +6815,8 @@ a unit's value comes from the times it was actually visible.</p>
 <span class="normal">248</span>
 <span class="normal">249</span>
 <span class="normal">250</span>
-<span class="normal">251</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">build_collection</span><span class="p">(</span>
+<span class="normal">251</span>
+<span class="normal">252</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">build_collection</span><span class="p">(</span>
     <span class="n">geo_level_filt_fc</span><span class="p">:</span> <span class="s2">&quot;ee.FeatureCollection&quot;</span><span class="p">,</span>
     <span class="n">imagery_ee_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">windows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span>
@@ -6837,8 +6881,7 @@ scenes matched the region), which is how "unknown" is told from "low".</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">254</span>
-<span class="normal">255</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">255</span>
 <span class="normal">256</span>
 <span class="normal">257</span>
 <span class="normal">258</span>
@@ -6882,7 +6925,8 @@ scenes matched the region), which is how "unknown" is told from "low".</p>
 <span class="normal">296</span>
 <span class="normal">297</span>
 <span class="normal">298</span>
-<span class="normal">299</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">composite_indices</span><span class="p">(</span>
+<span class="normal">299</span>
+<span class="normal">300</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">composite_indices</span><span class="p">(</span>
     <span class="n">collection</span><span class="p">:</span> <span class="s2">&quot;ee.ImageCollection&quot;</span><span class="p">,</span>
     <span class="n">spectral_indexes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">composite</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;max&quot;</span><span class="p">,</span>
@@ -6950,8 +6994,7 @@ scenes matched the region), which is how "unknown" is told from "low".</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">302</span>
-<span class="normal">303</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">303</span>
 <span class="normal">304</span>
 <span class="normal">305</span>
 <span class="normal">306</span>
@@ -6970,7 +7013,8 @@ scenes matched the region), which is how "unknown" is told from "low".</p>
 <span class="normal">319</span>
 <span class="normal">320</span>
 <span class="normal">321</span>
-<span class="normal">322</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_imagery</span><span class="p">(</span>
+<span class="normal">322</span>
+<span class="normal">323</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_imagery</span><span class="p">(</span>
     <span class="n">geo_level_filt_fc</span><span class="p">:</span> <span class="s2">&quot;ee.FeatureCollection&quot;</span><span class="p">,</span>
     <span class="n">imagery_ee_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">windows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span>
@@ -7016,8 +7060,7 @@ the sensor so a figure can be read years later.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">325</span>
-<span class="normal">326</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">326</span>
 <span class="normal">327</span>
 <span class="normal">328</span>
 <span class="normal">329</span>
@@ -7031,7 +7074,8 @@ the sensor so a figure can be read years later.</p>
 <span class="normal">337</span>
 <span class="normal">338</span>
 <span class="normal">339</span>
-<span class="normal">340</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">observation_dates</span><span class="p">(</span><span class="n">collection</span><span class="p">:</span> <span class="s2">&quot;ee.ImageCollection&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">340</span>
+<span class="normal">341</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">observation_dates</span><span class="p">(</span><span class="n">collection</span><span class="p">:</span> <span class="s2">&quot;ee.ImageCollection&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;When the scenes behind a composite were actually taken, or None if unobtainable.</span>
 
 <span class="sd">    A date range the user asked for is not the dates they got: a season can be</span>
@@ -7072,8 +7116,7 @@ produced a number: that number describes the corner, not the unit.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">343</span>
-<span class="normal">344</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">344</span>
 <span class="normal">345</span>
 <span class="normal">346</span>
 <span class="normal">347</span>
@@ -7095,7 +7138,8 @@ produced a number: that number describes the corner, not the unit.</p>
 <span class="normal">363</span>
 <span class="normal">364</span>
 <span class="normal">365</span>
-<span class="normal">366</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">mark_sparse_observations</span><span class="p">(</span>
+<span class="normal">366</span>
+<span class="normal">367</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">mark_sparse_observations</span><span class="p">(</span>
     <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">spectral_indexes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">min_observations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
@@ -7141,8 +7185,7 @@ produced a number: that number describes the corner, not the unit.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">369</span>
-<span class="normal">370</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">370</span>
 <span class="normal">371</span>
 <span class="normal">372</span>
 <span class="normal">373</span>
@@ -7155,7 +7198,8 @@ produced a number: that number describes the corner, not the unit.</p>
 <span class="normal">380</span>
 <span class="normal">381</span>
 <span class="normal">382</span>
-<span class="normal">383</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">calculate_median_index</span><span class="p">(</span>
+<span class="normal">383</span>
+<span class="normal">384</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">calculate_median_index</span><span class="p">(</span>
     <span class="n">imagery_ic</span><span class="p">:</span> <span class="s2">&quot;ee.Image&quot;</span><span class="p">,</span>
     <span class="n">geometries</span><span class="p">:</span> <span class="s2">&quot;ee.FeatureCollection&quot;</span><span class="p">,</span>
     <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
@@ -7170,6 +7214,116 @@ produced a number: that number describes the corner, not the unit.</p>
         <span class="n">scale</span><span class="o">=</span><span class="n">scale</span><span class="p">,</span>
         <span class="n">tileScale</span><span class="o">=</span><span class="n">tile_scale</span><span class="p">,</span>
     <span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="verdance.optional.spectral.over_memory_limit" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">over_memory_limit</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span></code>
+
+<a href="#verdance.optional.spectral.over_memory_limit" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Whether Earth Engine refused a request for the memory it needs, which a smaller request may not.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">387</span>
+<span class="normal">388</span>
+<span class="normal">389</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">over_memory_limit</span><span class="p">(</span><span class="n">exc</span><span class="p">:</span> <span class="ne">Exception</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Whether Earth Engine refused a request for the memory it needs, which a smaller request may not.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="s2">&quot;memory limit exceeded&quot;</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="verdance.optional.spectral.reduce_units" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">reduce_units</span><span class="p">(</span><span class="n">measure</span><span class="p">,</span> <span class="n">list_units</span><span class="p">)</span></code>
+
+<a href="#verdance.optional.spectral.reduce_units" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Every unit's reduced values, in as few Earth Engine requests as its memory limit allows.</p>
+<p><code>measure(units)</code> returns one property dict per unit, for all units when
+given None. A request over the memory limit is repeated in halves; each
+unit is reduced on its own either way, so the values do not depend on how
+they were grouped. <code>list_units</code> is only called when a split is needed.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">392</span>
+<span class="normal">393</span>
+<span class="normal">394</span>
+<span class="normal">395</span>
+<span class="normal">396</span>
+<span class="normal">397</span>
+<span class="normal">398</span>
+<span class="normal">399</span>
+<span class="normal">400</span>
+<span class="normal">401</span>
+<span class="normal">402</span>
+<span class="normal">403</span>
+<span class="normal">404</span>
+<span class="normal">405</span>
+<span class="normal">406</span>
+<span class="normal">407</span>
+<span class="normal">408</span>
+<span class="normal">409</span>
+<span class="normal">410</span>
+<span class="normal">411</span>
+<span class="normal">412</span>
+<span class="normal">413</span>
+<span class="normal">414</span>
+<span class="normal">415</span>
+<span class="normal">416</span>
+<span class="normal">417</span>
+<span class="normal">418</span>
+<span class="normal">419</span>
+<span class="normal">420</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">reduce_units</span><span class="p">(</span><span class="n">measure</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">list</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]],</span> <span class="n">list_units</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">list</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Every unit&#39;s reduced values, in as few Earth Engine requests as its memory limit allows.</span>
+
+<span class="sd">    `measure(units)` returns one property dict per unit, for all units when</span>
+<span class="sd">    given None. A request over the memory limit is repeated in halves; each</span>
+<span class="sd">    unit is reduced on its own either way, so the values do not depend on how</span>
+<span class="sd">    they were grouped. `list_units` is only called when a split is needed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">measure</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">over_memory_limit</span><span class="p">(</span><span class="n">exc</span><span class="p">):</span>
+            <span class="k">raise</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Spectral: too much for one Earth Engine request, measuring in smaller groups&quot;</span><span class="p">)</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">too_large</span> <span class="o">=</span> <span class="p">[</span><span class="n">list_units</span><span class="p">()]</span>
+    <span class="k">while</span> <span class="n">too_large</span><span class="p">:</span>
+        <span class="n">units</span> <span class="o">=</span> <span class="n">too_large</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="n">middle</span> <span class="o">=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">units</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+        <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="p">(</span><span class="n">units</span><span class="p">[:</span><span class="n">middle</span><span class="p">],</span> <span class="n">units</span><span class="p">[</span><span class="n">middle</span><span class="p">:]):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">part</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">rows</span> <span class="o">+=</span> <span class="n">measure</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">over_memory_limit</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">part</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="k">raise</span>
+                <span class="n">too_large</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">rows</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -7200,44 +7354,7 @@ DataFrame, the cached CSV when overwrite is False, or None on error. Fills
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/optional/spectral.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">386</span>
-<span class="normal">387</span>
-<span class="normal">388</span>
-<span class="normal">389</span>
-<span class="normal">390</span>
-<span class="normal">391</span>
-<span class="normal">392</span>
-<span class="normal">393</span>
-<span class="normal">394</span>
-<span class="normal">395</span>
-<span class="normal">396</span>
-<span class="normal">397</span>
-<span class="normal">398</span>
-<span class="normal">399</span>
-<span class="normal">400</span>
-<span class="normal">401</span>
-<span class="normal">402</span>
-<span class="normal">403</span>
-<span class="normal">404</span>
-<span class="normal">405</span>
-<span class="normal">406</span>
-<span class="normal">407</span>
-<span class="normal">408</span>
-<span class="normal">409</span>
-<span class="normal">410</span>
-<span class="normal">411</span>
-<span class="normal">412</span>
-<span class="normal">413</span>
-<span class="normal">414</span>
-<span class="normal">415</span>
-<span class="normal">416</span>
-<span class="normal">417</span>
-<span class="normal">418</span>
-<span class="normal">419</span>
-<span class="normal">420</span>
-<span class="normal">421</span>
-<span class="normal">422</span>
-<span class="normal">423</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">423</span>
 <span class="normal">424</span>
 <span class="normal">425</span>
 <span class="normal">426</span>
@@ -7308,7 +7425,46 @@ DataFrame, the cached CSV when overwrite is False, or None on error. Fills
 <span class="normal">491</span>
 <span class="normal">492</span>
 <span class="normal">493</span>
-<span class="normal">494</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_geo_code</span><span class="p">(</span>
+<span class="normal">494</span>
+<span class="normal">495</span>
+<span class="normal">496</span>
+<span class="normal">497</span>
+<span class="normal">498</span>
+<span class="normal">499</span>
+<span class="normal">500</span>
+<span class="normal">501</span>
+<span class="normal">502</span>
+<span class="normal">503</span>
+<span class="normal">504</span>
+<span class="normal">505</span>
+<span class="normal">506</span>
+<span class="normal">507</span>
+<span class="normal">508</span>
+<span class="normal">509</span>
+<span class="normal">510</span>
+<span class="normal">511</span>
+<span class="normal">512</span>
+<span class="normal">513</span>
+<span class="normal">514</span>
+<span class="normal">515</span>
+<span class="normal">516</span>
+<span class="normal">517</span>
+<span class="normal">518</span>
+<span class="normal">519</span>
+<span class="normal">520</span>
+<span class="normal">521</span>
+<span class="normal">522</span>
+<span class="normal">523</span>
+<span class="normal">524</span>
+<span class="normal">525</span>
+<span class="normal">526</span>
+<span class="normal">527</span>
+<span class="normal">528</span>
+<span class="normal">529</span>
+<span class="normal">530</span>
+<span class="normal">531</span>
+<span class="normal">532</span>
+<span class="normal">533</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_geo_code</span><span class="p">(</span>
     <span class="n">geo_code</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">sub_geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -7372,15 +7528,17 @@ DataFrame, the cached CSV when overwrite is False, or None on error. Fills
             <span class="n">geom</span> <span class="o">=</span> <span class="n">filt_fc</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">ee</span><span class="o">.</span><span class="n">Filter</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">sub_geo_level</span><span class="p">,</span> <span class="n">sub_code</span><span class="p">))</span><span class="o">.</span><span class="n">union</span><span class="p">()</span><span class="o">.</span><span class="n">geometry</span><span class="p">()</span>
             <span class="k">return</span> <span class="n">ee</span><span class="o">.</span><span class="n">Feature</span><span class="p">(</span><span class="n">geom</span><span class="p">)</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">sub_geo_level</span><span class="p">,</span> <span class="n">sub_code</span><span class="p">)</span>
 
-        <span class="n">sub_boundaries_fc</span> <span class="o">=</span> <span class="n">ee</span><span class="o">.</span><span class="n">FeatureCollection</span><span class="p">(</span><span class="n">sub_values</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">dissolve_by_code</span><span class="p">))</span>
-        <span class="n">reduced</span> <span class="o">=</span> <span class="n">calculate_median_index</span><span class="p">(</span><span class="n">imagery_ic</span><span class="p">,</span> <span class="n">sub_boundaries_fc</span><span class="p">)</span>
-        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">reduced</span><span class="p">,</span> <span class="s2">&quot;select&quot;</span><span class="p">):</span>
-            <span class="n">reduced</span> <span class="o">=</span> <span class="n">reduced</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
-                <span class="p">[</span><span class="n">sub_geo_level</span><span class="p">,</span> <span class="o">*</span><span class="n">spectral_indexes</span><span class="p">,</span> <span class="n">OBSERVATIONS_COLUMN</span><span class="p">],</span>
-                <span class="n">retainGeometry</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="p">)</span>
-        <span class="n">results</span> <span class="o">=</span> <span class="n">reduced</span><span class="o">.</span><span class="n">getInfo</span><span class="p">()[</span><span class="s2">&quot;features&quot;</span><span class="p">]</span>
-        <span class="n">geo_spectral_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;properties&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">results</span><span class="p">])</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="n">units</span><span class="p">:</span> <span class="nb">list</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+            <span class="n">codes</span> <span class="o">=</span> <span class="n">sub_values</span> <span class="k">if</span> <span class="n">units</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">ee</span><span class="o">.</span><span class="n">List</span><span class="p">(</span><span class="n">units</span><span class="p">)</span>
+            <span class="n">reduced</span> <span class="o">=</span> <span class="n">calculate_median_index</span><span class="p">(</span><span class="n">imagery_ic</span><span class="p">,</span> <span class="n">ee</span><span class="o">.</span><span class="n">FeatureCollection</span><span class="p">(</span><span class="n">codes</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">dissolve_by_code</span><span class="p">)))</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">reduced</span><span class="p">,</span> <span class="s2">&quot;select&quot;</span><span class="p">):</span>
+                <span class="n">reduced</span> <span class="o">=</span> <span class="n">reduced</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
+                    <span class="p">[</span><span class="n">sub_geo_level</span><span class="p">,</span> <span class="o">*</span><span class="n">spectral_indexes</span><span class="p">,</span> <span class="n">OBSERVATIONS_COLUMN</span><span class="p">],</span>
+                    <span class="n">retainGeometry</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">f</span><span class="p">[</span><span class="s2">&quot;properties&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">reduced</span><span class="o">.</span><span class="n">getInfo</span><span class="p">()[</span><span class="s2">&quot;features&quot;</span><span class="p">]]</span>
+
+        <span class="n">geo_spectral_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">reduce_units</span><span class="p">(</span><span class="n">measure</span><span class="p">,</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">sub_values</span><span class="o">.</span><span class="n">getInfo</span><span class="p">()))</span>
         <span class="n">missing_idx</span> <span class="o">=</span> <span class="p">[</span><span class="n">idx</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">spectral_indexes</span> <span class="k">if</span> <span class="n">idx</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">geo_spectral_df</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">missing_idx</span><span class="p">:</span>
             <span class="n">counts</span> <span class="o">=</span> <span class="p">(</span>

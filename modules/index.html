@@ -852,6 +852,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#the-10-m-raster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 10 m raster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#how-far-the-settings-move-the-answer" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1773,6 +1784,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#the-10-m-raster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 10 m raster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#how-far-the-settings-move-the-answer" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1894,7 +1916,7 @@
 <tr>
 <td><code>Spectral</code> <em>(optional)</em></td>
 <td>Spectral indices (NDVI, NDWI, …) per sub-geo unit via Google Earth Engine: a per-pixel temporal composite of the observations screened clear of cloud and shadow (<code>--composite max</code>, the default, or <code>median</code>), then the spatial median over each unit</td>
-<td>sub-geo code, one column per index, <code>clear_observations</code></td>
+<td>sub-geo code, one column per index, <code>clear_observations</code>; the composite itself as <code>database/spectral_raster.tif</code></td>
 </tr>
 <tr>
 <td><code>Merge</code></td>
@@ -1904,7 +1926,21 @@
 </tbody>
 </table>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
-<p>Run one module at a time; <code>Merge</code> last. <code>verdance run --help</code> lists every option.</p>
+<p><code>verdance run-all</code> runs every step the config supports, for the census units and then for each grid:</p>
+<div class="highlight"><pre><span></span><code>verdance<span class="w"> </span>run-all<span class="w"> </span>-c<span class="w"> </span>config.yaml<span class="w"> </span>--dry_run<span class="w">   </span><span class="c1"># list the steps, run nothing</span>
+verdance<span class="w"> </span>run-all<span class="w"> </span>-c<span class="w"> </span>config.yaml
+verdance<span class="w"> </span>viz<span class="w"> </span>-c<span class="w"> </span>config.yaml
+</code></pre></div>
+<p>It measures T3, T30_buildings and Visibility at 50 m and 100 m (<code>--buffers</code>), decides the "3" at 50 m (<code>--rule_t3_buffer</code>; the other rule options are <code>--rule_t30_buffer</code>, <code>--rule_t3_metric</code> and <code>--rule_distance</code>), and repeats T30, Tree_count, Spectral and Merge for every grid in the config's <code>grids</code> (H3 resolutions 8 and 9 unless set; <code>--grids h3_9</code> or <code>--grids none</code> for one run). The per-building steps are not repeated for a grid, since a building's own values do not depend on it.</p>
+<ul>
+<li>A step the config cannot support is skipped, with the reason. A step that fails does not stop the others, and the command then exits 1. The summary at the end names each step's outcome, and each step's log is in <code>logs/run_all/</code>.</li>
+<li>Running it again picks up where it left off. A step is measured again only if it did not finish, or if its settings, its inputs or a step before it changed. <code>--force</code> measures everything again.</li>
+<li>The first full run on a study made step by step with <code>verdance run</code> measures everything again, trees included, and replaces those results, because the settings that made them are only partly recorded. To only add grids to such a study, run <code>T30</code>, <code>Tree_count</code>, <code>Spectral</code> and <code>Merge</code> with <code>--dggs</code> instead (see below).</li>
+<li>If the inputs changed, <code>database/</code> is rebuilt without asking.</li>
+<li>Files of regions that are no longer measured, for example from a run split by another <code>--geo_level</code>, are moved to an <code>earlier</code> folder inside the module's own, so that they are not counted twice.</li>
+<li><code>--geo_level</code> splits the work by a finer level when a region is too large for memory. The satellite options are those of <code>Spectral</code>: <code>--start_date</code>, <code>--end_date</code>, <code>--cloud_coverage</code>.</li>
+</ul>
+<p>To run one module at a time instead, run <code>Merge</code> last. <code>verdance run --help</code> lists every option.</p>
 <div class="highlight"><pre><span></span><code>verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>config.yaml<span class="w"> </span>-p<span class="w"> </span>Trees<span class="w">      </span><span class="c1"># optional: segment trees from a CHM into trees_dir</span>
 verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>config.yaml<span class="w"> </span>-p<span class="w"> </span>T3<span class="w"> </span>--buffer<span class="w"> </span><span class="m">100</span>
 verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>config.yaml<span class="w"> </span>-p<span class="w"> </span>T30
@@ -1921,7 +1957,7 @@ verdance<span class="w"> </span>viz<span class="w"> </span>-c<span class="w"> </
 <p>Useful options:</p>
 <ul>
 <li><code>--geo_level</code> / <code>--sub_geo_level</code> — which levels of <code>columns.geo_levels</code> to iterate over / aggregate to (defaults: coarsest / finest); Merge's <code>--geo_level</code> defaults to the second-finest level instead</li>
-<li><code>--dggs h3|s2|geohash|a5|rhealpix --dggs_resolution N</code> — aggregate to grid cells instead of the finest census level (also settable as <code>dggs</code>/<code>dggs_resolution</code> in the config). Grid runs sit beside census-unit runs: T30, Tree_count and Merge write grid-suffixed outputs (<code>T30_h3_9/</code>, <code>database/T3_30_300_spectral_h3_9.parquet</code>), and the per-building modules (T3, T300, …) need not be re-run — Merge aggregates them through the grid's buildings overlay. With a grid, the rule's "30" uses each building's cell canopy. To add H3 res 9 to an existing run: <code>-p T30</code>, <code>-p Tree_count</code> and <code>-p Merge</code>, each with <code>--dggs h3 --dggs_resolution 9</code></li>
+<li><code>--dggs h3|s2|geohash|a5|rhealpix --dggs_resolution N</code> — aggregate to grid cells instead of the finest census level (also settable as <code>dggs</code>/<code>dggs_resolution</code> in the config). Grid runs sit beside census-unit runs: T30, Tree_count, Spectral and Merge write grid-suffixed outputs (<code>T30_h3_9/</code>, <code>database/T3_30_300_spectral_h3_9.parquet</code>), and the per-building modules (T3, T300, …) need not be re-run — Merge aggregates them through the grid's buildings overlay. With a grid, the rule's "30" uses each building's cell canopy. To add H3 res 9 to an existing run: <code>-p T30</code>, <code>-p Tree_count</code>, <code>-p Spectral</code> (after a census <code>Spectral</code> run, whose raster it reads) and <code>-p Merge</code>, each with <code>--dggs h3 --dggs_resolution 9</code>; <code>verdance run-all</code> does this for you</li>
 <li><code>--geo_code CODE</code> — process a single geography instead of all</li>
 <li><code>--parallel --n_workers 4</code> — process geo codes concurrently (per-geo Spark views are isolated, so results match sequential runs)</li>
 <li><code>--no-overwrite</code> — skip geo codes whose output CSV already exists (resume an interrupted run)</li>
@@ -2568,6 +2604,10 @@ and denominators, plus a <code>verdance_local_target</code> record saying whose 
 is. It never enters <code>meets_30</code> or <code>meets_3_30_300</code>: folding the two together
 would make two cities' "30" mean different things under the same name. See
 <a href="../assessment/#a-locally-adopted-target-beside-the-rule">Assessing a run</a>.</p>
+<h3 id="the-10-m-raster">The 10 m raster<a class="headerlink" href="#the-10-m-raster" title="Permanent link">&para;</a></h3>
+<p>A <code>Spectral</code> run also saves the composite its averages are taken from, as <code>database/spectral_raster.tif</code>: one band per index plus <code>clear_observations</code>, at 10 m, in the UTM zone of the study area. The map shows it under <strong>Satellite</strong>. <code>--no-overwrite</code> keeps a file made with the same settings and boundary, and <code>--no-spectral_raster</code> skips the download.</p>
+<p>The census averages still come from Earth Engine, so saving the raster does not change them. Grid cells get the median of the raster's pixels instead, the same measure Earth Engine applies to census units, because sending tens of thousands of cells to Earth Engine is slow. The two ways give nearly the same value: over Bogotá's 112 UPZ units they differ by 0.001 at the median and 0.004 at most, and over Cambridge's 426 much smaller output areas by 0.005 NDVI at the median and 0.03 at most.</p>
+<p>When a region is too large for Earth Engine to average in one request, its units are sent in smaller groups. The values are the same.</p>
 <h3 id="how-far-the-settings-move-the-answer">How far the settings move the answer<a class="headerlink" href="#how-far-the-settings-move-the-answer" title="Permanent link">&para;</a></h3>
 <p>The rule fixes three numbers and leaves open what each is measured over. On a
 400-building fixture the combined pass rate ran from <strong>3.8 % to 21.0 %</strong> across
@@ -2585,7 +2625,7 @@ see <a href="../assessment/">Assessing a run</a>.</p>
 <span class="p">}</span>
 </code></pre></div>
 <p>When the modules being merged disagree about what they measured, a <code>provenance</code> key records that too (see <a href="#which-results-are-comparable">Which results are comparable</a>) — a complete run over incomparable inputs is worse than a partial one over consistent ones.</p>
-<p><code>outcome</code> is <code>complete</code> only when no criterion has an unknown anywhere. <code>units_with_unknowns</code> is there because one unmeasured building and half the city are both "partial" and a caller usually needs to tell them apart. A partial run still exits 0, since failing on one district of forty is ordinary and the rest of the table is worth having; <code>verdance run -c config.yaml -p Merge --fail_on_partial</code> exits 2 instead, for callers that must not publish a half-measured city.</p>
+<p><code>outcome</code> is <code>complete</code> only when no criterion has an unknown anywhere. <code>units_with_unknowns</code> is there because one unmeasured building and half the city are both "partial" and a caller usually needs to tell them apart. A partial run still exits 0, since failing on one district of forty is ordinary and the rest of the table is worth having; <code>verdance run -c config.yaml -p Merge --fail_on_partial</code> exits 2 instead, for callers that must not publish a half-measured city. A module in which <em>every</em> region failed exits 1: it has nothing to show for the run.</p>
 <h3 id="status-and-evidence-columns">Status and evidence columns<a class="headerlink" href="#status-and-evidence-columns" title="Permanent link">&para;</a></h3>
 <p>A value alone cannot say whether it may be read as an observation — a zero can be a measurement, a placeholder Merge filled in, or a building whose identifier failed to join, and all three look identical in the column. So each criterion carries <code>t3_status</code>, <code>t30_status</code> and <code>t300_status</code> beside its value, with a <code>_evidence</code> column giving the reason in words whenever the status is not <code>measured</code>:</p>
 <table>

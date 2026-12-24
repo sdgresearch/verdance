@@ -1000,14 +1000,9 @@ hierarchy — and takes everything else from global open data:</p>
 <span class="nt">output</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">base_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/output</span>
 </code></pre></div>
-<p>Then run the modules one at a time, <code>Merge</code> last, and open the map:</p>
+<p>Then run every step and open the map:</p>
 <div class="highlight"><pre><span></span><code>verdance<span class="w"> </span>validate<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w">                      </span><span class="c1"># check the config, and which modules it can run</span>
-verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>Trees<span class="w">                  </span><span class="c1"># segment tree crowns from the CHM</span>
-verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>T3<span class="w"> </span>--buffer<span class="w"> </span><span class="m">50</span><span class="w">         </span><span class="c1"># trees within 50 m of each building</span>
-verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>T30<span class="w">                    </span><span class="c1"># canopy cover per ward</span>
-verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>T300<span class="w">                   </span><span class="c1"># distance to the nearest park</span>
-verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>Tree_count
-verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>Merge<span class="w"> </span>--t3_buffers<span class="w"> </span><span class="m">50</span><span class="w">  </span><span class="c1"># the rule per building and per unit</span>
+verdance<span class="w"> </span>run-all<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w">                       </span><span class="c1"># every step, per ward and per H3 cell; safe to re-run</span>
 verdance<span class="w"> </span>assess<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w">                        </span><span class="c1"># how far the open settings move the answer</span>
 verdance<span class="w"> </span>viz<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w">                           </span><span class="c1"># interactive map at localhost:8765</span>
 </code></pre></div>

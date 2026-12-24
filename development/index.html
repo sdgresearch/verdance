@@ -946,8 +946,9 @@
 <h1 id="development">Development<a class="headerlink" href="#development" title="Permanent link">&para;</a></h1>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/sdgresearch/verdance.git<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>verdance
 uv<span class="w"> </span>sync<span class="w">                                   </span><span class="c1"># project environment in .venv, with the dev tools</span>
-uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w">                             </span><span class="c1"># ~240 tests, about a minute and a half (Spark tests need Java)</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w">                             </span><span class="c1"># ~1,100 tests (Spark tests need Java)</span>
 </code></pre></div>
+<p>The dashboard's browser tests (<code>tests/test_viz_browser.py</code>) are skipped unless <a href="https://playwright.dev/python/">Playwright</a> and its Chromium are installed: <code>uv run --with playwright playwright install chromium</code>, then <code>uv run --with playwright pytest tests/test_viz_browser.py</code>.</p>
 <p><code>uv sync</code> installs into <code>.venv</code> in the repository; to use an environment elsewhere, activate it and pass <code>--active</code> (<code>uv sync --active</code>, <code>uv add --active &lt;package&gt;</code>).</p>
 <p><strong>End-to-end check.</strong> <a href="https://github.com/sdgresearch/verdance/blob/master/scripts/make_synthetic_city.py"><code>scripts/make_synthetic_city.py</code></a> writes a small synthetic city (48 buildings, trees, parks, roads, a CHM and two census levels) and a config for it, so every module can run in a few minutes without downloads:</p>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>scripts/make_synthetic_city.py<span class="w"> </span>/tmp/verdance_synth

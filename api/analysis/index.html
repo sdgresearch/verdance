@@ -6344,8 +6344,7 @@ module's record lives.</p>
 <span class="normal">66</span>
 <span class="normal">67</span>
 <span class="normal">68</span>
-<span class="normal">69</span>
-<span class="normal">70</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">module_output_dirs</span><span class="p">(</span>
+<span class="normal">69</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">module_output_dirs</span><span class="p">(</span>
     <span class="n">base_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">dggs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dggs_resolution</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Directory holding each module&#39;s per-region CSVs and its manifest.</span>
@@ -6359,9 +6358,8 @@ module's record lives.</p>
         <span class="s2">&quot;T3&quot;</span><span class="p">:</span> <span class="n">base_dir</span> <span class="o">/</span> <span class="s2">&quot;T3&quot;</span><span class="p">,</span>
         <span class="s2">&quot;T30_buildings&quot;</span><span class="p">:</span> <span class="n">base_dir</span> <span class="o">/</span> <span class="s2">&quot;T30_buildings&quot;</span><span class="p">,</span>
         <span class="s2">&quot;Visibility&quot;</span><span class="p">:</span> <span class="n">base_dir</span> <span class="o">/</span> <span class="s2">&quot;Visibility&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;Spectral&quot;</span><span class="p">:</span> <span class="n">base_dir</span> <span class="o">/</span> <span class="s2">&quot;Spectral&quot;</span><span class="p">,</span>
     <span class="p">}</span>
-    <span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;T30&quot;</span><span class="p">,</span> <span class="s2">&quot;T300&quot;</span><span class="p">,</span> <span class="s2">&quot;Tree_count&quot;</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;T30&quot;</span><span class="p">,</span> <span class="s2">&quot;T300&quot;</span><span class="p">,</span> <span class="s2">&quot;Tree_count&quot;</span><span class="p">,</span> <span class="s2">&quot;Spectral&quot;</span><span class="p">):</span>
         <span class="n">dirs</span><span class="p">[</span><span class="n">module</span><span class="p">]</span> <span class="o">=</span> <span class="n">base_dir</span> <span class="o">/</span> <span class="n">unit_output_name</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">dggs</span><span class="p">,</span> <span class="n">dggs_resolution</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">dirs</span>
 </code></pre></div></td></tr></table></div>
@@ -6383,15 +6381,16 @@ module's record lives.</p>
 
         <p>Consolidate the per-geo CSV files of each module into one parquet per module.</p>
 <p>Modules with no CSV output (e.g. Spectral when it was never run) are
-skipped with a warning instead of failing. With a DGGS, T30 and Tree_count
-are read from (and written to) their grid-suffixed names, e.g. T30_h3_9.</p>
+skipped with a warning instead of failing. With a DGGS, T30, Tree_count and
+Spectral are read from (and written to) their grid-suffixed names, e.g. T30_h3_9.</p>
 <p>A region its module's manifest records as failed contributes nothing, even
 where an earlier run left a CSV for it (see <code>_region_csvs</code>).</p>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">153</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">152</span>
+<span class="normal">153</span>
 <span class="normal">154</span>
 <span class="normal">155</span>
 <span class="normal">156</span>
@@ -6446,16 +6445,15 @@ where an earlier run left a CSV for it (see <code>_region_csvs</code>).</p>
 <span class="normal">205</span>
 <span class="normal">206</span>
 <span class="normal">207</span>
-<span class="normal">208</span>
-<span class="normal">209</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">merge_output_csv</span><span class="p">(</span>
+<span class="normal">208</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">merge_output_csv</span><span class="p">(</span>
     <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">t3_buffer_lst</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">file_format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;parquet&quot;</span><span class="p">,</span>
     <span class="n">dggs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dggs_resolution</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Consolidate the per-geo CSV files of each module into one parquet per module.</span>
 
 <span class="sd">    Modules with no CSV output (e.g. Spectral when it was never run) are</span>
-<span class="sd">    skipped with a warning instead of failing. With a DGGS, T30 and Tree_count</span>
-<span class="sd">    are read from (and written to) their grid-suffixed names, e.g. T30_h3_9.</span>
+<span class="sd">    skipped with a warning instead of failing. With a DGGS, T30, Tree_count and</span>
+<span class="sd">    Spectral are read from (and written to) their grid-suffixed names, e.g. T30_h3_9.</span>
 
 <span class="sd">    A region its module&#39;s manifest records as failed contributes nothing, even</span>
 <span class="sd">    where an earlier run left a CSV for it (see `_region_csvs`).</span>
@@ -6530,7 +6528,8 @@ boundaries and overlay views use the grid cells.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">223</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">222</span>
+<span class="normal">223</span>
 <span class="normal">224</span>
 <span class="normal">225</span>
 <span class="normal">226</span>
@@ -6602,8 +6601,7 @@ boundaries and overlay views use the grid cells.</p>
 <span class="normal">292</span>
 <span class="normal">293</span>
 <span class="normal">294</span>
-<span class="normal">295</span>
-<span class="normal">296</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read_parquet_files</span><span class="p">(</span>
+<span class="normal">295</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read_parquet_files</span><span class="p">(</span>
     <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">t3_buffer_lst</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
     <span class="n">dggs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dggs_resolution</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
@@ -6637,13 +6635,13 @@ boundaries and overlay views use the grid cells.</p>
             <span class="sa">f</span><span class="s2">&quot;Missing consolidated outputs for: </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2">. Run those modules before Merge.&quot;</span>
         <span class="p">)</span>
 
-    <span class="n">spectral_parquet</span> <span class="o">=</span> <span class="n">db_dir</span> <span class="o">/</span> <span class="s2">&quot;Spectral.parquet&quot;</span>
-    <span class="c1"># Spectral is always keyed by census sub_geo_level, never DGGS cells</span>
-    <span class="n">has_spectral</span> <span class="o">=</span> <span class="n">dggs</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">spectral_parquet</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
+    <span class="n">spectral_name</span> <span class="o">=</span> <span class="n">unit_output_name</span><span class="p">(</span><span class="s2">&quot;Spectral&quot;</span><span class="p">,</span> <span class="n">dggs</span><span class="p">,</span> <span class="n">dggs_resolution</span><span class="p">)</span>
+    <span class="n">spectral_parquet</span> <span class="o">=</span> <span class="n">db_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">spectral_name</span><span class="si">}</span><span class="s2">.parquet&quot;</span>
+    <span class="n">has_spectral</span> <span class="o">=</span> <span class="n">spectral_parquet</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">has_spectral</span><span class="p">:</span>
         <span class="n">sedona</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">&quot;parquet&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">spectral_parquet</span><span class="p">))</span><span class="o">.</span><span class="n">createOrReplaceTempView</span><span class="p">(</span><span class="s2">&quot;spectral&quot;</span><span class="p">)</span>
-    <span class="k">elif</span> <span class="n">dggs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;No Spectral output found — merged table will omit spectral indices&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No </span><span class="si">{</span><span class="n">spectral_name</span><span class="si">}</span><span class="s2"> output found — merged table will omit spectral indices&quot;</span><span class="p">)</span>
 
     <span class="n">t30_buildings_buffers</span> <span class="o">=</span> <span class="n">_buffers_in</span><span class="p">(</span><span class="n">db_dir</span><span class="p">,</span> <span class="s2">&quot;T30_buildings&quot;</span><span class="p">,</span> <span class="s2">&quot;parquet&quot;</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">buffer</span> <span class="ow">in</span> <span class="n">t30_buildings_buffers</span><span class="p">:</span>
@@ -6705,7 +6703,8 @@ alongside, so the district says how much of itself was measured.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">405</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">404</span>
+<span class="normal">405</span>
 <span class="normal">406</span>
 <span class="normal">407</span>
 <span class="normal">408</span>
@@ -6746,8 +6745,7 @@ alongside, so the district says how much of itself was measured.</p>
 <span class="normal">443</span>
 <span class="normal">444</span>
 <span class="normal">445</span>
-<span class="normal">446</span>
-<span class="normal">447</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">aggregate_t30</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sub_geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
+<span class="normal">446</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">aggregate_t30</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sub_geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Aggregate sub_geo_level canopy cover to geo_level, weighted by observed area.</span>
 
 <span class="sd">    The weight is `observed_area_m2` where T30 recorded it and `total_pixels`</span>
@@ -6812,7 +6810,8 @@ alongside, so the district says how much of itself was measured.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">450</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">449</span>
+<span class="normal">450</span>
 <span class="normal">451</span>
 <span class="normal">452</span>
 <span class="normal">453</span>
@@ -6825,8 +6824,7 @@ alongside, so the district says how much of itself was measured.</p>
 <span class="normal">460</span>
 <span class="normal">461</span>
 <span class="normal">462</span>
-<span class="normal">463</span>
-<span class="normal">464</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">aggregate_tree_count</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sub_geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
+<span class="normal">463</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">aggregate_tree_count</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sub_geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Sum sub_geo_level tree counts up to geo_level.&quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">geo_level</span> <span class="o">==</span> <span class="n">sub_geo_level</span><span class="p">:</span>
         <span class="n">query</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;SELECT </span><span class="si">{</span><span class="n">geo_level</span><span class="si">}</span><span class="s2">, SUM(tree_count) AS total_trees FROM tree_count GROUP BY </span><span class="si">{</span><span class="n">geo_level</span><span class="si">}</span><span class="s2">&quot;</span>
@@ -6866,7 +6864,8 @@ T30_buildings output exists.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">508</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">507</span>
+<span class="normal">508</span>
 <span class="normal">509</span>
 <span class="normal">510</span>
 <span class="normal">511</span>
@@ -6874,8 +6873,7 @@ T30_buildings output exists.</p>
 <span class="normal">513</span>
 <span class="normal">514</span>
 <span class="normal">515</span>
-<span class="normal">516</span>
-<span class="normal">517</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">aggregate_t30_buildings</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">buffers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">516</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">aggregate_t30_buildings</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">buffers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Average per-building canopy cover up to geo_level via the buildings overlay.</span>
 
 <span class="sd">    One `building_canopy_cover_&lt;buffer&gt;m` column per buffer (named to avoid</span>
@@ -6909,15 +6907,15 @@ the % of the unit's building-tree pairs within the buffer where the tree is in v
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">520</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">519</span>
+<span class="normal">520</span>
 <span class="normal">521</span>
 <span class="normal">522</span>
 <span class="normal">523</span>
 <span class="normal">524</span>
 <span class="normal">525</span>
 <span class="normal">526</span>
-<span class="normal">527</span>
-<span class="normal">528</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">aggregate_visibility</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">buffers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">527</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">aggregate_visibility</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">buffers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Average per-building visible tree counts up to geo_level (`visible_trees_&lt;buffer&gt;m`, from any</span>
 <span class="sd">    floor, and `visible_trees_ground_&lt;buffer&gt;m`, from the ground floor), and `share_visible_&lt;buffer&gt;m`:</span>
 <span class="sd">    the % of the unit&#39;s building-tree pairs within the buffer where the tree is in view.&quot;&quot;&quot;</span>
@@ -6965,7 +6963,8 @@ a fully surveyed study reads exactly as before.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">537</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">536</span>
+<span class="normal">537</span>
 <span class="normal">538</span>
 <span class="normal">539</span>
 <span class="normal">540</span>
@@ -7027,8 +7026,7 @@ a fully surveyed study reads exactly as before.</p>
 <span class="normal">596</span>
 <span class="normal">597</span>
 <span class="normal">598</span>
-<span class="normal">599</span>
-<span class="normal">600</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">evaluate_rule</span><span class="p">(</span>
+<span class="normal">599</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">evaluate_rule</span><span class="p">(</span>
     <span class="n">buildings_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">tree_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">canopy_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">distance_col</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">tree_cols_by_metric</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">null_distance_fails</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
@@ -7132,7 +7130,8 @@ unattempted.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">608</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">607</span>
+<span class="normal">608</span>
 <span class="normal">609</span>
 <span class="normal">610</span>
 <span class="normal">611</span>
@@ -7210,8 +7209,7 @@ unattempted.</p>
 <span class="normal">683</span>
 <span class="normal">684</span>
 <span class="normal">685</span>
-<span class="normal">686</span>
-<span class="normal">687</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">attach_criterion_status</span><span class="p">(</span>
+<span class="normal">686</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">attach_criterion_status</span><span class="p">(</span>
     <span class="n">buildings_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">base_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
     <span class="n">sources</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">CriterionSource</span><span class="p">],</span>
@@ -7313,7 +7311,8 @@ unattempted.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">767</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">766</span>
+<span class="normal">767</span>
 <span class="normal">768</span>
 <span class="normal">769</span>
 <span class="normal">770</span>
@@ -7324,8 +7323,7 @@ unattempted.</p>
 <span class="normal">775</span>
 <span class="normal">776</span>
 <span class="normal">777</span>
-<span class="normal">778</span>
-<span class="normal">779</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">t3_method_record</span><span class="p">(</span>
+<span class="normal">778</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">t3_method_record</span><span class="p">(</span>
     <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">process</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -7363,7 +7361,8 @@ describes the run that produced it.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">782</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">781</span>
+<span class="normal">782</span>
 <span class="normal">783</span>
 <span class="normal">784</span>
 <span class="normal">785</span>
@@ -7381,8 +7380,7 @@ describes the run that produced it.</p>
 <span class="normal">797</span>
 <span class="normal">798</span>
 <span class="normal">799</span>
-<span class="normal">800</span>
-<span class="normal">801</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">canopy_record</span><span class="p">(</span>
+<span class="normal">800</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">canopy_record</span><span class="p">(</span>
     <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">process</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -7430,7 +7428,8 @@ is None where that run predates the record.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">804</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">803</span>
+<span class="normal">804</span>
 <span class="normal">805</span>
 <span class="normal">806</span>
 <span class="normal">807</span>
@@ -7463,8 +7462,7 @@ is None where that run predates the record.</p>
 <span class="normal">834</span>
 <span class="normal">835</span>
 <span class="normal">836</span>
-<span class="normal">837</span>
-<span class="normal">838</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">spectral_record</span><span class="p">(</span>
+<span class="normal">837</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">spectral_record</span><span class="p">(</span>
     <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">dggs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -7529,7 +7527,8 @@ and the evidence names the two ends and the share of the area behind them.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">857</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">856</span>
+<span class="normal">857</span>
 <span class="normal">858</span>
 <span class="normal">859</span>
 <span class="normal">860</span>
@@ -7580,8 +7579,7 @@ and the evidence names the two ends and the share of the area behind them.</p>
 <span class="normal">905</span>
 <span class="normal">906</span>
 <span class="normal">907</span>
-<span class="normal">908</span>
-<span class="normal">909</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">mark_partial_canopy</span><span class="p">(</span>
+<span class="normal">908</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">mark_partial_canopy</span><span class="p">(</span>
     <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">bounds</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;canopy_cover_min&quot;</span><span class="p">,</span> <span class="s2">&quot;canopy_cover_max&quot;</span><span class="p">),</span>
     <span class="n">status_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;t30_status&quot;</span><span class="p">,</span>
@@ -7684,7 +7682,8 @@ left <code>meets_3_30_300_proximity</code> stale while its components had change
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">916</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">915</span>
+<span class="normal">916</span>
 <span class="normal">917</span>
 <span class="normal">918</span>
 <span class="normal">919</span>
@@ -7753,8 +7752,7 @@ left <code>meets_3_30_300_proximity</code> stale while its components had change
 <span class="normal">982</span>
 <span class="normal">983</span>
 <span class="normal">984</span>
-<span class="normal">985</span>
-<span class="normal">986</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">mask_flags_by_status</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">sources</span><span class="p">:</span> <span class="s2">&quot;list[CriterionSource]&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="normal">985</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">mask_flags_by_status</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">sources</span><span class="p">:</span> <span class="s2">&quot;list[CriterionSource]&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Null any rule flag the recorded run does not stand behind.</span>
 
 <span class="sd">    `evaluate_rule` leaves a criterion null when its value is null, with one</span>
@@ -7850,7 +7848,8 @@ is listed last and never enters <code>meets_3_30_300</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 994</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 993</span>
+<span class="normal"> 994</span>
 <span class="normal"> 995</span>
 <span class="normal"> 996</span>
 <span class="normal"> 997</span>
@@ -7860,8 +7859,7 @@ is listed last and never enters <code>meets_3_30_300</code>.</p>
 <span class="normal">1001</span>
 <span class="normal">1002</span>
 <span class="normal">1003</span>
-<span class="normal">1004</span>
-<span class="normal">1005</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rule_flag_columns</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="normal">1004</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rule_flag_columns</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The rule flags present in `df`: the three criteria, the combined rule, and each per-metric variant.</span>
 
 <span class="sd">    A locally adopted target is summarised alongside them, so a study that has</span>
@@ -7900,7 +7898,8 @@ are not the same measurement.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1008</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1007</span>
+<span class="normal">1008</span>
 <span class="normal">1009</span>
 <span class="normal">1010</span>
 <span class="normal">1011</span>
@@ -7945,8 +7944,7 @@ are not the same measurement.</p>
 <span class="normal">1050</span>
 <span class="normal">1051</span>
 <span class="normal">1052</span>
-<span class="normal">1053</span>
-<span class="normal">1054</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">attach_local_target</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="normal">1053</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">attach_local_target</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Add `meets_local_target` where the config declares one, beside the rule&#39;s flags.</span>
 
 <span class="sd">    Deliberately not part of `evaluate_rule`: the target is not a fourth</span>
@@ -8015,7 +8013,8 @@ are not the same measurement.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1057</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1056</span>
+<span class="normal">1057</span>
 <span class="normal">1058</span>
 <span class="normal">1059</span>
 <span class="normal">1060</span>
@@ -8029,8 +8028,7 @@ are not the same measurement.</p>
 <span class="normal">1068</span>
 <span class="normal">1069</span>
 <span class="normal">1070</span>
-<span class="normal">1071</span>
-<span class="normal">1072</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">local_target_record</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">1071</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">local_target_record</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;`verdance_local_target`: what the target is, who adopted it, and that it is not the rule&#39;s 30.&quot;&quot;&quot;</span>
     <span class="n">target</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">local_target</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">name</span> <span class="ow">and</span> <span class="n">target</span><span class="o">.</span><span class="n">column</span> <span class="ow">and</span> <span class="n">target</span><span class="o">.</span><span class="n">threshold</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
@@ -8100,7 +8098,8 @@ many were left out, so the weighted reading carries its own coverage.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1075</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1074</span>
+<span class="normal">1075</span>
 <span class="normal">1076</span>
 <span class="normal">1077</span>
 <span class="normal">1078</span>
@@ -8214,8 +8213,7 @@ many were left out, so the weighted reading carries its own coverage.</p>
 <span class="normal">1186</span>
 <span class="normal">1187</span>
 <span class="normal">1188</span>
-<span class="normal">1189</span>
-<span class="normal">1190</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">summarise_rule</span><span class="p">(</span>
+<span class="normal">1189</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">summarise_rule</span><span class="p">(</span>
     <span class="n">evaluated_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
     <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">weight_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -8364,7 +8362,8 @@ to re-read the other.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1193</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1192</span>
+<span class="normal">1193</span>
 <span class="normal">1194</span>
 <span class="normal">1195</span>
 <span class="normal">1196</span>
@@ -8405,8 +8404,7 @@ to re-read the other.</p>
 <span class="normal">1231</span>
 <span class="normal">1232</span>
 <span class="normal">1233</span>
-<span class="normal">1234</span>
-<span class="normal">1235</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">weight_record</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">1234</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">weight_record</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;What the weighted percentages are percentages of, or None when nothing is weighted.</span>
 
 <span class="sd">    A dwelling-weighted pass rate is only as meaningful as the counts behind it,</span>
@@ -8473,7 +8471,8 @@ percentage without re-deriving the convention from column names.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1238</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1237</span>
+<span class="normal">1238</span>
 <span class="normal">1239</span>
 <span class="normal">1240</span>
 <span class="normal">1241</span>
@@ -8482,8 +8481,7 @@ percentage without re-deriving the convention from column names.</p>
 <span class="normal">1244</span>
 <span class="normal">1245</span>
 <span class="normal">1246</span>
-<span class="normal">1247</span>
-<span class="normal">1248</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rule_denominators</span><span class="p">(</span><span class="n">summary_cols</span><span class="p">:</span> <span class="s2">&quot;list[str] | pd.Index&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="normal">1247</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rule_denominators</span><span class="p">(</span><span class="n">summary_cols</span><span class="p">:</span> <span class="s2">&quot;list[str] | pd.Index&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Which count column is the denominator of each `pct_` column.</span>
 
 <span class="sd">    Recorded in the unit parquet&#39;s metadata so an export or a map can label a</span>
@@ -8525,7 +8523,8 @@ distance, straight-line (<code>euclidean</code>, the WHO guideline) or road
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1251</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1250</span>
+<span class="normal">1251</span>
 <span class="normal">1252</span>
 <span class="normal">1253</span>
 <span class="normal">1254</span>
@@ -8758,8 +8757,7 @@ distance, straight-line (<code>euclidean</code>, the WHO guideline) or road
 <span class="normal">1481</span>
 <span class="normal">1482</span>
 <span class="normal">1483</span>
-<span class="normal">1484</span>
-<span class="normal">1485</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute_compliance</span><span class="p">(</span>
+<span class="normal">1484</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">compute_compliance</span><span class="p">(</span>
     <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span>
     <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span>
     <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -9030,7 +9028,8 @@ this check existed is in.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1488</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1487</span>
+<span class="normal">1488</span>
 <span class="normal">1489</span>
 <span class="normal">1490</span>
 <span class="normal">1491</span>
@@ -9106,8 +9105,7 @@ this check existed is in.</p>
 <span class="normal">1561</span>
 <span class="normal">1562</span>
 <span class="normal">1563</span>
-<span class="normal">1564</span>
-<span class="normal">1565</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">module_provenance_report</span><span class="p">(</span>
+<span class="normal">1564</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">module_provenance_report</span><span class="p">(</span>
     <span class="n">base_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">dggs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dggs_resolution</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Whether the module outputs about to be consolidated describe one city.</span>
@@ -9217,7 +9215,8 @@ both "partial" and a caller usually wants to tell them apart.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1572</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1571</span>
+<span class="normal">1572</span>
 <span class="normal">1573</span>
 <span class="normal">1574</span>
 <span class="normal">1575</span>
@@ -9264,8 +9263,7 @@ both "partial" and a caller usually wants to tell them apart.</p>
 <span class="normal">1616</span>
 <span class="normal">1617</span>
 <span class="normal">1618</span>
-<span class="normal">1619</span>
-<span class="normal">1620</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run_outcome</span><span class="p">(</span><span class="n">result_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="normal">1619</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run_outcome</span><span class="p">(</span><span class="n">result_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Whether the merged city was measured throughout, in a form a caller can test.</span>
 
 <span class="sd">    A partial run is the normal case, not an error: a module fails on one</span>
@@ -9340,7 +9338,8 @@ partial one over consistent ones.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1623</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1622</span>
+<span class="normal">1623</span>
 <span class="normal">1624</span>
 <span class="normal">1625</span>
 <span class="normal">1626</span>
@@ -9370,8 +9369,7 @@ partial one over consistent ones.</p>
 <span class="normal">1650</span>
 <span class="normal">1651</span>
 <span class="normal">1652</span>
-<span class="normal">1653</span>
-<span class="normal">1654</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_run_outcome</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">result_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">provenance</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="normal">1653</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_run_outcome</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">result_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">provenance</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Write `run_outcome` beside the merged table and log a warning when the run was partial.</span>
 
 <span class="sd">    `provenance` is `module_provenance_report`&#39;s finding, recorded alongside the</span>
@@ -9427,7 +9425,8 @@ recover what the table means without inferring it from column names.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1657</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1656</span>
+<span class="normal">1657</span>
 <span class="normal">1658</span>
 <span class="normal">1659</span>
 <span class="normal">1660</span>
@@ -9452,8 +9451,7 @@ recover what the table means without inferring it from column names.</p>
 <span class="normal">1679</span>
 <span class="normal">1680</span>
 <span class="normal">1681</span>
-<span class="normal">1682</span>
-<span class="normal">1683</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_parquet_with_metadata</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">metadata</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">1682</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_parquet_with_metadata</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">metadata</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Atomic parquet write carrying JSON-encoded verdance keys in the schema metadata.</span>
 
 <span class="sd">    Each key of `metadata` becomes one parquet metadata entry, so a reader can</span>
@@ -9504,7 +9502,8 @@ recover what the table means without inferring it from column names.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1708</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1707</span>
+<span class="normal">1708</span>
 <span class="normal">1709</span>
 <span class="normal">1710</span>
 <span class="normal">1711</span>
@@ -9515,8 +9514,7 @@ recover what the table means without inferring it from column names.</p>
 <span class="normal">1716</span>
 <span class="normal">1717</span>
 <span class="normal">1718</span>
-<span class="normal">1719</span>
-<span class="normal">1720</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">distance_labels</span><span class="p">(</span><span class="n">columns</span><span class="p">:</span> <span class="s2">&quot;list[str] | pd.Index&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="normal">1719</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">distance_labels</span><span class="p">(</span><span class="n">columns</span><span class="p">:</span> <span class="s2">&quot;list[str] | pd.Index&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;`DISTANCE_LABELS` for the distance columns a table actually has.</span>
 
 <span class="sd">    Matches the unit-level `park_distance_*` names as well as the per-building</span>
@@ -9551,9 +9549,9 @@ recover what the table means without inferring it from column names.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1723</span>
-<span class="normal">1724</span>
-<span class="normal">1725</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_rule_parquet</span><span class="p">(</span><span class="n">evaluated</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">rule</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1722</span>
+<span class="normal">1723</span>
+<span class="normal">1724</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_rule_parquet</span><span class="p">(</span><span class="n">evaluated</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">rule</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Per-building rule table with the columns behind each criterion in the `verdance_rule` metadata.&quot;&quot;&quot;</span>
     <span class="n">write_parquet_with_metadata</span><span class="p">(</span><span class="n">evaluated</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;verdance_rule&quot;</span><span class="p">:</span> <span class="n">rule</span><span class="p">})</span>
 </code></pre></div></td></tr></table></div>
@@ -9578,15 +9576,15 @@ recover what the table means without inferring it from column names.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1728</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1727</span>
+<span class="normal">1728</span>
 <span class="normal">1729</span>
 <span class="normal">1730</span>
 <span class="normal">1731</span>
 <span class="normal">1732</span>
 <span class="normal">1733</span>
 <span class="normal">1734</span>
-<span class="normal">1735</span>
-<span class="normal">1736</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read_rule_metadata</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">1735</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read_rule_metadata</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The `verdance_rule` metadata of a per-building rule table (None for tables written before it existed).&quot;&quot;&quot;</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 
@@ -9619,7 +9617,8 @@ when no Spectral output is available.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1739</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1738</span>
+<span class="normal">1739</span>
 <span class="normal">1740</span>
 <span class="normal">1741</span>
 <span class="normal">1742</span>
@@ -9668,8 +9667,7 @@ when no Spectral output is available.</p>
 <span class="normal">1785</span>
 <span class="normal">1786</span>
 <span class="normal">1787</span>
-<span class="normal">1788</span>
-<span class="normal">1789</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">merge_t30_and_spectral</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sub_geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">has_spectral</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
+<span class="normal">1788</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">merge_t30_and_spectral</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sub_geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">has_spectral</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Attach geo_level-averaged spectral indices to aggregated canopy cover.</span>
 
 <span class="sd">    Returns canopy cover (plus any canopy area and coverage-bound columns) alone</span>
@@ -9770,7 +9768,8 @@ an assumption.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1792</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1791</span>
+<span class="normal">1792</span>
 <span class="normal">1793</span>
 <span class="normal">1794</span>
 <span class="normal">1795</span>
@@ -9876,8 +9875,7 @@ an assumption.</p>
 <span class="normal">1895</span>
 <span class="normal">1896</span>
 <span class="normal">1897</span>
-<span class="normal">1898</span>
-<span class="normal">1899</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">merge_t3_and_t300</span><span class="p">(</span>
+<span class="normal">1898</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">merge_t3_and_t300</span><span class="p">(</span>
     <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">t3_buffer_lst</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">zero_fill_regions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="s2">&quot;ZeroFillLicence&quot;</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;One row per eligible building, with its T300 distances and T3 tree counts.</span>
@@ -10014,7 +10012,8 @@ rejecting duplicates in <code>t3_300</code> removed for T3 and T300.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1983</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1982</span>
+<span class="normal">1983</span>
 <span class="normal">1984</span>
 <span class="normal">1985</span>
 <span class="normal">1986</span>
@@ -10032,8 +10031,7 @@ rejecting duplicates in <code>t3_300</code> removed for T3 and T300.</p>
 <span class="normal">1998</span>
 <span class="normal">1999</span>
 <span class="normal">2000</span>
-<span class="normal">2001</span>
-<span class="normal">2002</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">reject_duplicate_building_ids</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">tables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">2001</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">reject_duplicate_building_ids</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">tables</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Raise if any of `tables` holds a building_id twice.</span>
 
 <span class="sd">    For the per-building tables `merge_t3_and_t300` does not join, and which its</span>
@@ -10075,7 +10073,8 @@ rejecting duplicates in <code>t3_300</code> removed for T3 and T300.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2060</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2059</span>
+<span class="normal">2060</span>
 <span class="normal">2061</span>
 <span class="normal">2062</span>
 <span class="normal">2063</span>
@@ -10125,8 +10124,7 @@ rejecting duplicates in <code>t3_300</code> removed for T3 and T300.</p>
 <span class="normal">2107</span>
 <span class="normal">2108</span>
 <span class="normal">2109</span>
-<span class="normal">2110</span>
-<span class="normal">2111</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">aggregate_t3_300_by_boundaries</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">t3_buffer_lst</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
+<span class="normal">2110</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">aggregate_t3_300_by_boundaries</span><span class="p">(</span><span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">t3_buffer_lst</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Average per-building T3/T300 metrics up to geo_level via the buildings overlay.&quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">geo_level</span> <span class="ow">in</span> <span class="n">sedona</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="s2">&quot;t3_300&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
         <span class="c1"># The usual path since `merge_t3_and_t300` leads with the overlay: every</span>
@@ -10212,7 +10210,8 @@ multiply the unit rows.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2114</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2113</span>
+<span class="normal">2114</span>
 <span class="normal">2115</span>
 <span class="normal">2116</span>
 <span class="normal">2117</span>
@@ -10298,8 +10297,7 @@ multiply the unit rows.</p>
 <span class="normal">2197</span>
 <span class="normal">2198</span>
 <span class="normal">2199</span>
-<span class="normal">2200</span>
-<span class="normal">2201</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">merge_all</span><span class="p">(</span>
+<span class="normal">2200</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">merge_all</span><span class="p">(</span>
     <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span> <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">t30_buildings_buffers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">visibility_buffers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -10430,7 +10428,8 @@ licence exists to prevent.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2204</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2203</span>
+<span class="normal">2204</span>
 <span class="normal">2205</span>
 <span class="normal">2206</span>
 <span class="normal">2207</span>
@@ -10472,8 +10471,7 @@ licence exists to prevent.</p>
 <span class="normal">2243</span>
 <span class="normal">2244</span>
 <span class="normal">2245</span>
-<span class="normal">2246</span>
-<span class="normal">2247</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">fill_unit_counts</span><span class="p">(</span><span class="n">result_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">t3_buffer_lst</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="normal">2246</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">fill_unit_counts</span><span class="p">(</span><span class="n">result_df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">t3_buffer_lst</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Zero-fill total_trees where it is missing because it is zero, and drop merge_all&#39;s marker columns.</span>
 
 <span class="sd">    Units with no tree at all are absent from Tree_count&#39;s output — its spatial</span>
@@ -10550,7 +10548,8 @@ zero and report that its measurement is missing.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2258</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2257</span>
+<span class="normal">2258</span>
 <span class="normal">2259</span>
 <span class="normal">2260</span>
 <span class="normal">2261</span>
@@ -10585,8 +10584,7 @@ zero and report that its measurement is missing.</p>
 <span class="normal">2290</span>
 <span class="normal">2291</span>
 <span class="normal">2292</span>
-<span class="normal">2293</span>
-<span class="normal">2294</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">zero_fill_licences</span><span class="p">(</span>
+<span class="normal">2293</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">zero_fill_licences</span><span class="p">(</span>
     <span class="n">base_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">t3_buffer_lst</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">overlay_cols</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">ZeroFillLicence</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Per buffer, the regions whose absent tree counts may be read as zero.</span>
@@ -10656,7 +10654,8 @@ finished nothing.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2297</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2296</span>
+<span class="normal">2297</span>
 <span class="normal">2298</span>
 <span class="normal">2299</span>
 <span class="normal">2300</span>
@@ -10694,8 +10693,7 @@ finished nothing.</p>
 <span class="normal">2332</span>
 <span class="normal">2333</span>
 <span class="normal">2334</span>
-<span class="normal">2335</span>
-<span class="normal">2336</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tree_count_licence</span><span class="p">(</span>
+<span class="normal">2335</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tree_count_licence</span><span class="p">(</span>
     <span class="n">base_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">boundary_cols</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">dggs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">dggs_resolution</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;ZeroFillLicence | None&quot;</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The regions whose absent `total_trees` may be read as zero, or None for &quot;all of them&quot;.</span>
@@ -10770,7 +10768,8 @@ on, whose buildings are then filled with a zero their per-building
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2339</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2338</span>
+<span class="normal">2339</span>
 <span class="normal">2340</span>
 <span class="normal">2341</span>
 <span class="normal">2342</span>
@@ -10805,8 +10804,7 @@ on, whose buildings are then filled with a zero their per-building
 <span class="normal">2371</span>
 <span class="normal">2372</span>
 <span class="normal">2373</span>
-<span class="normal">2374</span>
-<span class="normal">2375</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">warn_on_unlicensed_zero_fill</span><span class="p">(</span><span class="n">base_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">t3_buffer_lst</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+<span class="normal">2374</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">warn_on_unlicensed_zero_fill</span><span class="p">(</span><span class="n">base_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">t3_buffer_lst</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Warn for each T3 buffer whose run does not license reading absent rows as zero.</span>
 
 <span class="sd">    `merge_t3_and_t300` and `fill_unit_counts` both fill a missing tree count</span>
@@ -10873,7 +10871,8 @@ database/T3_30_300_buildings.parquet.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/merge.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2378</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2377</span>
+<span class="normal">2378</span>
 <span class="normal">2379</span>
 <span class="normal">2380</span>
 <span class="normal">2381</span>
@@ -10996,8 +10995,7 @@ database/T3_30_300_buildings.parquet.</p>
 <span class="normal">2498</span>
 <span class="normal">2499</span>
 <span class="normal">2500</span>
-<span class="normal">2501</span>
-<span class="normal">2502</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_data</span><span class="p">(</span>
+<span class="normal">2501</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_data</span><span class="p">(</span>
     <span class="n">sedona</span><span class="p">:</span> <span class="n">SparkSession</span><span class="p">,</span>
     <span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span>
     <span class="n">geo_level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>

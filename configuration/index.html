@@ -414,6 +414,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#grids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grids
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reference" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -551,6 +562,17 @@
     <span class="md-ellipsis">
       
         dggs_resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.config.schema.VerdanceConfig.grids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        grids
       
     </span>
   </a>
@@ -2577,6 +2599,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#grids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grids
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#reference" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2714,6 +2747,17 @@
     <span class="md-ellipsis">
       
         dggs_resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verdance.config.schema.VerdanceConfig.grids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        grids
       
     </span>
   </a>
@@ -4371,6 +4415,14 @@ others still wants.</p>
 or a column mapping and the next run stops rather than mixing old results with new ones;
 pass <code>--rebuild_cache</code> to rebuild it. See
 <a href="../modules/#the-parquet-input-cache">The parquet input cache</a>.</p>
+<h2 id="grids">Grids<a class="headerlink" href="#grids" title="Permanent link">&para;</a></h2>
+<p><code>grids</code> lists the grids <code>verdance run-all</code> adds to the census-unit results, each a system
+and a resolution:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">grids</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">h3_8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">h3_9</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># the default; [] for none</span>
+</code></pre></div>
+<p>H3 resolution 8 cells cover about 0.7 km² and resolution 9 cells about 0.1 km². The other
+systems are <code>s2</code>, <code>geohash</code>, <code>a5</code> and <code>rhealpix</code>. <code>dggs</code> and <code>dggs_resolution</code> are
+different: they switch a single <code>verdance run</code> from census units to one grid.</p>
 <h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
 <p>Generated from <code>verdance.config.schema</code>. Every key below is a YAML key in the config
 file; nested sections map to the dataclasses that follow.</p>
@@ -4465,7 +4517,10 @@ file; nested sections map to the dataclasses that follow.</p>
 <span class="normal">526</span>
 <span class="normal">527</span>
 <span class="normal">528</span>
-<span class="normal">529</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="normal">529</span>
+<span class="normal">530</span>
+<span class="normal">531</span>
+<span class="normal">532</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">VerdanceConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;A complete verdance study-area configuration, loaded from YAML by</span>
 <span class="sd">    `verdance.load_config`.</span>
@@ -4505,6 +4560,9 @@ file; nested sections map to the dataclasses that follow.</p>
 <span class="sd">    `h3`, `s2`, `geohash`, `a5` or `rhealpix`.&quot;&quot;&quot;</span>
     <span class="n">dggs_resolution</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolution of the `dggs` grid; its meaning depends on the system chosen.&quot;&quot;&quot;</span>
+    <span class="n">grids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;h3_8&quot;</span><span class="p">,</span> <span class="s2">&quot;h3_9&quot;</span><span class="p">])</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Grids `verdance run-all` adds to the census-unit results, each a system and</span>
+<span class="sd">    a resolution (`h3_8`). Empty for none. Other commands ignore it.&quot;&quot;&quot;</span>
     <span class="n">h3_resolution</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Deprecated: use `dggs: h3` with `dggs_resolution`. The loader normalises it there.&quot;&quot;&quot;</span>
     <span class="n">tile_system</span><span class="p">:</span> <span class="n">TileSystemConfig</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="n">TileSystemConfig</span><span class="p">)</span>
@@ -4799,6 +4857,30 @@ way off any mapped way; 0 means no limit.</p>
     <div class="doc doc-contents ">
 
         <p>Resolution of the <code>dggs</code> grid; its meaning depends on the system chosen.</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="verdance.config.schema.VerdanceConfig.grids" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">grids</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;h3_8&#39;</span><span class="p">,</span> <span class="s1">&#39;h3_9&#39;</span><span class="p">])</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#verdance.config.schema.VerdanceConfig.grids" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Grids <code>verdance run-all</code> adds to the census-unit results, each a system and
+a resolution (<code>h3_8</code>). Empty for none. Other commands ignore it.</p>
 
     </div>
 

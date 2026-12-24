@@ -955,7 +955,14 @@ hierarchy — and takes everything else from global open data:</p>
 <p>Check it before committing to a long run:</p>
 <div class="highlight"><pre><span></span><code>verdance<span class="w"> </span>validate<span class="w"> </span>-c<span class="w"> </span>mycity.yaml
 </code></pre></div>
-<p>Then run the modules one at a time, <code>Merge</code> last, and open the map:</p>
+<p>Then run every step and open the map:</p>
+<div class="highlight"><pre><span></span><code>verdance<span class="w"> </span>run-all<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>--dry_run<span class="w">   </span><span class="c1"># list the steps first, if you like</span>
+verdance<span class="w"> </span>run-all<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w">             </span><span class="c1"># every step, per ward and per H3 cell</span>
+verdance<span class="w"> </span>viz<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w">                 </span><span class="c1"># interactive map at http://localhost:8765</span>
+</code></pre></div>
+<p><code>run-all</code> skips what the config cannot support and says why. If a step fails or you stop
+it, run the same command again: finished steps are not repeated.</p>
+<p>Each module can also be run on its own, <code>Merge</code> last:</p>
 <div class="highlight"><pre><span></span><code>verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>Trees<span class="w">                  </span><span class="c1"># segment tree crowns from the canopy height model</span>
 verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>T3<span class="w"> </span>--buffer<span class="w"> </span><span class="m">50</span><span class="w">         </span><span class="c1"># trees within 50 m of each building</span>
 verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>T30<span class="w">                    </span><span class="c1"># canopy cover per ward</span>
@@ -963,7 +970,6 @@ verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </
 verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>Tree_count
 verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>Visibility<span class="w"> </span>--buffer<span class="w"> </span><span class="m">50</span><span class="w"> </span><span class="c1"># optional: trees in view from the windows</span>
 verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>Merge<span class="w"> </span>--t3_buffers<span class="w"> </span><span class="m">50</span><span class="w">  </span><span class="c1"># the rule per building and per unit</span>
-verdance<span class="w"> </span>viz<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w">                           </span><span class="c1"># interactive map at http://localhost:8765</span>
 </code></pre></div>
 <p>The first run fetches the buildings, parks and roads once and caches them as parquet
 under <code>&lt;output.base_dir&gt;/database/</code>. The results are

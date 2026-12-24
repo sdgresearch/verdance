@@ -484,6 +484,50 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#choosing-and-understanding-a-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing and understanding a metric
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#colours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Colours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#map-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Map layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-map-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The map store
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#output-layout" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -891,6 +935,50 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#choosing-and-understanding-a-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing and understanding a metric
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#colours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Colours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#map-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Map layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-map-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The map store
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#output-layout" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -925,15 +1013,57 @@
 <p><code>verdance viz</code> opens an interactive map of whatever has been computed so far:</p>
 <div class="highlight"><pre><span></span><code>verdance<span class="w"> </span>viz<span class="w"> </span>-c<span class="w"> </span>config.yaml<span class="w">            </span><span class="c1"># opens http://localhost:8765</span>
 </code></pre></div>
-<p>All controls sit in a sidebar on the left, split into <strong>Map</strong> (basemap, parks, trees, boundary lines), <strong>Buildings</strong> (one value per footprint) and <strong>Areas</strong> (one value per census unit or grid cell); a card in the top-right corner summarises the whole study area — buildings, trees, parks counted, canopy cover of the whole study area (total canopy ÷ total measured area, from T30), medians of the rule's inputs and the share of buildings meeting 3, 30, 300 and all three. When Merge kept both "3" metrics, the card shows the rule with 3 = trees nearby and with 3 = trees in view, the one <code>--rule_t3_metric</code> chose first.</p>
+<p>The map opens on OpenStreetMap with one coloured layer. The <strong>Show</strong> switch at the top of the sidebar decides which:</p>
+<table>
+<thead>
+<tr>
+<th>Show</th>
+<th>What gets a colour</th>
+<th>Where the values come from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Buildings</strong></td>
+<td>Every building footprint</td>
+<td>Measured at that building</td>
+</tr>
+<tr>
+<td><strong>Areas</strong></td>
+<td>Every census area or grid cell; <strong>Level</strong> picks which</td>
+<td>Measured across the area, or averaged from its buildings</td>
+</tr>
+<tr>
+<td><strong>Satellite</strong></td>
+<td>Every 10 m square of ground</td>
+<td>The satellite composite itself, before any averaging</td>
+</tr>
+</tbody>
+</table>
+<p>Satellite is greyed out until a <code>Spectral</code> run has saved <code>database/spectral_raster.tif</code> (see <a href="../modules/#the-10-m-raster">Modules</a>). The grids are listed under Level once their results exist, which <code>verdance run-all</code> takes care of.</p>
+<h3 id="choosing-and-understanding-a-metric">Choosing and understanding a metric<a class="headerlink" href="#choosing-and-understanding-a-metric" title="Permanent link">&para;</a></h3>
+<p><strong>Colour by</strong> lists the metrics of the layer being shown. Hover over a name, tap it or reach it with the keyboard to read what it is, how it was measured, which data it came from and how to read it.</p>
+<p>For Areas, the list is split by how the number came about, because an area's canopy and the average canopy around its buildings are different things:</p>
 <ul>
-<li><strong>Buildings</strong> are coloured by any per-building metric (T3 tree counts, park distances, T30_buildings canopy, Visibility's trees in view — from any floor, from the ground floor, and the share of nearby trees in view — building heights and, after Merge, the <code>meets_*</code> rule flags, including the rule under each "3" metric). Each coloured layer has its own palette (ColorBrewer, viridis, magma, cividis; reversible) and classes: quantile, equal interval, natural breaks (Jenks), logarithmic, continuous rank-stretched colour (every part of a skewed distribution gets contrast) or <strong>rule threshold</strong>, with 3–9 classes. The rule threshold uses diverging colours centred on the 3-30-300 threshold (3 trees, 30 %, 300 m). A rule flag is drawn as a <strong>gradient of the value it tests</strong> — trees within the rule buffer, the canopy the rule used, the park distance, or for the combined rule the number of criteria met (0–3, counting the "3" of that rule) — with its pass/fail counts in the legend; switch to plain pass/fail there.</li>
-<li><strong>Areas</strong> (every census level, plus any DGGS grid already built, e.g. "H3 res 9") can be filled with a unit metric — Merge's table at its level, T30/Tree_count/Spectral at the sub-geo level, and averages of the building metrics at every level — or outlined. <strong>Boundary lines</strong> toggles outlines of any number of levels at once, e.g. ward borders over an H3 fill. Set <code>columns.geo_level_labels</code> / <code>geo_level_names</code> to show levels and units by name.</li>
-<li><strong>Parks</strong> shows the green spaces T300 counts (solid; at least <code>park_min_area_ha</code>) and the smaller ignored ones (dashed); click one for its name and area.</li>
-<li><strong>Trees</strong> from <code>data.trees_dir</code> are drawn to scale (crown radius from the area column or polygon area) or as dots when only points are available. Green is reserved for trees and purple for parks; the default metric ramps are blues, red–blue and orange–brown.</li>
-<li>Drag across the legend histogram to show only a value range; click a feature for all of its values.</li>
-<li>Basemaps (no API keys): none, OpenFreeMap Positron or Liberty, OpenStreetMap, Esri World Imagery (sub-metre in most cities; Esri attribution, and Esri's terms expect an ArcGIS account beyond light non-commercial use), or Sentinel-2 imagery (EOX, 10 m, non-commercial).</li>
+<li><strong>Measured across the area</strong>: one measurement of the whole area, such as its canopy cover, number of trees or greenness. Ground far from any building counts too.</li>
+<li><strong>Average of its buildings</strong>: measured at each building, then averaged, such as the trees within 50 m or the distance to a park.</li>
+<li><strong>Share of its buildings</strong>: tested at each building, then counted, such as the percentage meeting 3-30-300.</li>
 </ul>
+<p>For Buildings, the list follows the rule: The rule, 3 · Trees, 30 · Canopy, 300 · Parks, The building.</p>
+<p>The counts behind a percentage (tested, passed, failed, unknown) and the bounds of a canopy figure are not in the list. Click an area or a building and open <strong>More figures</strong> to see them. Clicking the map under Satellite shows every index at that spot.</p>
+<h3 id="colours">Colours<a class="headerlink" href="#colours" title="Permanent link">&para;</a></h3>
+<p>The legend shows the classes and a histogram; drag across it to show only part of the range. Rule results are drawn as a gradient of the value they test (trees nearby, canopy, distance to a park, or how many of the three parts are met) with the pass and fail counts beside it; switch to <strong>Pass / fail</strong> for two colours.</p>
+<p><strong>Colours and classes</strong> holds the palette (ColorBrewer, viridis, magma, cividis; reversible) and the classes: quantile, equal interval, natural breaks, logarithmic, continuous by rank, or <strong>rule threshold</strong>, which splits the colours at 3 trees, 30 % or 300 m.</p>
+<h3 id="map-layers">Map layers<a class="headerlink" href="#map-layers" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Basemap</strong> (no keys needed): OpenStreetMap, OpenFreeMap Positron or Liberty, Esri World Imagery (Esri's terms expect an ArcGIS account beyond light non-commercial use), Sentinel-2 imagery (EOX, non-commercial), or none.</li>
+<li><strong>Parks</strong>: those counted for the 300 m are solid, smaller ones (under <code>park_min_area_ha</code>) dashed. Click one for its name and area.</li>
+<li><strong>Trees</strong> from <code>data.trees_dir</code>, drawn to scale, or as dots when only points are available.</li>
+<li><strong>Boundary lines</strong> of any number of levels at once, for example ward borders over an H3 grid.</li>
+</ul>
+<p>The card in the top-right corner sums up the study area: buildings, trees, parks counted, canopy cover (total canopy ÷ total measured area), medians, and the share of buildings meeting 3, 30, 300 and all three. When Merge kept both ways of counting the 3, it shows the rule for trees nearby and for trees in view.</p>
+<p>The browser remembers your choices for each study area. Set <code>columns.geo_level_labels</code> and <code>columns.geo_level_names</code> to show levels and areas by name.</p>
+<h2 id="the-map-store">The map store<a class="headerlink" href="#the-map-store" title="Permanent link">&para;</a></h2>
 <p>Merge is optional: module CSVs are read directly when its parquets are missing. The first start builds <code>database/viz.duckdb</code> (geometry reprojected and indexed, statistics precomputed), and later starts reuse it until an output changes; <code>--rebuild</code> forces a rebuild and <code>--no-trees</code> skips the tree layer. Buildings and trees appear from zoom 14 (a view about 3.5 km across), which keeps whole-city datasets responsive; zoomed further out, show units instead.</p>
 <p>The server listens on <code>127.0.0.1:8765</code> by default (<code>--host</code>, <code>--port</code> and <code>--log_level</code> override these). On a remote machine, forward the port (<code>ssh -L 8765:localhost:8765 host</code>) and pass <code>--no-browser</code>. DuckDB downloads its spatial extension on first use; set <code>VERDANCE_DUCKDB_EXTENSIONS=/some/dir</code> if your home directory is full or read-only.</p>
 <h2 id="output-layout">Output layout<a class="headerlink" href="#output-layout" title="Permanent link">&para;</a></h2>
@@ -946,12 +1076,15 @@
 ├── Visibility/    Visibility_&lt;code&gt;_&lt;buffer&gt;m.csv, _manifest.json (Visibility_vector/ with --vis_engine vector)
 ├── Spectral/      Spectral_&lt;code&gt;.csv, _manifest.json
 ├── logs/          &lt;module&gt;_processing.log, viz.log
-├── T30_h3_9/, Tree_count_h3_9/   same, per grid cell (runs with --dggs h3 --dggs_resolution 9)
+│   ├── run_all.json   ← what `verdance run-all` finished, and with which settings
+│   └── run_all/       ← one log per step
+├── T30_h3_9/, Tree_count_h3_9/, Spectral_h3_9/   same, per grid cell (runs with --dggs h3 --dggs_resolution 9)
 └── database/      parquet cache + consolidated outputs
     ├── chm_cache/                   ← download cache (unless data.chm_cache_dir or VERDANCE_CACHE_DIR is set)
     ├── meta_canopy/, gee_canopy/    ← cached binary canopy masks for Meta / GEE canopy runs
     ├── building_heights_&lt;key&gt;.parquet ← one height per building (Heights; per-source caches in heights/)
     ├── context_buildings.parquet    ← footprints in the context_buffer ring (remote building sources)
+    ├── spectral_raster.tif          ← satellite indices at 10 m (Spectral)
     ├── T3_30_300_buildings.parquet  ← per-building 3-30-300 evaluation
     ├── T3_30_300_spectral.parquet   ← final merged table
     ├── h3_boundaries_res9.parquet   ← grid cells (+ T3_30_300_*_h3_9.parquet from a grid Merge)
