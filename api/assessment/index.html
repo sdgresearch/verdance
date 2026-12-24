@@ -1166,15 +1166,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#comparing-a-criterion" class="md-nav__link">
+  <a href="#comparing-one-part-of-the-rule" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Comparing a criterion
+        Comparing one part of the rule
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Comparing a criterion">
+    <nav class="md-nav" aria-label="Comparing one part of the rule">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1939,15 +1939,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#comparing-a-criterion" class="md-nav__link">
+  <a href="#comparing-one-part-of-the-rule" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Comparing a criterion
+        Comparing one part of the rule
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Comparing a criterion">
+    <nav class="md-nav" aria-label="Comparing one part of the rule">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2309,7 +2309,7 @@
 
 <h1 id="assessment">Assessment<a class="headerlink" href="#assessment" title="Permanent link">&para;</a></h1>
 <p>Comparing a finished run with independent observations: the sampling protocol,
-the accuracy estimators, the per-criterion comparison, the settings span and
+the accuracy estimators, the comparison for each part of the rule, the settings span and
 the assembled report. See <a href="../../assessment/">Assessing a run</a> for the workflow.</p>
 <h2 id="sampling">Sampling<a class="headerlink" href="#sampling" title="Permanent link">&para;</a></h2>
 
@@ -3881,7 +3881,7 @@ passes as the accuracy of the city.</p>
 
     </div>
 
-</div><h2 id="comparing-a-criterion">Comparing a criterion<a class="headerlink" href="#comparing-a-criterion" title="Permanent link">&para;</a></h2>
+</div><h2 id="comparing-one-part-of-the-rule">Comparing one part of the rule<a class="headerlink" href="#comparing-one-part-of-the-rule" title="Permanent link">&para;</a></h2>
 
 
 <div class="doc doc-object doc-module">
@@ -4677,7 +4677,7 @@ over the subset the reference happens to cover.</p>
     <span class="n">counts</span> <span class="o">=</span> <span class="n">classes</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
     <span class="n">population</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="n">PASS</span><span class="p">,</span> <span class="n">FAIL</span><span class="p">,</span> <span class="n">UNKNOWN</span><span class="p">)}</span>
     <span class="k">if</span> <span class="n">population</span><span class="p">[</span><span class="n">UNKNOWN</span><span class="p">]:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">population</span><span class="p">[</span><span class="n">UNKNOWN</span><span class="p">]</span><span class="si">}</span><span class="s2"> units are unknown for this criterion and form a stratum of their own&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">population</span><span class="p">[</span><span class="n">UNKNOWN</span><span class="p">]</span><span class="si">}</span><span class="s2"> units are unknown for this part of the rule and form a stratum of their own&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">population</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -5441,8 +5441,8 @@ cities that studies usually want to report.</p>
     <span class="n">coverage</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;coverage&quot;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">coverage</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">coverage</span> <span class="o">==</span> <span class="n">coverage</span> <span class="ow">and</span> <span class="n">coverage</span> <span class="o">&lt;</span> <span class="n">rule</span><span class="o">.</span><span class="n">min_coverage</span><span class="p">:</span>
         <span class="n">reasons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;the sampled strata hold </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">coverage</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> % of the published units, &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;under the </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">rule</span><span class="o">.</span><span class="n">min_coverage</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> % asked for&quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;the sampled strata hold </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">coverage</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">% of the published units, &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;under the </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">rule</span><span class="o">.</span><span class="n">min_coverage</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">% asked for&quot;</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;sufficient&quot;</span><span class="p">:</span> <span class="ow">not</span> <span class="n">reasons</span><span class="p">,</span> <span class="s2">&quot;reasons&quot;</span><span class="p">:</span> <span class="n">reasons</span><span class="p">}</span>
 </code></pre></div></td></tr></table></div>
@@ -5949,7 +5949,7 @@ verdicts but not the measurement errors.</p>
             <span class="p">)</span>
 
     <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;## Components&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
-              <span class="s2">&quot;| Criterion | Examined | False pass | False fail | Unknown | User&#39;s accuracy | &quot;</span>
+              <span class="s2">&quot;| Part of the rule | Examined | False pass | False fail | Unknown | User&#39;s accuracy | &quot;</span>
               <span class="s2">&quot;Producer&#39;s accuracy | Published | Corrected | Comparable |&quot;</span><span class="p">,</span>
               <span class="s2">&quot;| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |&quot;</span><span class="p">]</span>
     <span class="k">for</span> <span class="n">flag</span><span class="p">,</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">report</span><span class="p">[</span><span class="s2">&quot;criteria&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -5970,7 +5970,7 @@ verdicts but not the measurement errors.</p>
               <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">report</span><span class="p">[</span><span class="s2">&quot;criteria&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;available&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;value_errors&quot;</span><span class="p">)]</span>
     <span class="k">if</span> <span class="n">errors</span><span class="p">:</span>
         <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">&quot;## Measurement error&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
-                  <span class="s2">&quot;| Criterion | Column | n | Bias | MAE | RMSE |&quot;</span><span class="p">,</span> <span class="s2">&quot;| --- | --- | --- | --- | --- | --- |&quot;</span><span class="p">]</span>
+                  <span class="s2">&quot;| Part of the rule | Column | n | Bias | MAE | RMSE |&quot;</span><span class="p">,</span> <span class="s2">&quot;| --- | --- | --- | --- | --- | --- |&quot;</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">stats</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="n">units</span> <span class="ow">in</span> <span class="n">errors</span><span class="p">:</span>
             <span class="k">def</span><span class="w"> </span><span class="nf">fmt</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">signed</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
                 <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">!=</span> <span class="n">value</span><span class="p">:</span>
@@ -6000,22 +6000,22 @@ verdicts but not the measurement errors.</p>
     <span class="k">if</span> <span class="n">span</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;points&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">&quot;Across </span><span class="si">{</span><span class="n">span</span><span class="p">[</span><span class="s1">&#39;combinations&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> combinations of settings this table supports, the combined pass &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;rate runs from **</span><span class="si">{</span><span class="n">span</span><span class="p">[</span><span class="s1">&#39;lowest&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> %** to **</span><span class="si">{</span><span class="n">span</span><span class="p">[</span><span class="s1">&#39;highest&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> %** — a span of &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;rate runs from **</span><span class="si">{</span><span class="n">span</span><span class="p">[</span><span class="s1">&#39;lowest&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%** to **</span><span class="si">{</span><span class="n">span</span><span class="p">[</span><span class="s1">&#39;highest&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%** — a span of &quot;</span>
             <span class="sa">f</span><span class="s2">&quot;**</span><span class="si">{</span><span class="n">span</span><span class="p">[</span><span class="s1">&#39;points&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> points**.&quot;</span>
         <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;The table does not carry all three criteria, so no combined rate can be varied.&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;The table does not carry all three parts of the rule, so no combined rate can be varied.&quot;</span><span class="p">)</span>
     <span class="n">not_varied</span> <span class="o">=</span> <span class="n">report</span><span class="p">[</span><span class="s2">&quot;sensitivity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;not_varied&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
     <span class="n">not_measured</span> <span class="o">=</span> <span class="n">report</span><span class="p">[</span><span class="s2">&quot;sensitivity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;not_measured&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]</span>
     <span class="k">if</span> <span class="n">not_varied</span><span class="p">:</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Criteria the run published only one setting for, and so could not be varied: &quot;</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Parts of the rule the run published only one setting for, and so could not be varied: &quot;</span>
                      <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">not_varied</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">not_measured</span><span class="p">:</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Criteria absent from the table altogether: </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">not_measured</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Parts of the rule absent from the table altogether: </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">not_measured</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
     <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">report</span><span class="p">[</span><span class="s2">&quot;sensitivity&quot;</span><span class="p">][</span><span class="s2">&quot;note&quot;</span><span class="p">],</span> <span class="s2">&quot;&quot;</span><span class="p">]</span>
     <span class="k">for</span> <span class="n">criterion</span><span class="p">,</span> <span class="n">options</span> <span class="ow">in</span> <span class="n">report</span><span class="p">[</span><span class="s2">&quot;sensitivity&quot;</span><span class="p">][</span><span class="s2">&quot;per_criterion&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;- Criterion </span><span class="si">{</span><span class="n">criterion</span><span class="si">}</span><span class="s2">: &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">o</span><span class="p">[</span><span class="s1">&#39;setting&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">o</span><span class="p">[</span><span class="s1">&#39;pass_rate&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> %&quot;</span> <span class="k">if</span> <span class="n">o</span><span class="p">[</span><span class="s2">&quot;pass_rate&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">o</span><span class="p">[</span><span class="s1">&#39;setting&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> —&quot;</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;- The </span><span class="si">{</span><span class="n">criterion</span><span class="si">}</span><span class="s2">: &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">o</span><span class="p">[</span><span class="s1">&#39;setting&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">o</span><span class="p">[</span><span class="s1">&#39;pass_rate&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%&quot;</span> <span class="k">if</span> <span class="n">o</span><span class="p">[</span><span class="s2">&quot;pass_rate&quot;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">o</span><span class="p">[</span><span class="s1">&#39;setting&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> —&quot;</span>
             <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">options</span>
         <span class="p">))</span>
     <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
@@ -6046,12 +6046,12 @@ verdicts but not the measurement errors.</p>
 
     <span class="k">if</span> <span class="n">report</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;cities&quot;</span><span class="p">):</span>
         <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">&quot;## Per-city summary&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
-                  <span class="s2">&quot;| City | Published units | Examined | Settings span | Comparable criteria |&quot;</span><span class="p">,</span>
+                  <span class="s2">&quot;| City | Published units | Examined | Settings span | Comparable parts of the rule |&quot;</span><span class="p">,</span>
                   <span class="s2">&quot;| --- | --- | --- | --- | --- |&quot;</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">city</span><span class="p">,</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">report</span><span class="p">[</span><span class="s2">&quot;cities&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">city_span</span> <span class="o">=</span> <span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;sensitivity&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;span&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
             <span class="n">span_txt</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">city_span</span><span class="p">[</span><span class="s1">&#39;lowest&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">city_span</span><span class="p">[</span><span class="s1">&#39;highest&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> % (</span><span class="si">{</span><span class="n">city_span</span><span class="p">[</span><span class="s1">&#39;points&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> pts)&quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">city_span</span><span class="p">[</span><span class="s1">&#39;lowest&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">–</span><span class="si">{</span><span class="n">city_span</span><span class="p">[</span><span class="s1">&#39;highest&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">% (</span><span class="si">{</span><span class="n">city_span</span><span class="p">[</span><span class="s1">&#39;points&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> pts)&quot;</span>
                 <span class="k">if</span> <span class="n">city_span</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;points&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">&quot;—&quot;</span>
             <span class="p">)</span>
             <span class="n">city_comp</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
@@ -6069,16 +6069,16 @@ verdicts but not the measurement errors.</p>
                    <span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;evidence&quot;</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;sufficient&quot;</span><span class="p">)}</span>
     <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">&quot;## Where the evidence runs out&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">]</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">unsupported</span><span class="p">:</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Every criterion assessed here meets the stated evidence rule.&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Every part of the rule assessed here meets the stated evidence rule.&quot;</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">flag</span><span class="p">,</span> <span class="n">reasons</span> <span class="ow">in</span> <span class="n">unsupported</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;- **</span><span class="si">{</span><span class="n">flag</span><span class="si">}</span><span class="s2">** — &quot;</span> <span class="o">+</span> <span class="s2">&quot;; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">reasons</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;.&quot;</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">criterion</span> <span class="ow">in</span> <span class="n">report</span><span class="p">[</span><span class="s2">&quot;sensitivity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;not_varied&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]:</span>
         <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;- **criterion </span><span class="si">{</span><span class="n">criterion</span><span class="si">}</span><span class="s2">** — the run published one setting for it, so this study cannot say &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;- **the </span><span class="si">{</span><span class="n">criterion</span><span class="si">}</span><span class="s2">** — the run published one setting for it, so this study cannot say &quot;</span>
             <span class="s2">&quot;how much of its figure that choice is worth. Re-running Merge under the alternative settles it.&quot;</span>
         <span class="p">)</span>
     <span class="k">for</span> <span class="n">criterion</span> <span class="ow">in</span> <span class="n">report</span><span class="p">[</span><span class="s2">&quot;sensitivity&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;not_measured&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="p">[]:</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;- **criterion </span><span class="si">{</span><span class="n">criterion</span><span class="si">}</span><span class="s2">** — absent from the table: the run did not measure it at all.&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;- **the </span><span class="si">{</span><span class="n">criterion</span><span class="si">}</span><span class="s2">** — absent from the table: the run did not measure it at all.&quot;</span><span class="p">)</span>
     <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;A figure listed here should not be used to compare this study with another one.&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">]</span>
     <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>

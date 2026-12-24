@@ -484,6 +484,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Language
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#choosing-and-understanding-a-metric" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -935,6 +946,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Language
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#choosing-and-understanding-a-metric" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1041,8 +1063,13 @@
 </tbody>
 </table>
 <p>Satellite is greyed out until a <code>Spectral</code> run has saved <code>database/spectral_raster.tif</code> (see <a href="../modules/#the-10-m-raster">Modules</a>). The grids are listed under Level once their results exist, which <code>verdance run-all</code> takes care of.</p>
+<h3 id="language">Language<a class="headerlink" href="#language" title="Permanent link">&para;</a></h3>
+<p>The dashboard speaks English, Spanish (Español), French (Français), Italian (Italiano) and Portuguese (Português). It opens in the first of your browser's languages that it has, or in English. Pick another from the menu under the title; the browser remembers it.</p>
+<p>To send someone a link in a given language, add <code>?lang=</code> and its code: <code>http://localhost:8765/?lang=es</code> (<code>en</code>, <code>es</code>, <code>fr</code>, <code>it</code> or <code>pt</code>). The link does not change the language they chose from the menu.</p>
+<p>Numbers follow the language too (8.5% or 8,5%). Names that come from your data, such as areas and levels, stay as they are, and so do the commands, their messages, the assessment report and these pages, which are in English.</p>
+<p>Something reads badly in your language? The texts are plain files; see <a href="../development/#languages">Languages</a>.</p>
 <h3 id="choosing-and-understanding-a-metric">Choosing and understanding a metric<a class="headerlink" href="#choosing-and-understanding-a-metric" title="Permanent link">&para;</a></h3>
-<p><strong>Colour by</strong> lists the metrics of the layer being shown. Hover over a name, tap it or reach it with the keyboard to read what it is, how it was measured, which data it came from and how to read it.</p>
+<p><strong>Colour by</strong> lists what the layer being shown can be coloured by. Hover over a name, tap it or reach it with the keyboard to read what it is, how it was measured, which data it came from and how to read it.</p>
 <p>For Areas, the list is split by how the number came about, because an area's canopy and the average canopy around its buildings are different things:</p>
 <ul>
 <li><strong>Measured across the area</strong>: one measurement of the whole area, such as its canopy cover, number of trees or greenness. Ground far from any building counts too.</li>
@@ -1050,21 +1077,21 @@
 <li><strong>Share of its buildings</strong>: tested at each building, then counted, such as the percentage meeting 3-30-300.</li>
 </ul>
 <p>For Buildings, the list follows the rule: The rule, 3 · Trees, 30 · Canopy, 300 · Parks, The building.</p>
-<p>The counts behind a percentage (tested, passed, failed, unknown) and the bounds of a canopy figure are not in the list. Click an area or a building and open <strong>More figures</strong> to see them. Clicking the map under Satellite shows every index at that spot.</p>
+<p>The counts behind a percentage (buildings that meet it, do not meet it, or have no data) and the bounds of a canopy figure are not in the list. Click an area or a building and open <strong>More figures</strong> to see them. Clicking the map under Satellite shows every index at that spot.</p>
 <h3 id="colours">Colours<a class="headerlink" href="#colours" title="Permanent link">&para;</a></h3>
-<p>The legend shows the classes and a histogram; drag across it to show only part of the range. Rule results are drawn as a gradient of the value they test (trees nearby, canopy, distance to a park, or how many of the three parts are met) with the pass and fail counts beside it; switch to <strong>Pass / fail</strong> for two colours.</p>
-<p><strong>Colours and classes</strong> holds the palette (ColorBrewer, viridis, magma, cividis; reversible) and the classes: quantile, equal interval, natural breaks, logarithmic, continuous by rank, or <strong>rule threshold</strong>, which splits the colours at 3 trees, 30 % or 300 m.</p>
+<p>The legend shows the classes and a histogram; drag across it to show only part of the range. Rule results are drawn as a gradient of the value they test (trees nearby, canopy, distance to a park, or how many of the three parts are met) with how many buildings meet it beside them; switch to <strong>Yes / no</strong> for two colours.</p>
+<p><strong>Colours and classes</strong> holds the palette (ColorBrewer, viridis, magma, cividis; reversible) and the classes: quantile, equal interval, natural breaks, logarithmic, continuous by rank, or <strong>rule threshold</strong>, which splits the colours at 3 trees, 30% or 300 m.</p>
 <h3 id="map-layers">Map layers<a class="headerlink" href="#map-layers" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Basemap</strong> (no keys needed): OpenStreetMap, OpenFreeMap Positron or Liberty, Esri World Imagery (Esri's terms expect an ArcGIS account beyond light non-commercial use), Sentinel-2 imagery (EOX, non-commercial), or none.</li>
-<li><strong>Parks</strong>: those counted for the 300 m are solid, smaller ones (under <code>park_min_area_ha</code>) dashed. Click one for its name and area.</li>
+<li><strong>Parks</strong>: those counted for the 300 m are solid, the others (too small, or of a kind that does not count) dashed. Click one for its name and area.</li>
 <li><strong>Trees</strong> from <code>data.trees_dir</code>, drawn to scale, or as dots when only points are available.</li>
 <li><strong>Boundary lines</strong> of any number of levels at once, for example ward borders over an H3 grid.</li>
 </ul>
 <p>The card in the top-right corner sums up the study area: buildings, trees, parks counted, canopy cover (total canopy ÷ total measured area), medians, and the share of buildings meeting 3, 30, 300 and all three. When Merge kept both ways of counting the 3, it shows the rule for trees nearby and for trees in view.</p>
 <p>The browser remembers your choices for each study area. Set <code>columns.geo_level_labels</code> and <code>columns.geo_level_names</code> to show levels and areas by name.</p>
 <h2 id="the-map-store">The map store<a class="headerlink" href="#the-map-store" title="Permanent link">&para;</a></h2>
-<p>Merge is optional: module CSVs are read directly when its parquets are missing. The first start builds <code>database/viz.duckdb</code> (geometry reprojected and indexed, statistics precomputed), and later starts reuse it until an output changes; <code>--rebuild</code> forces a rebuild and <code>--no-trees</code> skips the tree layer. Buildings and trees appear from zoom 14 (a view about 3.5 km across), which keeps whole-city datasets responsive; zoomed further out, show units instead.</p>
+<p>Merge is optional: module CSVs are read directly when its parquets are missing. The first start builds <code>database/viz.duckdb</code> (geometry reprojected and indexed, statistics precomputed), and later starts reuse it until an output changes; <code>--rebuild</code> forces a rebuild and <code>--no-trees</code> skips the tree layer. Buildings and trees appear from zoom 14 (a view about 3.5 km across), which keeps whole-city datasets responsive; zoomed further out, show areas instead.</p>
 <p>The server listens on <code>127.0.0.1:8765</code> by default (<code>--host</code>, <code>--port</code> and <code>--log_level</code> override these). On a remote machine, forward the port (<code>ssh -L 8765:localhost:8765 host</code>) and pass <code>--no-browser</code>. DuckDB downloads its spatial extension on first use; set <code>VERDANCE_DUCKDB_EXTENSIONS=/some/dir</code> if your home directory is full or read-only.</p>
 <h2 id="output-layout">Output layout<a class="headerlink" href="#output-layout" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>&lt;output.base_dir&gt;/
@@ -1081,7 +1108,7 @@
 ├── T30_h3_9/, Tree_count_h3_9/, Spectral_h3_9/   same, per grid cell (runs with --dggs h3 --dggs_resolution 9)
 └── database/      parquet cache + consolidated outputs
     ├── chm_cache/                   ← download cache (unless data.chm_cache_dir or VERDANCE_CACHE_DIR is set)
-    ├── meta_canopy/, gee_canopy/    ← cached binary canopy masks for Meta / GEE canopy runs
+    ├── meta_canopy/, gee_canopy/    ← cached binary canopy masks for Meta / Earth Engine canopy runs
     ├── building_heights_&lt;key&gt;.parquet ← one height per building (Heights; per-source caches in heights/)
     ├── context_buildings.parquet    ← footprints in the context_buffer ring (remote building sources)
     ├── spectral_raster.tif          ← satellite indices at 10 m (Spectral)

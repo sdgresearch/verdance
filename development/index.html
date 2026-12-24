@@ -565,6 +565,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#languages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Languages
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Languages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#words" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -902,6 +930,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#languages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Languages
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Languages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#words" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -956,6 +1012,101 @@ verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </
 verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>/tmp/verdance_synth/config.yaml<span class="w"> </span>-p<span class="w"> </span>Merge<span class="w"> </span>--t3_buffers<span class="w"> </span><span class="m">50</span>
 </code></pre></div>
 <p>The other scripts in <code>scripts/</code> prepare inputs for particular cities and evaluate tree segmentation and building heights against reference data.</p>
+<h2 id="languages">Languages<a class="headerlink" href="#languages" title="Permanent link">&para;</a></h2>
+<p>The dashboard's texts are in <code>src/verdance/viz/locales/</code>, one JSON file per language with
+the same keys in the same order. <code>en.json</code> is the original.</p>
+<ul>
+<li><strong>To correct a translation</strong>, edit its text and keep every <code>{placeholder}</code>. Nothing has to
+  be rebuilt: restart <code>verdance viz</code> and reload the page.</li>
+<li><strong>To add a language</strong>, save a translated copy of <code>en.json</code> under the language's code
+  (<code>de.json</code>), with its <code>language.name</code> in the language itself. The menu lists every file
+  in the folder.</li>
+<li><strong>To add a text</strong>, add its key to every file.</li>
+</ul>
+<p>Write whole sentences: a sentence put together from pieces cannot be translated. Write counts
+as "Buildings: 12", which needs no plural. The characters <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code> and <code>"</code> are not
+allowed. <code>tests/test_viz_texts.py</code> checks all of this, and the browser tests open every view
+in every language.</p>
+<h3 id="words">Words<a class="headerlink" href="#words" title="Permanent link">&para;</a></h3>
+<p>One word for one thing, in the dashboard, the commands, the report and these pages:</p>
+<!-- words -->
+
+<table>
+<thead>
+<tr>
+<th>Write</th>
+<th>For</th>
+<th>Not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>area</td>
+<td>one census area or grid cell</td>
+<td>unit</td>
+</tr>
+<tr>
+<td>region</td>
+<td>what a module processes in one go (<code>--geo_level</code>)</td>
+<td>geo code</td>
+</tr>
+<tr>
+<td>part of the rule</td>
+<td>the 3, the 30 or the 300</td>
+<td>criterion</td>
+</tr>
+<tr>
+<td>meets, does not meet</td>
+<td>a result</td>
+<td>passes, fails</td>
+</tr>
+<tr>
+<td>with a result</td>
+<td>could be checked</td>
+<td>evaluated</td>
+</tr>
+<tr>
+<td>no data</td>
+<td>could not be checked (in the dashboard)</td>
+<td>unknown</td>
+</tr>
+<tr>
+<td>in view, nearby</td>
+<td>the two ways to count the 3</td>
+<td>visible, proximity</td>
+</tr>
+<tr>
+<td>canopy cover</td>
+<td>the share of ground under tree crowns</td>
+<td>tree cover</td>
+</tr>
+<tr>
+<td>average</td>
+<td>the mean, in the dashboard</td>
+<td>mean</td>
+</tr>
+<tr>
+<td>dashboard</td>
+<td>what <code>verdance viz</code> opens</td>
+<td>map viewer</td>
+</tr>
+<tr>
+<td>Earth Engine</td>
+<td>Google Earth Engine, after its first mention</td>
+<td>GEE</td>
+</tr>
+<tr>
+<td>30%</td>
+<td>a percentage</td>
+<td>30 %, with a space</td>
+</tr>
+</tbody>
+</table>
+<!-- /words -->
+
+<p>Names of options, columns and settings keep their spelling (<code>--rule_t3_metric proximity</code>,
+<code>evaluated_meets_3</code>). The assessment keeps the usual statistical terms, such as pass rate and
+user's accuracy. <code>tests/test_wording.py</code> looks for the words that are easy to spot.</p>
 <h2 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h2>
 <p>The site at <a href="https://sdgresearch.github.io/verdance/">https://sdgresearch.github.io/verdance/</a> is built with MkDocs Material from
 <code>docs/</code>. The config and API references are generated from the source by mkdocstrings, so

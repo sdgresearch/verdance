@@ -953,16 +953,16 @@ states that every home should:</p>
 <ol>
 <li><strong>See at least 3 trees</strong> — the number of trees within a buffer of each building
    (<strong>T3</strong>), or the number visible from its windows (<strong>Visibility</strong>),</li>
-<li><strong>Sit in a neighbourhood with at least 30 % canopy cover</strong> (<strong>T30</strong>),</li>
+<li><strong>Sit in a neighbourhood with at least 30% canopy cover</strong> (<strong>T30</strong>),</li>
 <li><strong>Be within 300 m of a public green space</strong> (<strong>T300</strong>).</li>
 </ol>
-<p>verdance computes each metric per building and per census unit from standard geospatial
+<p>verdance computes each metric per building and per census area from standard geospatial
 inputs — or from global open data (Overture Maps, OpenStreetMap, the Meta/WRI canopy
 height model) where local data is missing — evaluates the rule for every building,
 merges everything into one analysis-ready table, and serves an interactive map of the
-results.</p>
+results, in English, Spanish, French, Italian or Portuguese.</p>
 <p>Every figure it publishes carries the evidence behind it: the count each percentage is
-over, whether a criterion was measured or merely absent, and — where dwelling counts
+over, whether a part of the rule was measured or merely absent, and — where dwelling counts
 exist — the same rule counted in homes rather than in buildings.</p>
 <hr />
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
@@ -973,7 +973,7 @@ exist — the same rule counted in homes rather than in buildings.</p>
 image.</p>
 <h2 id="a-city-in-one-config-file">A city in one config file<a class="headerlink" href="#a-city-in-one-config-file" title="Permanent link">&para;</a></h2>
 <p>A study area is described by one YAML file. The smallest useful config needs only census
-boundaries of your own — one polygon per unit, with a column for each level of the
+boundaries of your own — one polygon per area, with a column for each level of the
 hierarchy — and takes everything else from global open data:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># mycity.yaml</span>
 <span class="nt">study_area_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MyCity</span>
@@ -1008,8 +1008,8 @@ verdance<span class="w"> </span>viz<span class="w"> </span>-c<span class="w"> </
 </code></pre></div>
 <p>The results are <code>database/T3_30_300_buildings.parquet</code> (one row per building, with
 <code>meets_3</code>, <code>meets_30</code>, <code>meets_300</code> and <code>meets_3_30_300</code>, each beside the status of the
-module that produced it) and <code>database/T3_30_300_spectral.parquet</code> (one row per unit,
-with the share of buildings meeting each criterion and the counts that share is over).</p>
+module that produced it) and <code>database/T3_30_300_spectral.parquet</code> (one row per area,
+with the share of buildings meeting each part of the rule and the counts that share is over).</p>
 <p>A pass rate hides how much of the city it rests on and which of the rule's open settings
 produced it. <a href="assessment/">Assessing a run</a> covers both: <code>verdance assess</code> needs no
 field data to report how far those settings move the answer, and with reference

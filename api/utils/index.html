@@ -1391,6 +1391,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#verdance.viz.catalog.GRID_NAME" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GRID_NAME
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#verdance.viz.catalog.Metric" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2372,6 +2383,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#verdance.viz.catalog.GRID_NAME" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GRID_NAME
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#verdance.viz.catalog.Metric" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2778,7 +2800,7 @@
 
 
 <h1 id="utilities">Utilities<a class="headerlink" href="#utilities" title="Permanent link">&para;</a></h1>
-<p>Spark and Sedona setup, caching, run manifests, and the interactive map viewer.</p>
+<p>Spark and Sedona setup, caching, run manifests, and the interactive dashboard.</p>
 <h2 id="spark-and-sedona">Spark and Sedona<a class="headerlink" href="#spark-and-sedona" title="Permanent link">&para;</a></h2>
 
 
@@ -6492,6 +6514,28 @@ has run. Nothing here touches DuckDB.</p>
 
 
 
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="verdance.viz.catalog.GRID_NAME" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">GRID_NAME</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="s1">&#39;|&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">SYSTEM_NAMES</span><span class="p">)</span><span class="si">}</span><span class="s2">)_(</span><span class="se">\\</span><span class="s2">d+)&quot;</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#verdance.viz.catalog.GRID_NAME" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>A grid layer's name, such as <code>h3_9</code>: the system and its resolution.</p>
+
+    </div>
+
+</div>
+
 
 
 <div class="doc doc-object doc-class">
@@ -6514,6 +6558,8 @@ has run. Nothing here touches DuckDB.</p>
 
 
         <p>One mappable column. <code>better</code> says which end of the ramp is the good (dark) end.</p>
+<p>It holds facts only: what a metric is called and how it is explained depends
+on the reader's language (see <code>explain</code>).</p>
 
 
 
@@ -6537,20 +6583,22 @@ has run. Nothing here touches DuckDB.</p>
 <span class="normal">56</span>
 <span class="normal">57</span>
 <span class="normal">58</span>
-<span class="normal">59</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="normal">59</span>
+<span class="normal">60</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Metric</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;One mappable column. `better` says which end of the ramp is the good (dark) end.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;One mappable column. `better` says which end of the ramp is the good (dark) end.</span>
+
+<span class="sd">    It holds facts only: what a metric is called and how it is explained depends</span>
+<span class="sd">    on the reader&#39;s language (see `explain`).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">module</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># count, percent, distance, boolean, index, value</span>
     <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">better</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># &quot;high&quot;, &quot;low&quot; or None</span>
     <span class="c1"># for a rule flag: the metric it tests, which the map shows as a gradient around the threshold</span>
     <span class="n">gradient</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="c1"># one-line explanation shown under the metric, when the label is not enough</span>
-    <span class="n">note</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 </code></pre></div></td></tr></table></div>
               </details>
 
@@ -6605,8 +6653,7 @@ has run. Nothing here touches DuckDB.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/viz/catalog.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">62</span>
-<span class="normal">63</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">63</span>
 <span class="normal">64</span>
 <span class="normal">65</span>
 <span class="normal">66</span>
@@ -6626,7 +6673,8 @@ has run. Nothing here touches DuckDB.</p>
 <span class="normal">80</span>
 <span class="normal">81</span>
 <span class="normal">82</span>
-<span class="normal">83</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="normal">83</span>
+<span class="normal">84</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Source</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;A table of metrics keyed on one column: a parquet file or a CSV glob.&quot;&quot;&quot;</span>
 
@@ -6724,8 +6772,7 @@ has run. Nothing here touches DuckDB.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/viz/catalog.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">86</span>
-<span class="normal">87</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">87</span>
 <span class="normal">88</span>
 <span class="normal">89</span>
 <span class="normal">90</span>
@@ -6734,12 +6781,13 @@ has run. Nothing here touches DuckDB.</p>
 <span class="normal">93</span>
 <span class="normal">94</span>
 <span class="normal">95</span>
-<span class="normal">96</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="normal">96</span>
+<span class="normal">97</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">UnitLayer</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;An aggregation geography: a census level or a DGGS grid.&quot;&quot;&quot;</span>
 
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>  <span class="c1"># code column, e.g. LSOA21CD or h3_9</span>
-    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>  <span class="c1"># from the study&#39;s settings; None for a grid, which is named in the reader&#39;s language</span>
     <span class="n">boundaries</span><span class="p">:</span> <span class="n">Path</span>
     <span class="n">overlay</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span>  <span class="c1"># building_id -&gt; code lookup, for building averages</span>
     <span class="n">sources</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Source</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
@@ -6799,15 +6847,15 @@ has run. Nothing here touches DuckDB.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/viz/catalog.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 99</span>
-<span class="normal">100</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">100</span>
 <span class="normal">101</span>
 <span class="normal">102</span>
 <span class="normal">103</span>
 <span class="normal">104</span>
 <span class="normal">105</span>
 <span class="normal">106</span>
-<span class="normal">107</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="normal">107</span>
+<span class="normal">108</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">TreeSource</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Tree crown files backing the map, with the columns holding height and area.&quot;&quot;&quot;</span>
     <span class="n">paths</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span>
@@ -6870,13 +6918,13 @@ has run. Nothing here touches DuckDB.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/viz/catalog.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">110</span>
-<span class="normal">111</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">111</span>
 <span class="normal">112</span>
 <span class="normal">113</span>
 <span class="normal">114</span>
 <span class="normal">115</span>
-<span class="normal">116</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="normal">116</span>
+<span class="normal">117</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">ParkSource</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Park polygons backing the map, and the filter criteria T300 applied.&quot;&quot;&quot;</span>
     <span class="n">path</span><span class="p">:</span> <span class="n">Path</span>
@@ -6937,8 +6985,7 @@ has run. Nothing here touches DuckDB.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>src/verdance/viz/catalog.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">119</span>
-<span class="normal">120</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">120</span>
 <span class="normal">121</span>
 <span class="normal">122</span>
 <span class="normal">123</span>
@@ -6974,7 +7021,8 @@ has run. Nothing here touches DuckDB.</p>
 <span class="normal">153</span>
 <span class="normal">154</span>
 <span class="normal">155</span>
-<span class="normal">156</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="normal">156</span>
+<span class="normal">157</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Catalog</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Everything the map viewer needs to find and interpret one study area&#39;s outputs.&quot;&quot;&quot;</span>
     <span class="n">study_area_name</span><span class="p">:</span> <span class="nb">str</span>
@@ -7113,8 +7161,7 @@ has run. Nothing here touches DuckDB.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/viz/catalog.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">140</span>
-<span class="normal">141</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">141</span>
 <span class="normal">142</span>
 <span class="normal">143</span>
 <span class="normal">144</span>
@@ -7129,7 +7176,8 @@ has run. Nothing here touches DuckDB.</p>
 <span class="normal">153</span>
 <span class="normal">154</span>
 <span class="normal">155</span>
-<span class="normal">156</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">fingerprint_paths</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]:</span>
+<span class="normal">156</span>
+<span class="normal">157</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">fingerprint_paths</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Path</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Every input file the viz store is built from, for staleness checks.&quot;&quot;&quot;</span>
     <span class="n">paths</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">buildings</span><span class="p">]</span> <span class="o">+</span> <span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">parks</span><span class="o">.</span><span class="n">path</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">parks</span> <span class="k">else</span> <span class="p">[])</span>
     <span class="k">for</span> <span class="n">src</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">building_sources</span> <span class="o">+</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">unit_layers</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">u</span><span class="o">.</span><span class="n">sources</span><span class="p">]:</span>
@@ -7165,22 +7213,21 @@ has run. Nothing here touches DuckDB.</p>
 
 
 <h3 id="verdance.viz.catalog.describe" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">describe</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">t3_metric</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">describe</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span></code>
 
 <a href="#verdance.viz.catalog.describe" class="headerlink" title="Permanent link">&para;</a></h3>
 
 
     <div class="doc doc-contents ">
 
-        <p>Metric metadata inferred from its column name (rule thresholds, which end is good).</p>
-<p><code>mean_&lt;metric&gt;</code> (a building metric averaged per unit) inherits its metric's
+        <p>A metric's facts inferred from its column name (kind, rule threshold, which end is good).</p>
+<p><code>mean_&lt;metric&gt;</code> (a building metric averaged per area) inherits its metric's
 kind and threshold.</p>
 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/viz/catalog.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">159</span>
-<span class="normal">160</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">160</span>
 <span class="normal">161</span>
 <span class="normal">162</span>
 <span class="normal">163</span>
@@ -7220,140 +7267,47 @@ kind and threshold.</p>
 <span class="normal">197</span>
 <span class="normal">198</span>
 <span class="normal">199</span>
-<span class="normal">200</span>
-<span class="normal">201</span>
-<span class="normal">202</span>
-<span class="normal">203</span>
-<span class="normal">204</span>
-<span class="normal">205</span>
-<span class="normal">206</span>
-<span class="normal">207</span>
-<span class="normal">208</span>
-<span class="normal">209</span>
-<span class="normal">210</span>
-<span class="normal">211</span>
-<span class="normal">212</span>
-<span class="normal">213</span>
-<span class="normal">214</span>
-<span class="normal">215</span>
-<span class="normal">216</span>
-<span class="normal">217</span>
-<span class="normal">218</span>
-<span class="normal">219</span>
-<span class="normal">220</span>
-<span class="normal">221</span>
-<span class="normal">222</span>
-<span class="normal">223</span>
-<span class="normal">224</span>
-<span class="normal">225</span>
-<span class="normal">226</span>
-<span class="normal">227</span>
-<span class="normal">228</span>
-<span class="normal">229</span>
-<span class="normal">230</span>
-<span class="normal">231</span>
-<span class="normal">232</span>
-<span class="normal">233</span>
-<span class="normal">234</span>
-<span class="normal">235</span>
-<span class="normal">236</span>
-<span class="normal">237</span>
-<span class="normal">238</span>
-<span class="normal">239</span>
-<span class="normal">240</span>
-<span class="normal">241</span>
-<span class="normal">242</span>
-<span class="normal">243</span>
-<span class="normal">244</span>
-<span class="normal">245</span>
-<span class="normal">246</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">module</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">t3_metric</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Metric</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Metric metadata inferred from its column name (rule thresholds, which end is good).</span>
+<span class="normal">200</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">module</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Metric</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;A metric&#39;s facts inferred from its column name (kind, rule threshold, which end is good).</span>
 
-<span class="sd">    `mean_&lt;metric&gt;` (a building metric averaged per unit) inherits its metric&#39;s</span>
+<span class="sd">    `mean_&lt;metric&gt;` (a building metric averaged per area) inherits its metric&#39;s</span>
 <span class="sd">    kind and threshold.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;mean_&quot;</span><span class="p">):</span>
-        <span class="n">m</span> <span class="o">=</span> <span class="n">describe</span><span class="p">(</span><span class="n">name</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">&quot;mean_&quot;</span><span class="p">):],</span> <span class="n">module</span><span class="p">,</span> <span class="n">t3_metric</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">replace</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Mean &quot;</span> <span class="o">+</span> <span class="n">m</span><span class="o">.</span><span class="n">label</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">+</span> <span class="n">m</span><span class="o">.</span><span class="n">label</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
-    <span class="n">base</span> <span class="o">=</span> <span class="n">name</span>
-    <span class="n">label</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">,</span> <span class="s2">&quot; &quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">base</span> <span class="ow">in</span> <span class="n">RULE_FLAGS</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">_rule_label</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">t3_metric</span><span class="p">),</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Rule&quot;</span><span class="p">,</span> <span class="s2">&quot;boolean&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">,</span>
-                      <span class="n">note</span><span class="o">=</span><span class="n">_rule_note</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">t3_metric</span><span class="p">))</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">m</span> <span class="o">:=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">rf</span><span class="s2">&quot;pct_(</span><span class="si">{</span><span class="s1">&#39;|&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">WEIGHT_UNITS</span><span class="p">)</span><span class="si">}</span><span class="s2">)_(meets_\w+)&quot;</span><span class="p">,</span> <span class="n">base</span><span class="p">))</span> <span class="ow">and</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="ow">in</span> <span class="n">RULE_FLAGS</span><span class="p">:</span>
-        <span class="n">unit</span><span class="p">,</span> <span class="n">flag</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-        <span class="n">criterion</span> <span class="o">=</span> <span class="n">_rule_label</span><span class="p">(</span><span class="n">flag</span><span class="p">,</span> <span class="n">t3_metric</span><span class="p">)</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">&quot;Meets &quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span>
-            <span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;% of </span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2"> meeting </span><span class="si">{</span><span class="n">criterion</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Rule&quot;</span><span class="p">,</span> <span class="s2">&quot;percent&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">,</span>
-            <span class="n">note</span><span class="o">=</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Weighted by each building&#39;s </span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2"> count, so a block of flats counts for as many as it &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;holds. Over the </span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2"> of buildings where this criterion is known &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;(`evaluated_</span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">flag</span><span class="si">}</span><span class="s2">`); buildings with no count are in none of it &quot;</span>
-                <span class="s2">&quot;(`unweighted_buildings`). &quot;</span> <span class="o">+</span> <span class="p">(</span><span class="n">_rule_note</span><span class="p">(</span><span class="n">flag</span><span class="p">,</span> <span class="n">t3_metric</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
-            <span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span>
-        <span class="p">)</span>
-    <span class="k">if</span> <span class="p">(</span><span class="n">m</span> <span class="o">:=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;pct_(meets_\w+)&quot;</span><span class="p">,</span> <span class="n">base</span><span class="p">))</span> <span class="ow">and</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="ow">in</span> <span class="n">RULE_FLAGS</span><span class="p">:</span>
-        <span class="n">criterion</span> <span class="o">=</span> <span class="n">_rule_label</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">t3_metric</span><span class="p">)</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s2">&quot;Meets &quot;</span><span class="p">)</span>
-        <span class="c1"># &quot;% of buildings&quot; named the wrong denominator. The mean skips nulls, so</span>
-        <span class="c1"># it is the share of buildings where the criterion is *known* — a</span>
-        <span class="c1"># district whose T3 run failed reports the rate of the buildings that</span>
-        <span class="c1"># survived, not of the district. Saying which is the point of plan</span>
-        <span class="c1"># item 1; the counts are published beside it in the unit table.</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;% of evaluated buildings meeting </span><span class="si">{</span><span class="n">criterion</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Rule&quot;</span><span class="p">,</span> <span class="s2">&quot;percent&quot;</span><span class="p">,</span>
-                      <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="n">_denominator_note</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)))</span>
-    <span class="k">if</span> <span class="n">m</span> <span class="o">:=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;tree_count_(\d+)m&quot;</span><span class="p">,</span> <span class="n">base</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Trees within </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2"> m&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;T3&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="n">RULE_MIN_TREES</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">base</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;distance_euclidean&quot;</span><span class="p">,</span> <span class="s2">&quot;park_distance_euclidean&quot;</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;Park distance, straight line (m)&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;T300&quot;</span><span class="p">,</span> <span class="s2">&quot;distance&quot;</span><span class="p">,</span> <span class="n">RULE_MAX_DISTANCE</span><span class="p">,</span> <span class="s2">&quot;low&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">base</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;distance_manhattan&quot;</span><span class="p">,</span> <span class="s2">&quot;park_distance_manhattan&quot;</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;Park distance, road network (m)&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;T300&quot;</span><span class="p">,</span> <span class="s2">&quot;distance&quot;</span><span class="p">,</span> <span class="n">RULE_MAX_DISTANCE</span><span class="p">,</span> <span class="s2">&quot;low&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">base</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;distance_water&quot;</span><span class="p">,</span> <span class="s2">&quot;water_distance&quot;</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;Water distance (m)&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;T300&quot;</span><span class="p">,</span> <span class="s2">&quot;distance&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;low&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">base</span> <span class="o">==</span> <span class="s2">&quot;canopy_cover&quot;</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;Canopy cover (%)&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;T30&quot;</span><span class="p">,</span> <span class="s2">&quot;percent&quot;</span><span class="p">,</span> <span class="n">RULE_MIN_CANOPY</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">base</span> <span class="o">==</span> <span class="s2">&quot;unit_canopy_cover&quot;</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;Canopy cover of the building&#39;s unit (%)&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Rule&quot;</span><span class="p">,</span> <span class="s2">&quot;percent&quot;</span><span class="p">,</span> <span class="n">RULE_MIN_CANOPY</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">base</span> <span class="o">==</span> <span class="n">CRITERIA_MET</span><span class="p">:</span>
-        <span class="n">how</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;, 3 = </span><span class="si">{</span><span class="n">T3_METRIC_LABELS</span><span class="p">[</span><span class="n">t3_metric</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="n">t3_metric</span> <span class="ow">in</span> <span class="n">T3_METRIC_LABELS</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;3-30-300 criteria met (of 3)</span><span class="si">{</span><span class="n">how</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Rule&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">m</span> <span class="o">:=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">rf</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">CRITERIA_MET</span><span class="si">}</span><span class="s2">_(</span><span class="si">{</span><span class="s1">&#39;|&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">T3_METRICS</span><span class="p">)</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">,</span> <span class="n">base</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;3-30-300 criteria met (of 3), 3 = </span><span class="si">{</span><span class="n">T3_METRIC_LABELS</span><span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Rule&quot;</span><span class="p">,</span>
-                      <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">m</span> <span class="o">:=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;building_canopy_cover_(\d+)m&quot;</span><span class="p">,</span> <span class="n">base</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Canopy cover within </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2"> m (%)&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;T30_buildings&quot;</span><span class="p">,</span> <span class="s2">&quot;percent&quot;</span><span class="p">,</span> <span class="n">RULE_MIN_CANOPY</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">m</span> <span class="o">:=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;visible_trees_(\d+)m&quot;</span><span class="p">,</span> <span class="n">base</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Trees visible within </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2"> m&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Visibility&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="n">RULE_MIN_TREES</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">,</span>
-                      <span class="n">note</span><span class="o">=</span><span class="n">VISIBILITY_NOTE</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">m</span> <span class="o">:=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;visible_trees_ground_(\d+)m&quot;</span><span class="p">,</span> <span class="n">base</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Trees visible from the ground floor within </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2"> m&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Visibility&quot;</span><span class="p">,</span>
-                      <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="n">RULE_MIN_TREES</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">&quot;As trees visible, but from ground-floor windows only.&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">m</span> <span class="o">:=</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;share_visible_(\d+)m&quot;</span><span class="p">,</span> <span class="n">base</span><span class="p">):</span>
-        <span class="n">how</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;Over all building-tree pairs in the area.&quot;</span> <span class="k">if</span> <span class="n">module</span> <span class="o">==</span> <span class="s2">&quot;Merge&quot;</span>
-               <span class="k">else</span> <span class="s2">&quot;Buildings with no tree within the buffer have no value.&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Trees within </span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2"> m that are in view (%)&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Visibility&quot;</span><span class="p">,</span> <span class="s2">&quot;percent&quot;</span><span class="p">,</span>
-                      <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">,</span> <span class="n">note</span><span class="o">=</span><span class="s2">&quot;Of the trees within the buffer, the share some window sees; the rest are &quot;</span>
-                      <span class="sa">f</span><span class="s2">&quot;hidden by buildings, other trees or terrain. </span><span class="si">{</span><span class="n">how</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">base</span> <span class="o">==</span> <span class="s2">&quot;building_height&quot;</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;Building height (m)&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Heights&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span>
-                      <span class="n">note</span><span class="o">=</span><span class="s2">&quot;From the heights chain (first source with a valid height); used for Visibility&#39;s floors.&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">base</span> <span class="o">==</span> <span class="s2">&quot;clear_observations&quot;</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span>
-            <span class="n">name</span><span class="p">,</span> <span class="s2">&quot;Clear satellite observations&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Spectral&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">,</span>
-            <span class="n">note</span><span class="o">=</span><span class="s2">&quot;How many cloud-free and shadow-free observations the unit&#39;s spectral indices were measured &quot;</span>
-                 <span class="s2">&quot;from, as the median over its pixels. Zero means the unit was never seen clear in the &quot;</span>
-                 <span class="s2">&quot;window, so its indices are unknown rather than low. Aggregated to a region as its &quot;</span>
-                 <span class="s2">&quot;lowest unit, not its mean.&quot;</span><span class="p">,</span>
-        <span class="p">)</span>
-    <span class="k">if</span> <span class="n">base</span> <span class="o">==</span> <span class="s2">&quot;n_buildings&quot;</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;Buildings in unit&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Other&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">base</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;total_trees&quot;</span><span class="p">,</span> <span class="s2">&quot;tree_count&quot;</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;Trees in unit&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Tree_count&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">base</span> <span class="o">==</span> <span class="s2">&quot;NDVI&quot;</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;Greenness (NDVI)&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Spectral&quot;</span><span class="p">,</span> <span class="s2">&quot;index&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">base</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;NDWI&quot;</span><span class="p">,</span> <span class="s2">&quot;NDBI&quot;</span><span class="p">):</span>
-        <span class="n">what</span> <span class="o">=</span> <span class="s2">&quot;Open water&quot;</span> <span class="k">if</span> <span class="n">base</span> <span class="o">==</span> <span class="s2">&quot;NDWI&quot;</span> <span class="k">else</span> <span class="s2">&quot;Built-up ground&quot;</span>
-        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Spectral&quot;</span><span class="p">,</span> <span class="s2">&quot;index&quot;</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Other&quot;</span><span class="p">,</span> <span class="s2">&quot;index&quot;</span> <span class="k">if</span> <span class="n">module</span> <span class="o">==</span> <span class="s2">&quot;Spectral&quot;</span> <span class="k">else</span> <span class="s2">&quot;value&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">replace</span><span class="p">(</span><span class="n">describe</span><span class="p">(</span><span class="n">name</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="s2">&quot;mean_&quot;</span><span class="p">):],</span> <span class="n">module</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">RULE_FLAGS</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Rule&quot;</span><span class="p">,</span> <span class="s2">&quot;boolean&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">rf</span><span class="s2">&quot;pct_((</span><span class="si">{</span><span class="s1">&#39;|&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">WEIGHT_UNITS</span><span class="p">)</span><span class="si">}</span><span class="s2">)_)?(</span><span class="si">{</span><span class="s1">&#39;|&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">RULE_FLAGS</span><span class="p">)</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Rule&quot;</span><span class="p">,</span> <span class="s2">&quot;percent&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">rf</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">CRITERIA_MET</span><span class="si">}</span><span class="s2">(_(</span><span class="si">{</span><span class="s1">&#39;|&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">T3_METRICS</span><span class="p">)</span><span class="si">}</span><span class="s2">))?&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Rule&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;tree_count_\d+m&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;T3&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="n">RULE_MIN_TREES</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;visible_trees(_ground)?_\d+m&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Visibility&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="n">RULE_MIN_TREES</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;share_visible_\d+m&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Visibility&quot;</span><span class="p">,</span> <span class="s2">&quot;percent&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;canopy_cover&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;T30&quot;</span><span class="p">,</span> <span class="s2">&quot;percent&quot;</span><span class="p">,</span> <span class="n">RULE_MIN_CANOPY</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;unit_canopy_cover&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Rule&quot;</span><span class="p">,</span> <span class="s2">&quot;percent&quot;</span><span class="p">,</span> <span class="n">RULE_MIN_CANOPY</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;building_canopy_cover_\d+m&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;T30_buildings&quot;</span><span class="p">,</span> <span class="s2">&quot;percent&quot;</span><span class="p">,</span> <span class="n">RULE_MIN_CANOPY</span><span class="p">,</span> <span class="s2">&quot;high&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;distance_euclidean&quot;</span><span class="p">,</span> <span class="s2">&quot;park_distance_euclidean&quot;</span><span class="p">,</span> <span class="s2">&quot;distance_manhattan&quot;</span><span class="p">,</span> <span class="s2">&quot;park_distance_manhattan&quot;</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;T300&quot;</span><span class="p">,</span> <span class="s2">&quot;distance&quot;</span><span class="p">,</span> <span class="n">RULE_MAX_DISTANCE</span><span class="p">,</span> <span class="s2">&quot;low&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;distance_water&quot;</span><span class="p">,</span> <span class="s2">&quot;water_distance&quot;</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;T300&quot;</span><span class="p">,</span> <span class="s2">&quot;distance&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;low&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;building_height&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Heights&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;clear_observations&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Spectral&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;n_buildings&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Other&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;total_trees&quot;</span><span class="p">,</span> <span class="s2">&quot;tree_count&quot;</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Tree_count&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;NDVI&quot;</span><span class="p">,</span> <span class="s2">&quot;NDWI&quot;</span><span class="p">,</span> <span class="s2">&quot;NDBI&quot;</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Spectral&quot;</span><span class="p">,</span> <span class="s2">&quot;index&quot;</span><span class="p">,</span> <span class="n">better</span><span class="o">=</span><span class="s2">&quot;high&quot;</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;NDVI&quot;</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Metric</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">module</span> <span class="ow">or</span> <span class="s2">&quot;Other&quot;</span><span class="p">,</span> <span class="s2">&quot;index&quot;</span> <span class="k">if</span> <span class="n">module</span> <span class="o">==</span> <span class="s2">&quot;Spectral&quot;</span> <span class="k">else</span> <span class="s2">&quot;value&quot;</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -7376,31 +7330,31 @@ kind and threshold.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/viz/catalog.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">629</span>
-<span class="normal">630</span>
-<span class="normal">631</span>
-<span class="normal">632</span>
-<span class="normal">633</span>
-<span class="normal">634</span>
-<span class="normal">635</span>
-<span class="normal">636</span>
-<span class="normal">637</span>
-<span class="normal">638</span>
-<span class="normal">639</span>
-<span class="normal">640</span>
-<span class="normal">641</span>
-<span class="normal">642</span>
-<span class="normal">643</span>
-<span class="normal">644</span>
-<span class="normal">645</span>
-<span class="normal">646</span>
-<span class="normal">647</span>
-<span class="normal">648</span>
-<span class="normal">649</span>
-<span class="normal">650</span>
-<span class="normal">651</span>
-<span class="normal">652</span>
-<span class="normal">653</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">build_catalog</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Catalog</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">529</span>
+<span class="normal">530</span>
+<span class="normal">531</span>
+<span class="normal">532</span>
+<span class="normal">533</span>
+<span class="normal">534</span>
+<span class="normal">535</span>
+<span class="normal">536</span>
+<span class="normal">537</span>
+<span class="normal">538</span>
+<span class="normal">539</span>
+<span class="normal">540</span>
+<span class="normal">541</span>
+<span class="normal">542</span>
+<span class="normal">543</span>
+<span class="normal">544</span>
+<span class="normal">545</span>
+<span class="normal">546</span>
+<span class="normal">547</span>
+<span class="normal">548</span>
+<span class="normal">549</span>
+<span class="normal">550</span>
+<span class="normal">551</span>
+<span class="normal">552</span>
+<span class="normal">553</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">build_catalog</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Catalog</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Inspect `&lt;output.base_dir&gt;` and list every layer and metric that can be mapped.&quot;&quot;&quot;</span>
     <span class="n">base</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">base_dir</span><span class="p">)</span>
     <span class="n">db</span> <span class="o">=</span> <span class="n">base</span> <span class="o">/</span> <span class="s2">&quot;database&quot;</span>
@@ -7833,8 +7787,7 @@ computed for the study area as a whole (see _study_canopy).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/viz/store.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">565</span>
-<span class="normal">566</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">566</span>
 <span class="normal">567</span>
 <span class="normal">568</span>
 <span class="normal">569</span>
@@ -7875,7 +7828,8 @@ computed for the study area as a whole (see _study_canopy).</p>
 <span class="normal">604</span>
 <span class="normal">605</span>
 <span class="normal">606</span>
-<span class="normal">607</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">study_summary</span><span class="p">(</span><span class="n">con</span><span class="p">:</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">DuckDBPyConnection</span><span class="p">,</span> <span class="n">catalog</span><span class="p">:</span> <span class="n">Catalog</span><span class="p">,</span> <span class="n">layers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">trees</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">parks</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="normal">607</span>
+<span class="normal">608</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">study_summary</span><span class="p">(</span><span class="n">con</span><span class="p">:</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">DuckDBPyConnection</span><span class="p">,</span> <span class="n">catalog</span><span class="p">:</span> <span class="n">Catalog</span><span class="p">,</span> <span class="n">layers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">trees</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">parks</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Whole-study-area figures for the dashboard&#39;s summary card.</span>
 
 <span class="sd">    Rule criteria are counted over buildings; medians use the metric each</span>
@@ -7940,7 +7894,9 @@ computed for the study area as a whole (see _study_canopy).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/viz/store.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">683</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">681</span>
+<span class="normal">682</span>
+<span class="normal">683</span>
 <span class="normal">684</span>
 <span class="normal">685</span>
 <span class="normal">686</span>
@@ -8021,25 +7977,25 @@ computed for the study area as a whole (see _study_canopy).</p>
     <span class="n">con</span> <span class="o">=</span> <span class="n">connect</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
     <span class="n">ok</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;viz: loading buildings and building metrics&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;dashboard: loading buildings and building figures&quot;</span><span class="p">)</span>
         <span class="n">building_metrics</span> <span class="o">=</span> <span class="n">_build_buildings</span><span class="p">(</span><span class="n">con</span><span class="p">,</span> <span class="n">catalog</span><span class="p">)</span>
-        <span class="n">layers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;buildings&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Buildings&quot;</span><span class="p">,</span> <span class="s2">&quot;table&quot;</span><span class="p">:</span> <span class="s2">&quot;buildings&quot;</span><span class="p">,</span> <span class="s2">&quot;metrics&quot;</span><span class="p">:</span> <span class="n">building_metrics</span><span class="p">}}</span>
+        <span class="n">layers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;buildings&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">&quot;table&quot;</span><span class="p">:</span> <span class="s2">&quot;buildings&quot;</span><span class="p">,</span> <span class="s2">&quot;metrics&quot;</span><span class="p">:</span> <span class="n">building_metrics</span><span class="p">}}</span>
         <span class="k">for</span> <span class="n">layer</span> <span class="ow">in</span> <span class="n">catalog</span><span class="o">.</span><span class="n">unit_layers</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;viz: loading unit layer </span><span class="si">{</span><span class="n">layer</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;dashboard: loading area layer </span><span class="si">{</span><span class="n">layer</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
             <span class="n">metrics</span> <span class="o">=</span> <span class="n">_build_units</span><span class="p">(</span><span class="n">con</span><span class="p">,</span> <span class="n">catalog</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="n">building_metrics</span><span class="p">)</span>
             <span class="n">layers</span><span class="p">[</span><span class="n">layer</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="n">layer</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="s2">&quot;table&quot;</span><span class="p">:</span> <span class="n">unit_table</span><span class="p">(</span><span class="n">layer</span><span class="o">.</span><span class="n">name</span><span class="p">),</span> <span class="s2">&quot;metrics&quot;</span><span class="p">:</span> <span class="n">metrics</span><span class="p">}</span>
 
         <span class="n">parks</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">catalog</span><span class="o">.</span><span class="n">parks</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;viz: loading parks&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;dashboard: loading parks&quot;</span><span class="p">)</span>
             <span class="n">parks</span> <span class="o">=</span> <span class="n">_build_parks</span><span class="p">(</span><span class="n">con</span><span class="p">,</span> <span class="n">catalog</span><span class="p">)</span>
 
         <span class="n">trees</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">include_trees</span> <span class="ow">and</span> <span class="n">catalog</span><span class="o">.</span><span class="n">trees</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;viz: loading trees from </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">trees</span><span class="o">.</span><span class="n">paths</span><span class="p">)</span><span class="si">}</span><span class="s2"> file(s)&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;dashboard: loading trees from </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">catalog</span><span class="o">.</span><span class="n">trees</span><span class="o">.</span><span class="n">paths</span><span class="p">)</span><span class="si">}</span><span class="s2"> file(s)&quot;</span><span class="p">)</span>
             <span class="n">trees</span> <span class="o">=</span> <span class="n">_build_trees</span><span class="p">(</span><span class="n">con</span><span class="p">,</span> <span class="n">catalog</span><span class="p">)</span>
 
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;viz: computing metric statistics&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;dashboard: computing the statistics&quot;</span><span class="p">)</span>
         <span class="n">con</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;CREATE TABLE metric_stats (layer VARCHAR, metric VARCHAR, stats JSON)&quot;</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">info</span> <span class="ow">in</span> <span class="n">layers</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">info</span><span class="p">[</span><span class="s2">&quot;metrics&quot;</span><span class="p">]:</span>
@@ -8047,7 +8003,7 @@ computed for the study area as a whole (see _study_canopy).</p>
 
         <span class="n">satellite</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">catalog</span><span class="o">.</span><span class="n">satellite</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;viz: loading the satellite raster&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;dashboard: loading the satellite raster&quot;</span><span class="p">)</span>
             <span class="n">bands</span> <span class="o">=</span> <span class="n">_load_satellite</span><span class="p">(</span><span class="n">con</span><span class="p">,</span> <span class="n">catalog</span><span class="o">.</span><span class="n">satellite</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">bands</span><span class="p">:</span>
                 <span class="n">con</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;INSERT INTO metric_stats VALUES (?, ?, ?)&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">SATELLITE</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">_dumps_json</span><span class="p">(</span><span class="n">metric_stats</span><span class="p">(</span><span class="n">con</span><span class="p">,</span> <span class="n">SATELLITE</span><span class="p">,</span> <span class="n">m</span><span class="p">))])</span>
@@ -8064,6 +8020,8 @@ computed for the study area as a whole (see _study_canopy).</p>
         <span class="n">meta</span> <span class="o">=</span> <span class="p">{</span>
             <span class="s2">&quot;fingerprint&quot;</span><span class="p">:</span> <span class="n">fingerprint</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="n">include_trees</span><span class="p">),</span>
             <span class="s2">&quot;study_area_name&quot;</span><span class="p">:</span> <span class="n">catalog</span><span class="o">.</span><span class="n">study_area_name</span><span class="p">,</span>
+            <span class="s2">&quot;t3_metric&quot;</span><span class="p">:</span> <span class="n">catalog</span><span class="o">.</span><span class="n">t3_metric</span><span class="p">,</span>
+            <span class="s2">&quot;spectral&quot;</span><span class="p">:</span> <span class="n">catalog</span><span class="o">.</span><span class="n">spectral</span><span class="p">,</span>
             <span class="s2">&quot;bounds&quot;</span><span class="p">:</span> <span class="n">_lonlat_bounds</span><span class="p">(</span><span class="n">con</span><span class="p">),</span>
             <span class="s2">&quot;layers&quot;</span><span class="p">:</span> <span class="p">{</span>
                 <span class="n">name</span><span class="p">:</span> <span class="n">info</span> <span class="o">|</span> <span class="p">{</span><span class="s2">&quot;metrics&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">_metric_meta</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">module_of</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">),</span> <span class="n">catalog</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">info</span><span class="p">[</span><span class="s2">&quot;metrics&quot;</span><span class="p">])</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">info</span><span class="p">[</span><span class="s2">&quot;metrics&quot;</span><span class="p">]]}</span>
@@ -8107,9 +8065,9 @@ computed for the study area as a whole (see _study_canopy).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/viz/store.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">774</span>
-<span class="normal">775</span>
-<span class="normal">776</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read_meta</span><span class="p">(</span><span class="n">con</span><span class="p">:</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">DuckDBPyConnection</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">771</span>
+<span class="normal">772</span>
+<span class="normal">773</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read_meta</span><span class="p">(</span><span class="n">con</span><span class="p">:</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">DuckDBPyConnection</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The store&#39;s metadata table, decoded from JSON.&quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">con</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;SELECT key, value FROM meta&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()}</span>
 </code></pre></div></td></tr></table></div>
@@ -8134,7 +8092,10 @@ computed for the study area as a whole (see _study_canopy).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/viz/store.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">779</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">776</span>
+<span class="normal">777</span>
+<span class="normal">778</span>
+<span class="normal">779</span>
 <span class="normal">780</span>
 <span class="normal">781</span>
 <span class="normal">782</span>
@@ -8149,10 +8110,7 @@ computed for the study area as a whole (see _study_canopy).</p>
 <span class="normal">791</span>
 <span class="normal">792</span>
 <span class="normal">793</span>
-<span class="normal">794</span>
-<span class="normal">795</span>
-<span class="normal">796</span>
-<span class="normal">797</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ensure_store</span><span class="p">(</span><span class="n">catalog</span><span class="p">:</span> <span class="n">Catalog</span><span class="p">,</span> <span class="n">rebuild</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">include_trees</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="normal">794</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">ensure_store</span><span class="p">(</span><span class="n">catalog</span><span class="p">:</span> <span class="n">Catalog</span><span class="p">,</span> <span class="n">rebuild</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">include_trees</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Path to an up-to-date viz.duckdb, building it when missing, stale or forced.&quot;&quot;&quot;</span>
     <span class="n">path</span> <span class="o">=</span> <span class="n">catalog</span><span class="o">.</span><span class="n">base_dir</span> <span class="o">/</span> <span class="s2">&quot;database&quot;</span> <span class="o">/</span> <span class="s2">&quot;viz.duckdb&quot;</span>
     <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">rebuild</span><span class="p">:</span>
@@ -8163,13 +8121,13 @@ computed for the study area as a whole (see _study_canopy).</p>
             <span class="k">finally</span><span class="p">:</span>
                 <span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
             <span class="k">if</span> <span class="n">current</span> <span class="o">==</span> <span class="n">fingerprint</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="n">include_trees</span><span class="p">):</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;viz: using cached store </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;dashboard: using cached store </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
                 <span class="k">return</span> <span class="n">path</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;viz: outputs changed since the store was built — rebuilding&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;dashboard: outputs changed since the store was built — rebuilding&quot;</span><span class="p">)</span>
         <span class="k">except</span> <span class="p">(</span><span class="n">duckdb</span><span class="o">.</span><span class="n">Error</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;viz: unreadable store (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">) — rebuilding&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;dashboard: unreadable store (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">) — rebuilding&quot;</span><span class="p">)</span>
     <span class="n">build_store</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">include_trees</span><span class="p">)</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;viz: store written to </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;dashboard: store written to </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">path</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -8736,7 +8694,7 @@ constants so DuckDB's zone maps skip row groups of the Hilbert-sorted tables.</p
   <summary>Routes</summary>
   <p>/                                 index.html
 /static/<file>                    front-end assets
-/api/catalog                      layers, metrics, bounds, tree availability
+/api/catalog?lang=es-CO,en        layers, metrics, bounds and texts, in the first language there is
 /api/stats/<layer>/<metric>       legend stats (breaks, histogram)
 /api/feature/<layer>/<id>         all attributes of one building or unit
 /api/pixel/<lon>/<lat>            every satellite value at one place
@@ -8779,25 +8737,7 @@ constants so DuckDB's zone maps skip row groups of the Hilbert-sorted tables.</p
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/viz/server.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 56</span>
-<span class="normal"> 57</span>
-<span class="normal"> 58</span>
-<span class="normal"> 59</span>
-<span class="normal"> 60</span>
-<span class="normal"> 61</span>
-<span class="normal"> 62</span>
-<span class="normal"> 63</span>
-<span class="normal"> 64</span>
-<span class="normal"> 65</span>
-<span class="normal"> 66</span>
-<span class="normal"> 67</span>
-<span class="normal"> 68</span>
-<span class="normal"> 69</span>
-<span class="normal"> 70</span>
-<span class="normal"> 71</span>
-<span class="normal"> 72</span>
-<span class="normal"> 73</span>
-<span class="normal"> 74</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 74</span>
 <span class="normal"> 75</span>
 <span class="normal"> 76</span>
 <span class="normal"> 77</span>
@@ -8867,15 +8807,34 @@ constants so DuckDB's zone maps skip row groups of the Hilbert-sorted tables.</p
 <span class="normal">141</span>
 <span class="normal">142</span>
 <span class="normal">143</span>
-<span class="normal">144</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">make_handler</span><span class="p">(</span><span class="n">store</span><span class="p">:</span> <span class="n">TileStore</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="n">BaseHTTPRequestHandler</span><span class="p">]:</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">make_handler</span><span class="p">(</span><span class="n">store</span><span class="p">:</span> <span class="n">TileStore</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="n">BaseHTTPRequestHandler</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Create a request handler class bound to `store`.&quot;&quot;&quot;</span>
-    <span class="n">catalog</span> <span class="o">=</span> <span class="n">_dumps_json</span><span class="p">(</span><span class="n">_catalog_payload</span><span class="p">(</span><span class="n">store</span><span class="p">))</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+    <span class="n">catalogs</span> <span class="o">=</span> <span class="p">{</span><span class="n">language</span><span class="p">:</span> <span class="n">_dumps_json</span><span class="p">(</span><span class="n">_catalog_payload</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">language</span><span class="p">))</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span> <span class="k">for</span> <span class="n">language</span> <span class="ow">in</span> <span class="n">LANGUAGES</span><span class="p">}</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Handler</span><span class="p">(</span><span class="n">BaseHTTPRequestHandler</span><span class="p">):</span>
         <span class="n">server_version</span> <span class="o">=</span> <span class="s2">&quot;verdance-viz&quot;</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">log_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fmt</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>  <span class="c1"># route access logs through loguru at debug level</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;viz: &quot;</span> <span class="o">+</span> <span class="n">fmt</span> <span class="o">%</span> <span class="n">args</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;dashboard: &quot;</span> <span class="o">+</span> <span class="n">fmt</span> <span class="o">%</span> <span class="n">args</span><span class="p">)</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">_send</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">status</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">body</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">ctype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;application/json&quot;</span><span class="p">,</span> <span class="n">extra</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">send_response</span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
@@ -8910,7 +8869,8 @@ constants so DuckDB's zone maps skip row groups of the Hilbert-sorted tables.</p
                     <span class="n">values</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">raster</span><span class="o">.</span><span class="n">pixel</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span> <span class="k">if</span> <span class="n">store</span><span class="o">.</span><span class="n">raster</span> <span class="k">else</span> <span class="kc">None</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">_json</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="k">if</span> <span class="n">values</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_send</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
                 <span class="k">elif</span> <span class="n">raw_path</span> <span class="o">==</span> <span class="s2">&quot;/api/catalog&quot;</span><span class="p">:</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">_send</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="n">catalog</span><span class="p">)</span>
+                    <span class="n">wanted</span> <span class="o">=</span> <span class="n">parse_qs</span><span class="p">(</span><span class="n">query</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lang&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;&quot;</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_send</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="n">catalogs</span><span class="p">[</span><span class="n">pick_language</span><span class="p">(</span><span class="n">wanted</span><span class="p">)])</span>
                 <span class="k">elif</span> <span class="n">m</span> <span class="o">:=</span> <span class="n">_STATS</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">raw_path</span><span class="p">):</span>
                     <span class="n">layer</span><span class="p">,</span> <span class="n">metric</span> <span class="o">=</span> <span class="p">(</span><span class="n">unquote</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">groups</span><span class="p">())</span>
                     <span class="n">stats</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="n">metric</span><span class="p">)</span>
@@ -8930,7 +8890,7 @@ constants so DuckDB's zone maps skip row groups of the Hilbert-sorted tables.</p
             <span class="k">except</span> <span class="p">(</span><span class="ne">BrokenPipeError</span><span class="p">,</span> <span class="ne">ConnectionResetError</span><span class="p">,</span> <span class="ne">ConnectionAbortedError</span><span class="p">):</span>
                 <span class="k">pass</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>  <span class="c1"># keep serving other requests</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;viz: error serving </span><span class="si">{</span><span class="n">raw_path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;dashboard: error serving </span><span class="si">{</span><span class="n">raw_path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_send</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">_tile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layer</span><span class="p">,</span> <span class="n">metric</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
@@ -8978,36 +8938,36 @@ constants so DuckDB's zone maps skip row groups of the Hilbert-sorted tables.</p
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/viz/server.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">147</span>
-<span class="normal">148</span>
-<span class="normal">149</span>
-<span class="normal">150</span>
-<span class="normal">151</span>
-<span class="normal">152</span>
-<span class="normal">153</span>
-<span class="normal">154</span>
-<span class="normal">155</span>
-<span class="normal">156</span>
-<span class="normal">157</span>
-<span class="normal">158</span>
-<span class="normal">159</span>
-<span class="normal">160</span>
-<span class="normal">161</span>
-<span class="normal">162</span>
-<span class="normal">163</span>
-<span class="normal">164</span>
-<span class="normal">165</span>
-<span class="normal">166</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">166</span>
 <span class="normal">167</span>
 <span class="normal">168</span>
 <span class="normal">169</span>
-<span class="normal">170</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">serve</span><span class="p">(</span><span class="n">store</span><span class="p">:</span> <span class="n">TileStore</span><span class="p">,</span> <span class="n">host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;127.0.0.1&quot;</span><span class="p">,</span> <span class="n">port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8765</span><span class="p">,</span> <span class="n">open_browser</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">serve</span><span class="p">(</span><span class="n">store</span><span class="p">:</span> <span class="n">TileStore</span><span class="p">,</span> <span class="n">host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;127.0.0.1&quot;</span><span class="p">,</span> <span class="n">port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8765</span><span class="p">,</span> <span class="n">open_browser</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Serve the dashboard until interrupted.&quot;&quot;&quot;</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">httpd</span> <span class="o">=</span> <span class="n">ThreadingHTTPServer</span><span class="p">((</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="p">),</span> <span class="n">make_handler</span><span class="p">(</span><span class="n">store</span><span class="p">))</span>
     <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;viz: cannot bind </span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">port</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">) — choose another with --port, or --port 0 to auto-pick a free one&quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;dashboard: cannot bind </span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">port</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">) — choose another with --port, or --port 0 to auto-pick a free one&quot;</span>
         <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
     <span class="n">httpd</span><span class="o">.</span><span class="n">daemon_threads</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">url</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;http://</span><span class="si">{</span><span class="s1">&#39;localhost&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">host</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;127.0.0.1&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;0.0.0.0&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">host</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">httpd</span><span class="o">.</span><span class="n">server_address</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">/&quot;</span>
@@ -9019,7 +8979,7 @@ constants so DuckDB's zone maps skip row groups of the Hilbert-sorted tables.</p
     <span class="k">try</span><span class="p">:</span>
         <span class="n">httpd</span><span class="o">.</span><span class="n">serve_forever</span><span class="p">()</span>
     <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;viz: stopped&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;dashboard: stopped&quot;</span><span class="p">)</span>
     <span class="k">finally</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">timer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">timer</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>

@@ -2131,7 +2131,7 @@
 
 <h1 id="pipeline">Pipeline<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h1>
 <p>Reading the configured inputs into Spark, laying out the outputs, and the discrete
-global grid backends that can replace census units.</p>
+global grid backends that can replace census areas.</p>
 <h2 id="input-loading-and-output-layout">Input loading and output layout<a class="headerlink" href="#input-loading-and-output-layout" title="Permanent link">&para;</a></h2>
 
 
@@ -3317,7 +3317,7 @@ what the published coverage figure is for.</p>
         <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">known</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2"> buildings (</span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">known</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">total</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> %) have a </span><span class="si">{</span><span class="n">w</span><span class="o">.</span><span class="n">unit</span><span class="si">}</span><span class="s2"> count, &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">known</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2"> buildings (</span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">known</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">total</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%) have a </span><span class="si">{</span><span class="n">w</span><span class="o">.</span><span class="n">unit</span><span class="si">}</span><span class="s2"> count, &quot;</span>
             <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="n">WEIGHT_COLUMN</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">w</span><span class="o">.</span><span class="n">unit</span><span class="si">}</span><span class="s2"> in all&quot;</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="n">out</span>
@@ -4972,8 +4972,8 @@ national grid, an equal-area projection and a UTM zone are judged alike.</p>
         <span class="k">return</span> <span class="p">[(</span>
             <span class="s2">&quot;warning&quot;</span><span class="p">,</span>
             <span class="sa">f</span><span class="s2">&quot;crs </span><span class="si">{</span><span class="n">cfg</span><span class="o">.</span><span class="n">crs</span><span class="si">}</span><span class="s2"> distorts this study area: a kilometre measures &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">distortion</span><span class="p">[</span><span class="s1">&#39;east&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2"> % east / </span><span class="si">{</span><span class="n">distortion</span><span class="p">[</span><span class="s1">&#39;north&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2"> % north and a square &quot;</span>
-            <span class="sa">f</span><span class="s2">&quot;kilometre </span><span class="si">{</span><span class="n">distortion</span><span class="p">[</span><span class="s1">&#39;area&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2"> %, so the rule&#39;s 300 m and 30 % are measured on a &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">distortion</span><span class="p">[</span><span class="s1">&#39;east&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">% east / </span><span class="si">{</span><span class="n">distortion</span><span class="p">[</span><span class="s1">&#39;north&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">% north and a square &quot;</span>
+            <span class="sa">f</span><span class="s2">&quot;kilometre </span><span class="si">{</span><span class="n">distortion</span><span class="p">[</span><span class="s1">&#39;area&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">%, so the rule&#39;s 300 m and 30% are measured on a &quot;</span>
             <span class="s2">&quot;stretched ruler. Use the local UTM zone or national grid.&quot;</span><span class="p">,</span>
         <span class="p">)]</span>
     <span class="k">return</span> <span class="p">[]</span>

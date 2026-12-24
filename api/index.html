@@ -911,7 +911,7 @@ importable directly from the top-level package:</p>
 
 <span class="n">cfg</span> <span class="o">=</span> <span class="n">verdance</span><span class="o">.</span><span class="n">load_config</span><span class="p">(</span><span class="s2">&quot;mycity.yaml&quot;</span><span class="p">)</span>
 <span class="n">verdance</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="s2">&quot;T3&quot;</span><span class="p">,</span> <span class="n">buffer</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>                   <span class="c1"># writes T3 CSVs, returns {geo_code: DataFrame | None}</span>
-<span class="n">merged</span> <span class="o">=</span> <span class="n">verdance</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="s2">&quot;Merge&quot;</span><span class="p">,</span> <span class="n">t3_buffers</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">])</span> <span class="c1"># consolidates and returns the merged unit table</span>
+<span class="n">merged</span> <span class="o">=</span> <span class="n">verdance</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="s2">&quot;Merge&quot;</span><span class="p">,</span> <span class="n">t3_buffers</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">])</span> <span class="c1"># consolidates and returns the merged area table</span>
 </code></pre></div>
 <p>They are imported lazily, so <code>import verdance</code> — to read <code>verdance.__version__</code>, say —
 does not pull in PySpark and the rest of the stack.</p>
@@ -1701,7 +1701,7 @@ stage directly.</p>
 <li><a href="pipeline/">Pipeline</a> — input loading, output layout and the DGGS backends</li>
 <li><a href="data-sources/">Data sources</a> — OSM, Overture, Open Buildings, building heights, terrain</li>
 <li><a href="optional/">Optional modules</a> — canopy sources, spectral indices, tree segmentation, visibility</li>
-<li><a href="utils/">Utilities</a> — Spark/Sedona setup, caching, run manifests and the map viewer</li>
+<li><a href="utils/">Utilities</a> — Spark/Sedona setup, caching, run manifests and the dashboard</li>
 </ul>
 
 

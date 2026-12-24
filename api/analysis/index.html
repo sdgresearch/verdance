@@ -1010,15 +1010,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tree_count-trees-per-unit" class="md-nav__link">
+  <a href="#tree_count-trees-per-area" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tree_count — trees per unit
+        Tree_count — trees per area
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Tree_count — trees per unit">
+    <nav class="md-nav" aria-label="Tree_count — trees per area">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1998,15 +1998,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tree_count-trees-per-unit" class="md-nav__link">
+  <a href="#tree_count-trees-per-area" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tree_count — trees per unit
+        Tree_count — trees per area
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Tree_count — trees per unit">
+    <nav class="md-nav" aria-label="Tree_count — trees per area">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3232,7 +3232,7 @@ that mistake into an error rather than an out-of-memory kill.</p>
             <span class="p">)</span>
         <span class="k">if</span> <span class="n">ram</span> <span class="ow">and</span> <span class="n">est_bytes</span> <span class="o">&gt;</span> <span class="n">ram</span> <span class="o">/</span> <span class="mi">2</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;CHM mosaic for this unit is ~</span><span class="si">{</span><span class="n">est_bytes</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="o">**</span><span class="mi">30</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> GB against </span><span class="si">{</span><span class="n">ram</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="o">**</span><span class="mi">30</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> GB &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;CHM mosaic for this region is ~</span><span class="si">{</span><span class="n">est_bytes</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="o">**</span><span class="mi">30</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> GB against </span><span class="si">{</span><span class="n">ram</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="o">**</span><span class="mi">30</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> GB &quot;</span>
                 <span class="s2">&quot;of RAM; reprojection may double it. Consider a finer geo_level.&quot;</span>
             <span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
@@ -6016,7 +6016,7 @@ DataFrame, the cached CSV when overwrite is False, or None on error.</p>
 
     </div>
 
-</div><h2 id="tree_count-trees-per-unit">Tree_count — trees per unit<a class="headerlink" href="#tree_count-trees-per-unit" title="Permanent link">&para;</a></h2>
+</div><h2 id="tree_count-trees-per-area">Tree_count — trees per area<a class="headerlink" href="#tree_count-trees-per-area" title="Permanent link">&para;</a></h2>
 
 
 <div class="doc doc-object doc-module">
@@ -7248,7 +7248,7 @@ unattempted.</p>
             <span class="c1"># No output for this criterion at all; evaluate_rule leaves its flag</span>
             <span class="c1"># null, and the status says why rather than leaving a bare null.</span>
             <span class="n">df</span><span class="p">[</span><span class="n">status_col</span><span class="p">]</span> <span class="o">=</span> <span class="n">INCOMPLETE</span>
-            <span class="n">df</span><span class="p">[</span><span class="n">evidence_col</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;no </span><span class="si">{</span><span class="n">source</span><span class="o">.</span><span class="n">process</span><span class="si">}</span><span class="s2"> output for this criterion&quot;</span>
+            <span class="n">df</span><span class="p">[</span><span class="n">evidence_col</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;no </span><span class="si">{</span><span class="n">source</span><span class="o">.</span><span class="n">process</span><span class="si">}</span><span class="s2"> output for this part of the rule&quot;</span>
             <span class="k">continue</span>
 
         <span class="n">module_dir</span> <span class="o">=</span> <span class="n">dirs</span><span class="p">[</span><span class="n">source</span><span class="o">.</span><span class="n">process</span><span class="p">]</span>
@@ -7628,8 +7628,8 @@ and the evidence names the two ends and the share of the area behind them.</p>
     <span class="n">df</span><span class="p">[</span><span class="n">status_col</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">status_col</span><span class="p">]</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">straddles</span><span class="p">,</span> <span class="n">INCOMPLETE</span><span class="p">)</span>
     <span class="n">df</span><span class="p">[</span><span class="n">evidence_col</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">evidence_col</span><span class="p">]</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">straddles</span><span class="p">,</span> <span class="n">reason</span><span class="p">)</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">straddles</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> buildings have a canopy measurement that cannot settle the 30 % &quot;</span>
-        <span class="s2">&quot;criterion: too little of the area was observed, or crowns have no recorded height. meets_30 is left unknown for them&quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">straddles</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> buildings have a canopy measurement that cannot settle the 30: &quot;</span>
+        <span class="s2">&quot;too little of the area was observed, or crowns have no recorded height. meets_30 is left unknown for them&quot;</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">df</span>
 </code></pre></div></td></tr></table></div>
@@ -7987,7 +7987,7 @@ are not the same measurement.</p>
     <span class="n">df</span><span class="p">[</span><span class="n">LOCAL_TARGET_FLAG</span><span class="p">]</span> <span class="o">=</span> <span class="n">flag</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
         <span class="sa">f</span><span class="s2">&quot;local_target &#39;</span><span class="si">{</span><span class="n">target</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;: </span><span class="si">{</span><span class="nb">int</span><span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="n">LOCAL_TARGET_FLAG</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> of &quot;</span>  <span class="c1"># noqa: E712</span>
-        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">LOCAL_TARGET_FLAG</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> evaluated buildings meet it &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">LOCAL_TARGET_FLAG</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> buildings with a result meet it &quot;</span>
         <span class="s2">&quot;(reported beside the rule, not inside it)&quot;</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">df</span>
@@ -8986,10 +8986,10 @@ distance, straight-line (<code>euclidean</code>, the WHO guideline) or road
         <span class="n">compliance_sdf</span> <span class="o">=</span> <span class="n">sedona</span><span class="o">.</span><span class="n">createDataFrame</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span>
     <span class="n">compliance_sdf</span><span class="o">.</span><span class="n">createOrReplaceTempView</span><span class="p">(</span><span class="s2">&quot;compliance_agg&quot;</span><span class="p">)</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;3-30-300 rule: 3 = </span><span class="si">{</span><span class="s1">&#39;trees visible within&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">rule_t3_metric</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;visibility&#39;</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;T3 trees within&#39;</span><span class="si">}</span><span class="s2"> &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;3-30-300 rule: 3 = </span><span class="si">{</span><span class="s1">&#39;trees in view within&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">rule_t3_metric</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;visibility&#39;</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;T3 trees within&#39;</span><span class="si">}</span><span class="s2"> &quot;</span>
         <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">rule_t3_buffer</span><span class="si">}</span><span class="s2">m, 30 = &quot;</span>
-        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;sub-geo unit canopy&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">rule_t30_buffer</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="sa">f</span><span class="s1">&#39;T30_buildings </span><span class="si">{</span><span class="n">rule_t30_buffer</span><span class="si">}</span><span class="s1">m&#39;</span><span class="si">}</span><span class="s2">, &quot;</span>
-        <span class="sa">f</span><span class="s2">&quot;300 = </span><span class="si">{</span><span class="n">rule_distance</span><span class="si">}</span><span class="s2"> distance; </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">evaluated</span><span class="p">[</span><span class="s1">&#39;meets_3_30_300&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">evaluated</span><span class="p">)</span><span class="si">}</span><span class="s2"> buildings pass&quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;canopy of the census area&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">rule_t30_buffer</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="sa">f</span><span class="s1">&#39;T30_buildings </span><span class="si">{</span><span class="n">rule_t30_buffer</span><span class="si">}</span><span class="s1">m&#39;</span><span class="si">}</span><span class="s2">, &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;300 = </span><span class="si">{</span><span class="n">rule_distance</span><span class="si">}</span><span class="s2"> distance; </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">evaluated</span><span class="p">[</span><span class="s1">&#39;meets_3_30_300&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">evaluated</span><span class="p">)</span><span class="si">}</span><span class="s2"> buildings meet it&quot;</span>
     <span class="p">)</span>
     <span class="k">return</span> <span class="n">compliance_sdf</span>
 </code></pre></div></td></tr></table></div>
@@ -9389,16 +9389,16 @@ partial one over consistent ones.</p>
             <span class="n">worst</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">outcome</span><span class="p">[</span><span class="s2">&quot;unknown&quot;</span><span class="p">],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">outcome</span><span class="p">[</span><span class="s2">&quot;unknown&quot;</span><span class="p">][</span><span class="n">c</span><span class="p">])</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">&quot;Merge completed with unmeasured buildings — </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> records the detail. &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;Worst criterion </span><span class="si">{</span><span class="n">worst</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">outcome</span><span class="p">[</span><span class="s1">&#39;unknown&#39;</span><span class="p">][</span><span class="n">worst</span><span class="p">]</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">outcome</span><span class="p">[</span><span class="s1">&#39;eligible_buildings&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;buildings unknown, across </span><span class="si">{</span><span class="n">outcome</span><span class="p">[</span><span class="s1">&#39;units_with_unknowns&#39;</span><span class="p">][</span><span class="n">worst</span><span class="p">]</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">outcome</span><span class="p">[</span><span class="s1">&#39;units&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> units. &quot;</span>
-                <span class="s2">&quot;Percentages in the merged table are over evaluated buildings, not eligible ones.&quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;Worst part of the rule </span><span class="si">{</span><span class="n">worst</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">outcome</span><span class="p">[</span><span class="s1">&#39;unknown&#39;</span><span class="p">][</span><span class="n">worst</span><span class="p">]</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">outcome</span><span class="p">[</span><span class="s1">&#39;eligible_buildings&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;buildings unknown, across </span><span class="si">{</span><span class="n">outcome</span><span class="p">[</span><span class="s1">&#39;units_with_unknowns&#39;</span><span class="p">][</span><span class="n">worst</span><span class="p">]</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">outcome</span><span class="p">[</span><span class="s1">&#39;units&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> areas. &quot;</span>
+                <span class="s2">&quot;Percentages in the merged table are over buildings with a result, not eligible ones.&quot;</span>
             <span class="p">)</span>
         <span class="k">elif</span> <span class="n">outcome</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;weighted_unknown&quot;</span><span class="p">):</span>
             <span class="n">worst</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">outcome</span><span class="p">[</span><span class="s2">&quot;weighted_unknown&quot;</span><span class="p">],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">outcome</span><span class="p">[</span><span class="s2">&quot;weighted_unknown&quot;</span><span class="p">][</span><span class="n">c</span><span class="p">])</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;Merge completed with unmeasured weighted units — </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> records the detail. &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;Worst criterion </span><span class="si">{</span><span class="n">worst</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">outcome</span><span class="p">[</span><span class="s1">&#39;weighted_unknown&#39;</span><span class="p">][</span><span class="n">worst</span><span class="p">]</span><span class="si">}</span><span class="s2"> unknown across &quot;</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">outcome</span><span class="p">[</span><span class="s1">&#39;weighted_units_with_unknowns&#39;</span><span class="p">][</span><span class="n">worst</span><span class="p">]</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">outcome</span><span class="p">[</span><span class="s1">&#39;units&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> units.&quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;Merge completed with unmeasured dwellings or residents — </span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> records the detail. &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;Worst part of the rule </span><span class="si">{</span><span class="n">worst</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">outcome</span><span class="p">[</span><span class="s1">&#39;weighted_unknown&#39;</span><span class="p">][</span><span class="n">worst</span><span class="p">]</span><span class="si">}</span><span class="s2"> unknown across &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">outcome</span><span class="p">[</span><span class="s1">&#39;weighted_units_with_unknowns&#39;</span><span class="p">][</span><span class="n">worst</span><span class="p">]</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">outcome</span><span class="p">[</span><span class="s1">&#39;units&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> areas.&quot;</span>
             <span class="p">)</span>
     <span class="k">return</span> <span class="n">outcome</span>
 </code></pre></div></td></tr></table></div>
@@ -10047,7 +10047,7 @@ rejecting duplicates in <code>t3_300</code> removed for T3 and T300.</p>
         <span class="k">return</span>
     <span class="n">named</span> <span class="o">=</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> duplicate ids)&quot;</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">culprits</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s2">&quot;a building appears more than once in: </span><span class="si">{</span><span class="n">named</span><span class="si">}</span><span class="s2">. Unit averages would double-weight those buildings &quot;</span>
+        <span class="sa">f</span><span class="s2">&quot;a building appears more than once in: </span><span class="si">{</span><span class="n">named</span><span class="si">}</span><span class="s2">. Area averages would double-weight those buildings &quot;</span>
         <span class="s2">&quot;while the per-building output collapses them. Check for per-region CSVs from two different &quot;</span>
         <span class="s2">&quot;--geo_level runs left in the same module directory, then re-run the merge.&quot;</span>
     <span class="p">)</span>
@@ -10507,7 +10507,7 @@ licence exists to prevent.</p>
         <span class="n">partial</span> <span class="o">=</span> <span class="n">total</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">result_df</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;tree_count_complete&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">partial</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">partial</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> units have trees counted in only part of them, because Tree_count did not &quot;</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">partial</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> areas have trees counted in only part of them, because Tree_count did not &quot;</span>
                 <span class="s2">&quot;finish the rest. total_trees is left unknown there; total_trees_min holds the partial count.&quot;</span>
             <span class="p">)</span>
         <span class="n">total</span> <span class="o">=</span> <span class="n">total</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">partial</span><span class="p">)</span>
@@ -10724,8 +10724,8 @@ finished nothing.</p>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">status</span><span class="o">.</span><span class="n">geo_level</span> <span class="ow">or</span> <span class="n">status</span><span class="o">.</span><span class="n">geo_level</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">boundary_cols</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">&quot;Tree_count recorded geo_level=</span><span class="si">{</span><span class="n">status</span><span class="o">.</span><span class="n">geo_level</span><span class="si">!r}</span><span class="s2">, which is not a column of the boundaries. &quot;</span>
-            <span class="s2">&quot;Units absent from its output are filled with total_trees = 0 as before, because the regions it &quot;</span>
-            <span class="s2">&quot;finished cannot be matched to units.&quot;</span>
+            <span class="s2">&quot;Areas absent from its output are filled with total_trees = 0 as before, because the regions it &quot;</span>
+            <span class="s2">&quot;finished cannot be matched to areas.&quot;</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span>
     <span class="n">codes</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>

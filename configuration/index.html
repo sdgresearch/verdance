@@ -4364,14 +4364,14 @@ name, before Spark starts (<code>T300 cannot run: this config does not set …</
 <code>verdance validate</code> lists which processes the config is ready for and what each of the
 others still wants.</p>
 <ul>
-<li><strong>Census boundaries</strong> (required, always a file) — one polygon per unit of the <em>finest</em>
+<li><strong>Census boundaries</strong> (required, always a file) — one polygon per area of the <em>finest</em>
   geography, with a column for every level of the hierarchy (e.g. district and tract
   codes). They define the study area, including where remote layers are fetched.</li>
 <li><strong>Buildings</strong> — footprint polygons with a unique id column (<code>columns.building_id</code>).
   Instead of a file, <code>data.buildings</code> also accepts <code>osm</code> (OpenStreetMap; <code>height</code> and
   <code>building:levels</code> tags are kept where mapped), <code>overture</code> (Overture Maps, global;
   <code>height</code> and <code>num_floors</code> are kept but sparse outside major cities), or
-  <code>open_buildings</code> (Google Open Buildings v3 via GEE, needs <code>gee_project</code>; no heights,
+  <code>open_buildings</code> (Google Open Buildings v3 via Earth Engine, needs <code>gee_project</code>; no heights,
   and covers Africa, South/Southeast Asia and Latin America &amp; the Caribbean only —
   <strong>not</strong> Europe or North America). Visibility also needs building heights, which the
   <code>Heights</code> process attaches from global datasets when the footprints have none — see
@@ -4385,12 +4385,12 @@ others still wants.</p>
   <code>data.trees_crs</code> — see <a href="../modules/#reading-someone-elses-tree-inventory">Reading someone else's tree inventory</a>.
   Where the inventory covers
   only part of the city, declare it with <code>tree_survey_extent</code> (a polygon file) and
-  <code>tree_survey_includes_private</code>; without them every unit is taken to be fully
+  <code>tree_survey_includes_private</code>; without them every area is taken to be fully
   surveyed — see <a href="../modules/#how-much-of-the-area-was-observed">How much of the area was observed</a>.</li>
 <li><strong>Canopy for T30</strong> — one of: a directory of canopy raster tiles (<code>.tif</code>,
   <code>chm_tiles_dir</code>, with <code>canopy_product</code> saying whether they hold heights, a 0/1 mask or
   fractional cover); the Meta/WRI global canopy height model from AWS (<code>meta_chm: v1</code> or
-  <code>v2</code>, no account needed); a GEE canopy-height asset (<code>canopy_height_ee_path</code>, needs
+  <code>v2</code>, no account needed); an Earth Engine canopy-height asset (<code>canopy_height_ee_path</code>, needs
   <code>gee_project</code>); or the tree polygons above. See
   <a href="../modules/#canopy-cover-source-t30-t30_buildings">Canopy cover source</a>.</li>
 <li><strong>Parks</strong> — green-space polygons, plus access points (can be the same file), or
@@ -4416,13 +4416,13 @@ or a column mapping and the next run stops rather than mixing old results with n
 pass <code>--rebuild_cache</code> to rebuild it. See
 <a href="../modules/#the-parquet-input-cache">The parquet input cache</a>.</p>
 <h2 id="grids">Grids<a class="headerlink" href="#grids" title="Permanent link">&para;</a></h2>
-<p><code>grids</code> lists the grids <code>verdance run-all</code> adds to the census-unit results, each a system
+<p><code>grids</code> lists the grids <code>verdance run-all</code> adds to the census-area results, each a system
 and a resolution:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">grids</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">h3_8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">h3_9</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># the default; [] for none</span>
 </code></pre></div>
 <p>H3 resolution 8 cells cover about 0.7 km² and resolution 9 cells about 0.1 km². The other
 systems are <code>s2</code>, <code>geohash</code>, <code>a5</code> and <code>rhealpix</code>. <code>dggs</code> and <code>dggs_resolution</code> are
-different: they switch a single <code>verdance run</code> from census units to one grid.</p>
+different: they switch a single <code>verdance run</code> from census areas to one grid.</p>
 <h2 id="reference">Reference<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
 <p>Generated from <code>verdance.config.schema</code>. Every key below is a YAML key in the config
 file; nested sections map to the dataclasses that follow.</p>
@@ -4540,11 +4540,11 @@ file; nested sections map to the dataclasses that follow.</p>
     <span class="n">output</span><span class="p">:</span> <span class="n">OutputPaths</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Where results and caches are written.&quot;&quot;&quot;</span>
     <span class="n">gee_project</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Google Earth Engine project, required by the GEE-backed sources (Spectral,</span>
-<span class="sd">    GEE canopy and building heights, and terrain for Visibility). Authenticate once</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Google Earth Engine project, required by the sources read from it (Spectral,</span>
+<span class="sd">    canopy and building heights, and terrain for Visibility). Authenticate once</span>
 <span class="sd">    with `earthengine authenticate`.&quot;&quot;&quot;</span>
     <span class="n">gee_boundaries_asset</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;GEE table asset of the census boundaries — Spectral only.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Earth Engine table asset of the census boundaries — Spectral only.&quot;&quot;&quot;</span>
     <span class="n">park_min_area_ha</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Drop parks smaller than this many hectares before T300; None keeps all. The WHO</span>
 <span class="sd">    guideline behind the 300 rule uses green spaces of at least 0.5-1 ha.&quot;&quot;&quot;</span>
@@ -4561,7 +4561,7 @@ file; nested sections map to the dataclasses that follow.</p>
     <span class="n">dggs_resolution</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Resolution of the `dggs` grid; its meaning depends on the system chosen.&quot;&quot;&quot;</span>
     <span class="n">grids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;h3_8&quot;</span><span class="p">,</span> <span class="s2">&quot;h3_9&quot;</span><span class="p">])</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Grids `verdance run-all` adds to the census-unit results, each a system and</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Grids `verdance run-all` adds to the census-area results, each a system and</span>
 <span class="sd">    a resolution (`h3_8`). Empty for none. Other commands ignore it.&quot;&quot;&quot;</span>
     <span class="n">h3_resolution</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Deprecated: use `dggs: h3` with `dggs_resolution`. The loader normalises it there.&quot;&quot;&quot;</span>
@@ -4732,8 +4732,8 @@ A geographic CRS is rejected: the buffers and areas verdance computes are metric
 
     <div class="doc doc-contents ">
 
-        <p>Google Earth Engine project, required by the GEE-backed sources (Spectral,
-GEE canopy and building heights, and terrain for Visibility). Authenticate once
+        <p>Google Earth Engine project, required by the sources read from it (Spectral,
+canopy and building heights, and terrain for Visibility). Authenticate once
 with <code>earthengine authenticate</code>.</p>
 
     </div>
@@ -4757,7 +4757,7 @@ with <code>earthengine authenticate</code>.</p>
 
     <div class="doc doc-contents ">
 
-        <p>GEE table asset of the census boundaries — Spectral only.</p>
+        <p>Earth Engine table asset of the census boundaries — Spectral only.</p>
 
     </div>
 
@@ -4879,7 +4879,7 @@ way off any mapped way; 0 means no limit.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Grids <code>verdance run-all</code> adds to the census-unit results, each a system and
+        <p>Grids <code>verdance run-all</code> adds to the census-area results, each a system and
 a resolution (<code>h3_8</code>). Empty for none. Other commands ignore it.</p>
 
     </div>
@@ -5320,7 +5320,7 @@ and Visibility).</p>
 
     <span class="n">buildings</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Building footprints: a file path, or one of `osm`, `overture`, `open_buildings`.</span>
-<span class="sd">    Needed by the processes that measure per building; a neighbourhood-canopy study can</span>
+<span class="sd">    Needed by the processes that measure per building; an area-canopy study can</span>
 <span class="sd">    leave it out, and whichever process needs it says so by name.&quot;&quot;&quot;</span>
     <span class="n">parks_sites</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Park polygons: a file path, or `osm` / `overture`. Needed by T300.&quot;&quot;&quot;</span>
@@ -5329,7 +5329,7 @@ and Visibility).</p>
     <span class="n">roads</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Road edges: a file path, or `osm`. Needed by T300.&quot;&quot;&quot;</span>
     <span class="n">census_boundaries</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Census unit boundaries, carrying every column named in `columns.geo_levels`.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Census area boundaries, carrying every column named in `columns.geo_levels`.</span>
 <span class="sd">    The one layer every process needs: it defines the study area.&quot;&quot;&quot;</span>
     <span class="n">road_nodes</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Road nodes, when the road network is split across two files.&quot;&quot;&quot;</span>
@@ -5353,10 +5353,10 @@ and Visibility).</p>
 <span class="sd">    crown in the wrong place.&quot;&quot;&quot;</span>
     <span class="n">tree_survey_extent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Polygon file bounding what the tree inventory actually covers. A street-tree</span>
-<span class="sd">    survey covers the highway, not the city: without this, every unit is assumed to be</span>
-<span class="sd">    fully surveyed, so a unit the survey barely touches reports the cover of the strip</span>
-<span class="sd">    that was surveyed as if it were the whole unit&#39;s. With it, T30 publishes the</span>
-<span class="sd">    observed area beside the eligible one and bounds the whole-unit share.&quot;&quot;&quot;</span>
+<span class="sd">    survey covers the highway, not the city: without this, every area is assumed to be</span>
+<span class="sd">    fully surveyed, so an area the survey barely touches reports the cover of the strip</span>
+<span class="sd">    that was surveyed as if it were the whole area&#39;s. With it, T30 publishes the</span>
+<span class="sd">    observed ground beside the eligible ground and bounds the share of the whole area.&quot;&quot;&quot;</span>
     <span class="n">tree_survey_includes_private</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Whether the inventory represents trees on private land. `None` (the default)</span>
 <span class="sd">    means the study has not said — which is recorded as not-said rather than read as</span>
@@ -5371,7 +5371,7 @@ and Visibility).</p>
 <span class="sd">    already thresholded by whoever made it) or `fraction` (the share of the pixel under</span>
 <span class="sd">    canopy, on 0..`canopy_fraction_max`). Reading a mask or a fractional product as a</span>
 <span class="sd">    height model silently reports nonsense: a 0/1 mask measured against a 3-60 m band</span>
-<span class="sd">    has no pixel in the band at all, so a fully wooded unit reads 0 % cover.&quot;&quot;&quot;</span>
+<span class="sd">    has no pixel in the band at all, so a fully wooded area reads 0% cover.&quot;&quot;&quot;</span>
     <span class="n">canopy_fraction_max</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">100.0</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The value a `fraction` product uses for full canopy: 100 for percentages, 1 for</span>
 <span class="sd">    a 0-1 share. Checked against the data, so a percentage declared as a share is</span>
@@ -5390,7 +5390,7 @@ and Visibility).</p>
 <span class="sd">    `&lt;dir&gt;/&lt;year&gt;/` layouts); `max` takes the per-pixel maximum across them, so a</span>
 <span class="sd">    tree seen in any survey counts.&quot;&quot;&quot;</span>
     <span class="n">chm_cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Where downloaded CHM tiles, raster indexes, VRTs and overlap composites go.</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Where downloaded CHM tiles, raster index files, VRTs and overlap composites go.</span>
 <span class="sd">    None uses `$VERDANCE_CACHE_DIR`, else `&lt;output.base_dir&gt;/database/chm_cache`.&quot;&quot;&quot;</span>
     <span class="n">canopy_height_ee_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Google Earth Engine canopy-height asset, e.g.</span>
@@ -5431,7 +5431,7 @@ and Visibility).</p>
     <div class="doc doc-contents ">
 
         <p>Building footprints: a file path, or one of <code>osm</code>, <code>overture</code>, <code>open_buildings</code>.
-Needed by the processes that measure per building; a neighbourhood-canopy study can
+Needed by the processes that measure per building; an area-canopy study can
 leave it out, and whichever process needs it says so by name.</p>
 
     </div>
@@ -5524,7 +5524,7 @@ leave it out, and whichever process needs it says so by name.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Census unit boundaries, carrying every column named in <code>columns.geo_levels</code>.
+        <p>Census area boundaries, carrying every column named in <code>columns.geo_levels</code>.
 The one layer every process needs: it defines the study area.</p>
 
     </div>
@@ -5674,10 +5674,10 @@ crown in the wrong place.</p>
     <div class="doc doc-contents ">
 
         <p>Polygon file bounding what the tree inventory actually covers. A street-tree
-survey covers the highway, not the city: without this, every unit is assumed to be
-fully surveyed, so a unit the survey barely touches reports the cover of the strip
-that was surveyed as if it were the whole unit's. With it, T30 publishes the
-observed area beside the eligible one and bounds the whole-unit share.</p>
+survey covers the highway, not the city: without this, every area is assumed to be
+fully surveyed, so an area the survey barely touches reports the cover of the strip
+that was surveyed as if it were the whole area's. With it, T30 publishes the
+observed ground beside the eligible ground and bounds the share of the whole area.</p>
 
     </div>
 
@@ -5755,7 +5755,7 @@ height band — the default, and what a CHM is), <code>mask</code> (0 = no canop
 already thresholded by whoever made it) or <code>fraction</code> (the share of the pixel under
 canopy, on 0..<code>canopy_fraction_max</code>). Reading a mask or a fractional product as a
 height model silently reports nonsense: a 0/1 mask measured against a 3-60 m band
-has no pixel in the band at all, so a fully wooded unit reads 0 % cover.</p>
+has no pixel in the band at all, so a fully wooded area reads 0% cover.</p>
 
     </div>
 
@@ -5879,7 +5879,7 @@ tree seen in any survey counts.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Where downloaded CHM tiles, raster indexes, VRTs and overlap composites go.
+        <p>Where downloaded CHM tiles, raster index files, VRTs and overlap composites go.
 None uses <code>$VERDANCE_CACHE_DIR</code>, else <code>&lt;output.base_dir&gt;/database/chm_cache</code>.</p>
 
     </div>
@@ -6088,10 +6088,10 @@ the <code>meta</code> CHM source is read (Trees, raster Visibility); None there 
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Census geography columns, ordered coarsest to finest,</span>
 <span class="sd">    e.g. `[&quot;RGN22CD&quot;, &quot;LAD22CD&quot;, &quot;LSOA21CD&quot;, &quot;OA21CD&quot;]`.&quot;&quot;&quot;</span>
     <span class="n">geo_level_labels</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Display names for the levels, e.g. `{ADM3_code: Ward}` — used by the viz.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Display names for the levels, e.g. `{ADM3_code: Ward}` — used by the dashboard.&quot;&quot;&quot;</span>
     <span class="n">geo_level_names</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Per level, a `census_boundaries` column holding each unit&#39;s name,</span>
-<span class="sd">    e.g. `{ADM3_code: ADM3_name}` — used by the viz.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Per level, a `census_boundaries` column holding each area&#39;s name,</span>
+<span class="sd">    e.g. `{ADM3_code: ADM3_name}` — used by the dashboard.&quot;&quot;&quot;</span>
 </code></pre></div></td></tr></table></div>
               </details>
 
@@ -6587,7 +6587,7 @@ e.g. <code>["RGN22CD", "LAD22CD", "LSOA21CD", "OA21CD"]</code>.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Display names for the levels, e.g. <code>{ADM3_code: Ward}</code> — used by the viz.</p>
+        <p>Display names for the levels, e.g. <code>{ADM3_code: Ward}</code> — used by the dashboard.</p>
 
     </div>
 
@@ -6610,8 +6610,8 @@ e.g. <code>["RGN22CD", "LAD22CD", "LSOA21CD", "OA21CD"]</code>.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Per level, a <code>census_boundaries</code> column holding each unit's name,
-e.g. <code>{ADM3_code: ADM3_name}</code> — used by the viz.</p>
+        <p>Per level, a <code>census_boundaries</code> column holding each area's name,
+e.g. <code>{ADM3_code: ADM3_name}</code> — used by the dashboard.</p>
 
     </div>
 
@@ -8138,7 +8138,7 @@ and rasterised crowns otherwise; <code>chm</code> and <code>crowns</code> force 
 <span class="sd">    two are surface models, so in cities they include rooftops and canopy — or a local</span>
 <span class="sd">    DTM raster file or directory, or null for flat ground.&quot;&quot;&quot;</span>
     <span class="n">resolution</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">30.0</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Download resolution in metres for the GEE sources (native is about 30 m).&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Download resolution in metres for the Earth Engine sources (native is about 30 m).&quot;&quot;&quot;</span>
 </code></pre></div></td></tr></table></div>
               </details>
 
@@ -8195,7 +8195,7 @@ DTM raster file or directory, or null for flat ground.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Download resolution in metres for the GEE sources (native is about 30 m).</p>
+        <p>Download resolution in metres for the Earth Engine sources (native is about 30 m).</p>
 
     </div>
 
@@ -8583,7 +8583,7 @@ which is every growing season south of the equator.</p>
     <span class="n">years</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Calendar years each season *begins* in. One window is built per year.&quot;&quot;&quot;</span>
     <span class="n">min_observations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Fewest clear observations a unit may be measured from. Below it the indices</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Fewest clear observations an area may be measured from. Below it the indices</span>
 <span class="sd">    are published as unknown rather than as the average of one lucky pixel.&quot;&quot;&quot;</span>
 </code></pre></div></td></tr></table></div>
               </details>
@@ -8786,7 +8786,7 @@ southern-hemisphere season is written.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Fewest clear observations a unit may be measured from. Below it the indices
+        <p>Fewest clear observations an area may be measured from. Below it the indices
 are published as unknown rather than as the average of one lucky pixel.</p>
 
     </div>
@@ -8880,7 +8880,7 @@ the same name.</p>
 <span class="sd">    &quot;&quot;&quot;</span>
 
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;What the target is called locally, e.g. &quot;20 % vegetation cover&quot;.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;What the target is called locally, e.g. &quot;20% vegetation cover&quot;.&quot;&quot;&quot;</span>
     <span class="n">column</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The published column it is tested on (e.g. `NDVI`, `canopy_cover`, a local index).&quot;&quot;&quot;</span>
     <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
@@ -8922,7 +8922,7 @@ the same name.</p>
 
     <div class="doc doc-contents ">
 
-        <p>What the target is called locally, e.g. "20 % vegetation cover".</p>
+        <p>What the target is called locally, e.g. "20% vegetation cover".</p>
 
     </div>
 

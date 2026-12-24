@@ -923,14 +923,14 @@
 
 <h1 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
 <p>A study area is described by one YAML file. The smallest useful config needs only census
-boundaries of your own — one polygon per unit, with a column for each level of the
+boundaries of your own — one polygon per area, with a column for each level of the
 hierarchy — and takes everything else from global open data:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># mycity.yaml</span>
 <span class="nt">study_area_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MyCity</span>
 <span class="nt">crs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">EPSG:32630</span><span class="w">                   </span><span class="c1"># a projected CRS in metres covering the city (e.g. its UTM zone)</span>
 
 <span class="nt">data</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">census_boundaries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/wards.gpkg</span><span class="w">   </span><span class="c1"># one polygon per unit, e.g. columns district_code, ward_code</span>
+<span class="w">  </span><span class="nt">census_boundaries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/wards.gpkg</span><span class="w">   </span><span class="c1"># one polygon per area, e.g. columns district_code, ward_code</span>
 <span class="w">  </span><span class="nt">buildings</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">overture</span><span class="w">             </span><span class="c1"># Overture Maps footprints</span>
 <span class="w">  </span><span class="nt">parks_sites</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">overture</span><span class="w">           </span><span class="c1"># Overture parks and recreation grounds</span>
 <span class="w">  </span><span class="nt">parks_access</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">osm</span><span class="w">               </span><span class="c1"># OSM entrances, else where park boundaries meet roads</span>
@@ -944,7 +944,7 @@ hierarchy — and takes everything else from global open data:</p>
 
 <span class="nt">park_min_area_ha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span><span class="w">             </span><span class="c1"># ignore green spaces under 0.5 ha (WHO guidance)</span>
 <span class="nt">terrain</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">                    </span><span class="c1"># flat ground for Visibility (the fabdem default needs GEE)</span>
+<span class="w">  </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span><span class="w">                    </span><span class="c1"># flat ground for Visibility (the fabdem default needs Earth Engine)</span>
 
 <span class="nt">columns</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">geo_levels</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">district_code</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">ward_code</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># coarsest → finest</span>
@@ -969,14 +969,14 @@ verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </
 verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>T300<span class="w">                   </span><span class="c1"># distance to the nearest park</span>
 verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>Tree_count
 verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>Visibility<span class="w"> </span>--buffer<span class="w"> </span><span class="m">50</span><span class="w"> </span><span class="c1"># optional: trees in view from the windows</span>
-verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>Merge<span class="w"> </span>--t3_buffers<span class="w"> </span><span class="m">50</span><span class="w">  </span><span class="c1"># the rule per building and per unit</span>
+verdance<span class="w"> </span>run<span class="w"> </span>-c<span class="w"> </span>mycity.yaml<span class="w"> </span>-p<span class="w"> </span>Merge<span class="w"> </span>--t3_buffers<span class="w"> </span><span class="m">50</span><span class="w">  </span><span class="c1"># the rule per building and per area</span>
 </code></pre></div>
 <p>The first run fetches the buildings, parks and roads once and caches them as parquet
 under <code>&lt;output.base_dir&gt;/database/</code>. The results are
 <code>database/T3_30_300_buildings.parquet</code> (one row per building, with <code>meets_3</code>,
 <code>meets_30</code>, <code>meets_300</code> and <code>meets_3_30_300</code>) and
-<code>database/T3_30_300_spectral.parquet</code> (one row per unit, with the share of buildings
-meeting each criterion).</p>
+<code>database/T3_30_300_spectral.parquet</code> (one row per area, with the share of buildings
+meeting each part of the rule).</p>
 <p><a href="https://github.com/sdgresearch/verdance/blob/master/examples/generic.yaml"><code>examples/generic.yaml</code></a>
 documents every config key; download it with</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-O<span class="w"> </span>https://raw.githubusercontent.com/sdgresearch/verdance/master/examples/generic.yaml

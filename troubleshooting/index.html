@@ -858,7 +858,7 @@
 <ul>
 <li><strong><code>UnsupportedClassVersionError</code>, or Spark fails to start</strong> — the Java on <code>PATH</code> / in <code>JAVA_HOME</code> is too old (&lt; 11) or too new (&gt; 17). Point <code>JAVA_HOME</code> at a Java 17.</li>
 <li><strong><code>Overpass server busy (HTTP 502)</code> warnings</strong> — the public OpenStreetMap API is overloaded; verdance retries with growing waits (up to ~15 min). Responses that did arrive are cached, so rerunning later resumes.</li>
-<li><strong>The JVM runs out of memory (<code>OutOfMemoryError</code>, <code>Java heap space</code>)</strong> — raise <code>SPARK_DRIVER_MEMORY</code>, or process fewer units at once (drop <code>--parallel</code>, or a coarser <code>--geo_level</code>).</li>
+<li><strong>The JVM runs out of memory (<code>OutOfMemoryError</code>, <code>Java heap space</code>)</strong> — raise <code>SPARK_DRIVER_MEMORY</code>, or process fewer regions at once (drop <code>--parallel</code>, or a coarser <code>--geo_level</code>).</li>
 <li><strong>Results ignore changed inputs or column mappings</strong> — the parquet cache is reused; re-run with <code>--rebuild_cache</code> (avoids wiping cached CHMs, heights, merged outputs, and <code>viz.duckdb</code> inside <code>database/</code>).</li>
 <li><strong><code>Missing consolidated outputs for: [...]</code></strong> from Merge — run the listed modules first, with the same <code>--dggs</code> options (a grid Merge needs T30 and Tree_count at that grid).</li>
 <li><strong>Home directory full</strong> — move the caches with <code>VERDANCE_CACHE_DIR</code>, <code>VERDANCE_IVY_DIR</code>, <code>VERDANCE_DUCKDB_EXTENSIONS</code> and <code>TMPDIR</code> (see <a href="../quickstart/#where-files-go">Where files go</a>).</li>
