@@ -1080,7 +1080,14 @@
 <p>The counts behind a percentage (buildings that meet it, do not meet it, or have no data) and the bounds of a canopy figure are not in the list. Click an area or a building and open <strong>More figures</strong> to see them. Clicking the map under Satellite shows every index at that spot.</p>
 <h3 id="colours">Colours<a class="headerlink" href="#colours" title="Permanent link">&para;</a></h3>
 <p>The legend shows the classes and a histogram; drag across it to show only part of the range. Rule results are drawn as a gradient of the value they test (trees nearby, canopy, distance to a park, or how many of the three parts are met) with how many buildings meet it beside them; switch to <strong>Yes / no</strong> for two colours.</p>
-<p><strong>Colours and classes</strong> holds the palette (ColorBrewer, viridis, magma, cividis; reversible) and the classes: quantile, equal interval, natural breaks, logarithmic, continuous by rank, or <strong>rule threshold</strong>, which splits the colours at 3 trees, 30% or 300 m.</p>
+<p><strong>Opacity</strong>, under the legend, sets how much of the basemap shows through the coloured layer. Buildings, Areas and Satellite each keep their own.</p>
+<p><strong>Colours and classes</strong> holds the palette and the classes. Every <a href="https://colorbrewer2.org/">ColorBrewer</a> palette is there, plus Viridis, Magma and Cividis, and each can be reversed:</p>
+<ul>
+<li><strong>Sequential</strong>: light to dark, for low to high.</li>
+<li><strong>Diverging</strong>: two colours that meet in the middle, for values either side of the rule's threshold.</li>
+<li><strong>Qualitative</strong>: colours with no order, to tell classes apart. Some have eight colours at most, which then limits the number of classes.</li>
+</ul>
+<p>The rule's threshold colours remember a palette of their own, separate from the other ways to split values. The classes are: quantile, equal interval, natural breaks, logarithmic, continuous by rank, or <strong>rule threshold</strong>, which splits the colours at 3 trees, 30% or 300 m.</p>
 <h3 id="map-layers">Map layers<a class="headerlink" href="#map-layers" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Basemap</strong> (no keys needed): OpenStreetMap, OpenFreeMap Positron or Liberty, Esri World Imagery (Esri's terms expect an ArcGIS account beyond light non-commercial use), Sentinel-2 imagery (EOX, non-commercial), or none.</li>
