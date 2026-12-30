@@ -3885,8 +3885,7 @@ here rather than part-way through a long Spark run.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/config/loader.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 82</span>
-<span class="normal"> 83</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 83</span>
 <span class="normal"> 84</span>
 <span class="normal"> 85</span>
 <span class="normal"> 86</span>
@@ -4066,7 +4065,8 @@ here rather than part-way through a long Spark run.</p>
 <span class="normal">260</span>
 <span class="normal">261</span>
 <span class="normal">262</span>
-<span class="normal">263</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_config</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VerdanceConfig</span><span class="p">:</span>
+<span class="normal">263</span>
+<span class="normal">264</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_config</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">VerdanceConfig</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Load and validate a verdance YAML config into a `VerdanceConfig`.</span>
 
 <span class="sd">    Unknown keys, missing required sections and a geographic `crs` are rejected</span>
@@ -4304,7 +4304,7 @@ starts, instead of surfacing as a <code>FileNotFoundError</code> deep in a modul
 
 
 <h3 id="verdance.config.requirements.PROCESS_INPUTS" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">PROCESS_INPUTS</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;Trees&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;trees_dir&#39;</span><span class="p">),</span> <span class="s1">&#39;Heights&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;buildings&#39;</span><span class="p">),</span> <span class="s1">&#39;T3&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;buildings&#39;</span><span class="p">,</span> <span class="s1">&#39;trees&#39;</span><span class="p">),</span> <span class="s1">&#39;T30&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;canopy&#39;</span><span class="p">),</span> <span class="s1">&#39;T30_buildings&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;buildings&#39;</span><span class="p">,</span> <span class="s1">&#39;canopy&#39;</span><span class="p">),</span> <span class="s1">&#39;T300&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;buildings&#39;</span><span class="p">,</span> <span class="s1">&#39;parks_sites&#39;</span><span class="p">,</span> <span class="s1">&#39;parks_access&#39;</span><span class="p">,</span> <span class="s1">&#39;roads&#39;</span><span class="p">),</span> <span class="s1">&#39;Tree_count&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;trees&#39;</span><span class="p">),</span> <span class="s1">&#39;Visibility&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;buildings&#39;</span><span class="p">,</span> <span class="s1">&#39;trees&#39;</span><span class="p">),</span> <span class="s1">&#39;Spectral&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;gee_boundaries_asset&#39;</span><span class="p">),</span> <span class="s1">&#39;Merge&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;buildings&#39;</span><span class="p">)}</span></code>
+            <code class="highlight language-python"><span class="n">PROCESS_INPUTS</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;Trees&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;trees_dir&#39;</span><span class="p">),</span> <span class="s1">&#39;Heights&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;buildings&#39;</span><span class="p">),</span> <span class="s1">&#39;T3&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;buildings&#39;</span><span class="p">,</span> <span class="s1">&#39;trees&#39;</span><span class="p">),</span> <span class="s1">&#39;T30&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;canopy&#39;</span><span class="p">),</span> <span class="s1">&#39;T30_buildings&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;buildings&#39;</span><span class="p">,</span> <span class="s1">&#39;canopy&#39;</span><span class="p">),</span> <span class="s1">&#39;T300&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;buildings&#39;</span><span class="p">,</span> <span class="s1">&#39;parks_sites&#39;</span><span class="p">,</span> <span class="s1">&#39;parks_access&#39;</span><span class="p">,</span> <span class="s1">&#39;roads&#39;</span><span class="p">),</span> <span class="s1">&#39;Tree_count&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;trees&#39;</span><span class="p">),</span> <span class="s1">&#39;Visibility&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;buildings&#39;</span><span class="p">,</span> <span class="s1">&#39;trees&#39;</span><span class="p">),</span> <span class="s1">&#39;Spectral&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,),</span> <span class="s1">&#39;Merge&#39;</span><span class="p">:</span> <span class="p">(</span><span class="s1">&#39;census_boundaries&#39;</span><span class="p">,</span> <span class="s1">&#39;buildings&#39;</span><span class="p">)}</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
@@ -4394,10 +4394,7 @@ and a typo in a process name is the CLI's to report.</p>
 <span class="normal">66</span>
 <span class="normal">67</span>
 <span class="normal">68</span>
-<span class="normal">69</span>
-<span class="normal">70</span>
-<span class="normal">71</span>
-<span class="normal">72</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">missing_inputs</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">process</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="normal">69</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">missing_inputs</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">process</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;The inputs `process` needs and the config does not set, in words.</span>
 
 <span class="sd">    Returns an empty list for an unknown process rather than inventing a</span>
@@ -4411,9 +4408,6 @@ and a typo in a process name is the CLI's to report.</p>
                 <span class="n">alternatives</span> <span class="o">=</span> <span class="s2">&quot; or &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;data.</span><span class="si">{</span><span class="n">alt</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">alt</span> <span class="ow">in</span> <span class="n">_GROUPS</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
                 <span class="n">missing</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">alternatives</span><span class="si">}</span><span class="s2"> (a canopy source for </span><span class="si">{</span><span class="n">process</span><span class="si">}</span><span class="s2">)&quot;</span> <span class="k">if</span> <span class="s2">&quot;canopy&quot;</span> <span class="ow">in</span> <span class="n">key</span>
                                <span class="k">else</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">alternatives</span><span class="si">}</span><span class="s2"> (needed by </span><span class="si">{</span><span class="n">process</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">&quot;gee_boundaries_asset&quot;</span><span class="p">:</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">cfg</span><span class="o">.</span><span class="n">gee_boundaries_asset</span><span class="p">:</span>
-                <span class="n">missing</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;gee_boundaries_asset (needed by </span><span class="si">{</span><span class="n">process</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
         <span class="k">elif</span> <span class="ow">not</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">):</span>
             <span class="n">missing</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;data.</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> (needed by </span><span class="si">{</span><span class="n">process</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
 
@@ -4446,14 +4440,14 @@ and a typo in a process name is the CLI's to report.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/config/requirements.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">75</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
 <span class="normal">76</span>
 <span class="normal">77</span>
 <span class="normal">78</span>
-<span class="normal">79</span>
-<span class="normal">80</span>
-<span class="normal">81</span>
-<span class="normal">82</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">require_inputs</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">process</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">79</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">require_inputs</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">,</span> <span class="n">process</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Raise with every missing input named, or return quietly.&quot;&quot;&quot;</span>
     <span class="n">missing</span> <span class="o">=</span> <span class="n">missing_inputs</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">process</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
@@ -4526,11 +4520,17 @@ cannot be trusted) or "warning" (worth knowing, not fatal).</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/validation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">69</span>
-<span class="normal">70</span>
-<span class="normal">71</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">runnable_processes</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">runnable_processes</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Per process, the inputs this config is missing for it (empty list = ready).&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="p">{</span><span class="n">process</span><span class="p">:</span> <span class="n">missing_inputs</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">process</span><span class="p">)</span> <span class="k">for</span> <span class="n">process</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">PROCESS_INPUTS</span><span class="p">)}</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="p">{</span><span class="n">process</span><span class="p">:</span> <span class="n">missing_inputs</span><span class="p">(</span><span class="n">cfg</span><span class="p">,</span> <span class="n">process</span><span class="p">)</span> <span class="k">for</span> <span class="n">process</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">PROCESS_INPUTS</span><span class="p">)}</span>
+    <span class="k">if</span> <span class="n">resolve</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">spectral</span><span class="p">,</span> <span class="n">loading</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">source</span> <span class="o">==</span> <span class="s2">&quot;earth_engine&quot;</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">cfg</span><span class="o">.</span><span class="n">gee_boundaries_asset</span><span class="p">:</span>
+        <span class="n">missing</span><span class="p">[</span><span class="s2">&quot;Spectral&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;gee_boundaries_asset (needed when satellite images come from Earth Engine)&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">missing</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4557,11 +4557,7 @@ city, or geometry that is not a crown at all.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/validation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 74</span>
-<span class="normal"> 75</span>
-<span class="normal"> 76</span>
-<span class="normal"> 77</span>
-<span class="normal"> 78</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 78</span>
 <span class="normal"> 79</span>
 <span class="normal"> 80</span>
 <span class="normal"> 81</span>
@@ -4624,7 +4620,11 @@ city, or geometry that is not a crown at all.</p>
 <span class="normal">138</span>
 <span class="normal">139</span>
 <span class="normal">140</span>
-<span class="normal">141</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">check_tree_inventory</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Finding</span><span class="p">]:</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">check_tree_inventory</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Finding</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Read the tree file&#39;s metadata and say what would be measured from it.</span>
 
 <span class="sd">    Everything here is something a run would otherwise discover by measuring the</span>
@@ -4718,11 +4718,7 @@ places nobody can necessarily enter.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/validation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">201</span>
-<span class="normal">202</span>
-<span class="normal">203</span>
-<span class="normal">204</span>
-<span class="normal">205</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">205</span>
 <span class="normal">206</span>
 <span class="normal">207</span>
 <span class="normal">208</span>
@@ -4756,7 +4752,11 @@ places nobody can necessarily enter.</p>
 <span class="normal">236</span>
 <span class="normal">237</span>
 <span class="normal">238</span>
-<span class="normal">239</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">check_park_access_references</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Finding</span><span class="p">]:</span>
+<span class="normal">239</span>
+<span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">check_park_access_references</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Finding</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Check access points reference parks that exist.</span>
 
 <span class="sd">    `park_access_ref_col` joins entrances to parks. When the values match no</span>
@@ -4820,11 +4820,7 @@ against the ellipsoid: a 1 km step east and north from the point, and the
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/validation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">242</span>
-<span class="normal">243</span>
-<span class="normal">244</span>
-<span class="normal">245</span>
-<span class="normal">246</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">246</span>
 <span class="normal">247</span>
 <span class="normal">248</span>
 <span class="normal">249</span>
@@ -4843,7 +4839,11 @@ against the ellipsoid: a 1 km step east and north from the point, and the
 <span class="normal">262</span>
 <span class="normal">263</span>
 <span class="normal">264</span>
-<span class="normal">265</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">projection_distortion</span><span class="p">(</span><span class="n">crs</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lon</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lat</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="normal">265</span>
+<span class="normal">266</span>
+<span class="normal">267</span>
+<span class="normal">268</span>
+<span class="normal">269</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">projection_distortion</span><span class="p">(</span><span class="n">crs</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lon</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lat</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;How far `crs` stretches distance and area at one point, as a percentage.</span>
 
 <span class="sd">    A projected CRS is only metric near the ground it was made for. Measured</span>
@@ -4894,11 +4894,7 @@ national grid, an equal-area projection and a UTM zone are judged alike.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/verdance/validation.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">268</span>
-<span class="normal">269</span>
-<span class="normal">270</span>
-<span class="normal">271</span>
-<span class="normal">272</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">272</span>
 <span class="normal">273</span>
 <span class="normal">274</span>
 <span class="normal">275</span>
@@ -4935,7 +4931,11 @@ national grid, an equal-area projection and a UTM zone are judged alike.</p>
 <span class="normal">306</span>
 <span class="normal">307</span>
 <span class="normal">308</span>
-<span class="normal">309</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">check_projection</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Finding</span><span class="p">]:</span>
+<span class="normal">309</span>
+<span class="normal">310</span>
+<span class="normal">311</span>
+<span class="normal">312</span>
+<span class="normal">313</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">check_projection</span><span class="p">(</span><span class="n">cfg</span><span class="p">:</span> <span class="n">VerdanceConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Finding</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Check `crs` measures this study area&#39;s distances and areas honestly.</span>
 
 <span class="sd">    The loader already refuses a geographic or non-metric CRS, which catches the</span>

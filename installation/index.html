@@ -1029,13 +1029,13 @@ cache (<code>~/.ivy2</code>, or <code>VERDANCE_IVY_DIR</code>), so it needs inte
 <p>Use the <a href="#docker">Docker image</a>, which bundles Java and the jars.</p>
 </div>
 <h2 id="google-earth-engine-optional">Google Earth Engine (optional)<a class="headerlink" href="#google-earth-engine-optional" title="Permanent link">&para;</a></h2>
-<p>Some data sources are read from Earth Engine: the <code>Spectral</code> module,
+<p>Some data sources are read from Earth Engine: <code>spectral.source: earth_engine</code>,
 <code>canopy_height_ee_path</code>, <code>data.buildings: open_buildings</code>, the remote building-height
 sources and terrain for Visibility. They need a Google Cloud project with Earth Engine
 enabled: authenticate once with <code>earthengine authenticate</code> (installed with verdance) and
 set <code>gee_project: &lt;your-project&gt;</code> in the config.</p>
-<p>Everything else — including the global open-data sources Overture, OpenStreetMap and the
-Meta canopy height model from AWS — needs no account.</p>
+<p>Everything else — including Overture, OpenStreetMap, and the Meta canopy height model and
+Sentinel-2 images on Amazon — needs no account.</p>
 <h2 id="settings-from-a-env-file">Settings from a <code>.env</code> file<a class="headerlink" href="#settings-from-a-env-file" title="Permanent link">&para;</a></h2>
 <p>verdance reads a <code>.env</code> file in the working directory (or a parent directory) at
 startup; variables already set in the environment win. Every setting is optional:</p>
